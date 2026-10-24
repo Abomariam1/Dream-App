@@ -1,0 +1,112 @@
+﻿<ui:FluentWindow 
+    x:Class="ZamzamUiCompact.Views.Windows.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:local="clr-namespace:ZamzamUiCompact.Views.Windows"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:closer="clr-namespace:ZamzamUiCompact.Helpers" 
+    xmlns:windows="clr-namespace:ZamzamUiCompact.ViewModels.Windows"
+    d:DataContext="{d:DesignInstance windows:LoginWindowViewModel}"
+    mc:Ignorable="d"
+    FlowDirection="RightToLeft"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    Title="{Binding ApplicationTitle}"
+    WindowStartupLocation="CenterScreen"
+    WindowBackdropType="Mica"
+    WindowCornerPreference="Round"
+    ExtendsContentIntoTitleBar="True"
+    closer:WindowHelper.EnableWindowClosing="True"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    Background="{DynamicResource ApplicationBackgroundBrush}"
+    Height="800" Width="600"
+    x:Name="logPage" 
+    >
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closed" SourceName="logPage">
+            <i:InvokeCommandAction Command="{Binding CloseNowCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <ui:TitleBar Grid.Row="0" 
+            x:Name="TitleBar"
+            Title="{Binding ApplicationTitle}"
+            Grid.Column="0" Grid.ColumnSpan="3"
+            CloseWindowByDoubleClickOnIcon="True">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="{StaticResource defaultImage}"  />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ui:Image Grid.Column="1" Grid.Row="1"
+                  Source="/Assets/zamzamlogo.png"/>
+        
+        <StackPanel Grid.Column="1" Grid.Row="2" Margin="0 30">
+            
+            <DockPanel Margin="0 10"
+                        HorizontalAlignment="Stretch">
+                <StackPanel Margin="0 0 0 10">
+
+                    <ui:TextBlock Text="اسم المستخدم:"
+                                  Margin="5"
+                                  VerticalAlignment="Center"/>  
+                    <ui:TextBox PlaceholderText="ادخل اسم المستخدم"
+                                Text="{Binding UserName}"/>
+                </StackPanel>
+
+            </DockPanel>
+            
+            <DockPanel  >
+                <StackPanel>
+
+                    <ui:TextBlock Text="كلمة المرور:"
+                                  Margin="5"
+                                  VerticalAlignment="Center"/>
+                    <ui:PasswordBox PlaceholderText="ادخل كلمة المرور"
+                                    Password="{Binding PasswordStr,Mode=TwoWay}"/>
+                </StackPanel>
+                
+            </DockPanel>
+            
+            <StackPanel HorizontalAlignment="Stretch" Margin="0 20">
+                <ui:ToggleSwitch Content="تذكر كلمة المرور" Margin="0 5" 
+                                 IsChecked="{Binding RememberPassword}"
+                                 />
+                <ui:ToggleSwitch Content="تسجيل الدخول تلقائيا" Margin="0 5" 
+                                 IsChecked="{Binding AutoLoggin}"/>
+                <ui:Button Content="تسجيل دخول"
+                           HorizontalAlignment="Stretch" 
+                           Margin="0 20" IsDefault="True"
+                           Command="{Binding LoginCommand}"/>
+                <ui:Button Content="اغلاق"
+                           HorizontalAlignment="Stretch" 
+                           Margin="0 20" IsDefault="True"
+                           Command="{Binding CloseNowCommand}"/>
+            </StackPanel>
+
+        </StackPanel>
+        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
+                   HorizontalAlignment="Center"
+                   Text="{Binding ErrorMessage}"
+                   Foreground="DarkKhaki"
+                   FontSize="20"/>
+
+    </Grid>
+</ui:FluentWindow>

@@ -1,0 +1,5 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@Zamzam_WebApi_HOSTAddress = http://localhost:30496/api/v1 
+GET {{Zamzam_WebApi_HOSTAddress}}/Account/test/
+Accept: application/json

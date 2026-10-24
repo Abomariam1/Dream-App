@@ -1,0 +1,332 @@
+﻿<Page x:Class="ZamzamUiCompact.Views.Pages.ReturnSalesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      xmlns:local="clr-namespace:ZamzamUiCompact.Views.Pages"
+      xmlns:models="clr-namespace:ZamzamUiCompact.Models"
+      xmlns:pages="clr-namespace:ZamzamUiCompact.ViewModels.Pages"
+      d:DataContext="{d:DesignInstance Type=local:ReturnSalesPage}"
+      mc:Ignorable="d" 
+      d:DesignHeight="1000" d:DesignWidth="1800"
+      ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+      ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      FontSize="16"
+      Title="ReturnSalesPage">
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded" SourceName="sale">
+            <i:InvokeCommandAction Command="{Binding ViewModel.GetAllCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="3*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" BorderBrush="AliceBlue" BorderThickness="1"
+                SnapsToDevicePixels="True"
+                CornerRadius="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="التاريخ" Margin="5" FontSize="16"/>
+                        <DatePicker FontSize="16"
+                                DisplayDate="{x:Static sys:DateTime.Today}"
+                                SelectedDate="{Binding ViewModel.OrderDate}"
+                                />
+                    </StackPanel>
+
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="المستلم" Margin="5" FontSize="16"/>
+                        <ComboBox ItemsSource="{Binding ViewModel.Employees}"
+                              DisplayMemberPath="EmployeeName"
+                              SelectedItem="{Binding ViewModel.Employee}"
+                              />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="سبب الاسترجاع" Margin="5" FontSize="16"/>
+                        <ui:TextBox Text="{Binding ViewModel.ResonForReturn}"/>
+                    </StackPanel>
+
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" BorderBrush="AliceBlue" BorderThickness="1"
+                SnapsToDevicePixels="True"
+                CornerRadius="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0" >
+                        <TextBlock Text="اسم الصنف" Margin="5" FontSize="16"/>
+                        <ComboBox ItemsSource="{Binding ViewModel.Items}"
+                              DisplayMemberPath="ItemName"
+                              SelectedItem="{Binding ViewModel.Item}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="الكمية" Margin="5" FontSize="16"/>
+                        <ui:NumberBox FontSize="16" 
+                                  Value="{Binding ViewModel.Quantity}"
+                                  Text="{Binding ViewModel.Quantity}"
+                                  PlaceholderText="ادخل الكمية"
+                                  LargeChange="10"
+                                  SmallChange="1"
+                                  Icon="{ui:SymbolIcon NumberSymbolSquare24}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="السعر" Margin="5" FontSize="16"/>
+                        <ui:NumberBox FontSize="16" Text="{Binding ViewModel.Price}" PlaceholderText="ادخل السعر"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="خصم" Margin="5" FontSize="16"/>
+                        <ui:NumberBox FontSize="16" Text="{Binding ViewModel.Discount}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="4" VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="اجمالي" Margin="5" FontSize="16"/>
+                        <ui:NumberBox FontSize="16" Value="{Binding ViewModel.Total,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" IsEnabled="False"/>
+                    </StackPanel>
+
+                    <ui:Button Grid.Column="5"
+                           Icon="{ui:SymbolIcon AddSubtractCircle24}"
+                           Margin="10 25 10 0" FontSize="28"
+                           Height="50" Command="{Binding ViewModel.AddReturnOrderDetailsCommand}"
+                           HorizontalAlignment="Stretch" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" BorderBrush="AliceBlue" BorderThickness="1"
+                SnapsToDevicePixels="True" Margin="0 20" Padding="10"
+                CornerRadius="15">
+                <ScrollViewer >
+                    <ui:DataGrid x:Name="DG" ItemsSource="{Binding ViewModel.OrderDetails,Mode=TwoWay}"
+                             AutoGenerateColumns="False" GridLinesVisibility="None"
+                             AlternatingRowBackground="DimGray"
+                             CanUserAddRows="False"
+                             CanUserDeleteRows="False"
+                             HorizontalAlignment="Center">
+                        <ui:DataGrid.Columns>
+                            <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ItemName}"
+                                        Width="*" />
+                            <DataGridTextColumn Header="الكمية" Binding="{Binding Quantity}"
+                                        Width="*" />
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="*"/>
+                            <DataGridTextColumn Header="الخصم" Binding="{Binding Discount}" Width="*"/>
+                            <DataGridTextColumn Header="الاجمالي" Binding="{Binding Total}" Width="*"/>
+                            <DataGridTemplateColumn Header="Action" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type models:OrderDetailsModel}">
+                                        <ui:Button Content="حذف" 
+                                               Command="{Binding DataContext.ViewModel.RemoveOrderDetailCommand,RelativeSource={RelativeSource AncestorType=ui:DataGrid}}"
+                                               CommandParameter="{Binding}"
+                                               />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </ui:DataGrid.Columns>
+                    </ui:DataGrid>
+                </ScrollViewer>
+            </Border>
+
+            <Border Grid.Row="3" BorderBrush="AliceBlue"
+                BorderThickness="1" SnapsToDevicePixels="True"
+                CornerRadius="15" Padding="10">
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center">
+
+                    <StackPanel VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="اجمالى المبلغ" Margin="5" FontSize="16"/>
+                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.TotalPrice,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="اجمالى الخصم" Margin="5" FontSize="16"/>
+                        <ui:NumberBox FontSize="16"
+                                  Value="{Binding ViewModel.TotalDiscount}"
+                                  IsEnabled="True" 
+                                  x:Name="totalDiscount"
+                                  Text="{Binding ViewModel.TotalDiscount,StringFormat={}{0:0.00}}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="TextChanged" SourceName="totalDiscount">
+                                    <i:InvokeCommandAction Command="{Binding ViewModel.TotalDiscountChangedCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </ui:NumberBox>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="صافى المبلغ" Margin="5" FontSize="16"/>
+                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.NetPrice,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="المدفوع" Margin="5" FontSize="16"/>
+                        <ui:NumberBox x:Name="totalPayed" FontSize="16"
+                                  Text="{Binding ViewModel.TotalPayed,StringFormat={}{0:0.00}}"
+                                  Value="{Binding ViewModel.TotalPayed}"
+                                  IsEnabled="True">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="TextChanged" SourceName="totalPayed">
+                                    <i:InvokeCommandAction Command="{Binding ViewModel.TotalPayedChangedCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+
+                        </ui:NumberBox>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center" Margin="10 0">
+                        <TextBlock Text="الباقي" Margin="5" FontSize="16"/>
+                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.TotalRemaining,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button Content="استرجاع" Height="40" Width="80" Margin="10 0"
+                        FontSize="18" Command="{Binding ViewModel.AddInvoiceCommand}"
+                        />
+                </StackPanel>
+            </Border>
+
+            <ui:InfoBar Grid.Row="4" Foreground="AliceBlue"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center"
+                Title="{Binding ViewModel.InfoBarTitle}"
+                Message="{Binding ViewModel.Message}"
+                Severity="{Binding ViewModel.Saverty}"
+                IsOpen="{Binding ViewModel.Status}"
+                IsClosable="True" 
+                Visibility="{Binding ViewModel.Status,
+        Converter={StaticResource BooleanToVisibilityConverter}}"
+                />
+        </Grid>
+
+        <Grid Grid.Column="1" Margin="5 0">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0">
+
+                <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="10 0" >
+                    <TextBlock Text="اسم العميل" Margin="5" FontSize="16"/>
+                    <ui:AutoSuggestBox OriginalItemsSource="{Binding ViewModel.Customers}"
+                                       DisplayMemberPath="CustomerName"
+                                       PlaceholderText="ادخل اسم العميل"
+                                       IsTextSearchEnabled ="True"
+                                       IsSuggestionListOpen="False"
+                                       UpdateTextOnSelect ="True"
+                                       SuggestionChosen ="AutoSuggestBox_SuggestionChosen">
+
+                    </ui:AutoSuggestBox>
+
+                    <ui:Button Content="عرض"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch"
+                           Height="40"
+                           Margin="20"
+                           FontSize="20"
+                           Command="{Binding ViewModel.GetOrdersByCustomerCommand}"/>
+
+                </StackPanel>
+
+                <TextBlock Text="فواتير العميل"
+                       FontSize="18"
+                       Grid.Row="0"
+                       Foreground="Bisque"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+                <ui:ListView x:Name="ordersList" ItemsSource="{Binding ViewModel.SearchedOrderList}"
+                         SelectedItem="{Binding ViewModel.SearchedOrder}">
+                    <ui:ListView.View>
+                        <GridView >
+                            <GridView.Columns>
+                                <GridViewColumn Header="اسم العميل"
+                                                    DisplayMemberBinding="{Binding CustomerLite.CustomerName}"/>
+                                <GridViewColumn Header="التاريخ"
+                                                    DisplayMemberBinding="{Binding OrderDate,StringFormat={}{0: dd-MM-yyyy}}" />
+                                <GridViewColumn Header="اجمالي"
+                                                    DisplayMemberBinding="{Binding TotalPrice}"/>
+                                <GridViewColumn Header="باقي" 
+                                                    DisplayMemberBinding="{Binding TotalRemaining}"/>
+                            </GridView.Columns>
+                        </GridView>
+                    </ui:ListView.View>
+                </ui:ListView>
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged" SourceName="ordersList">
+                        <i:InvokeCommandAction Command="{Binding ViewModel.FillOrderCommand}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+
+            </StackPanel>
+
+            <Border Grid.Row="1"
+                    Margin="0 0 0 30"
+                    BorderBrush="Bisque"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <TextBlock 
+                       Margin="5 10" 
+                       FontSize="16">
+                    
+                    <Run Text=": القرية او المدينة " />
+                    <LineBreak/>
+                    <Run Text="{Binding ViewModel.Village}" 
+                         Foreground="LimeGreen"/>
+                
+                    <LineBreak/>
+                
+                    <Run Text=":المركز "/>
+                    <LineBreak/>
+                    <Run Text="{Binding ViewModel.City}"
+                         Foreground="Violet"/>
+                    
+                    <LineBreak/>
+                
+                    <Run Text=" :رصيد "/>
+                    <Run Text="{Binding ViewModel.Balance}"
+                         Foreground="DeepSkyBlue"/>
+                    
+                    <LineBreak/>
+                
+                    <Run Text=" :عدد الفواتير "/>
+                    <Run Text="{Binding ViewModel.BillsCount}"
+                         Foreground="BlanchedAlmond"/>
+                </TextBlock>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

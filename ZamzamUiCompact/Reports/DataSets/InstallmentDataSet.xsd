@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="InstallmentDataSet" targetNamespace="http://tempuri.org/InstallmentDataSet.xsd" xmlns:mstns="http://tempuri.org/InstallmentDataSet.xsd" xmlns="http://tempuri.org/InstallmentDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="InstallmentDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="InstallmentDataSet" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="InstallmentDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="CustomersInstallmentsTable" msprop:Generator_RowEvHandlerName="CustomersInstallmentsTableRowChangeEventHandler" msprop:Generator_RowDeletedName="CustomersInstallmentsTableRowDeleted" msprop:Generator_RowDeletingName="CustomersInstallmentsTableRowDeleting" msprop:Generator_RowEvArgName="CustomersInstallmentsTableRowChangeEvent" msprop:Generator_TablePropName="CustomersInstallmentsTable" msprop:Generator_RowChangedName="CustomersInstallmentsTableRowChanged" msprop:Generator_UserTableName="CustomersInstallmentsTable" msprop:Generator_RowChangingName="CustomersInstallmentsTableRowChanging" msprop:Generator_RowClassName="CustomersInstallmentsTableRow" msprop:Generator_TableClassName="CustomersInstallmentsTableDataTable" msprop:Generator_TableVarName="tableCustomersInstallmentsTable">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CustomerName" msprop:Generator_ColumnPropNameInTable="CustomerNameColumn" msprop:Generator_ColumnPropNameInRow="CustomerName" msprop:Generator_UserColumnName="CustomerName" msprop:Generator_ColumnVarNameInTable="columnCustomerName" type="xs:string" />
+              <xs:element name="Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_ColumnPropNameInRow="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnVarNameInTable="columnDate" type="xs:string" />
+              <xs:element name="Value" msprop:Generator_ColumnPropNameInTable="ValueColumn" msprop:Generator_ColumnPropNameInRow="Value" msprop:Generator_UserColumnName="Value" msprop:Generator_ColumnVarNameInTable="columnValue" type="xs:string" />
+              <xs:element name="CustomerId" msprop:Generator_ColumnPropNameInTable="CustomerIdColumn" msprop:Generator_ColumnPropNameInRow="CustomerId" msprop:Generator_UserColumnName="CustomerId" msprop:Generator_ColumnVarNameInTable="columnCustomerId" type="xs:string" minOccurs="0" />
+              <xs:element name="Items" msprop:Generator_ColumnPropNameInTable="ItemsColumn" msprop:Generator_ColumnPropNameInRow="Items" msprop:Generator_UserColumnName="Items" msprop:Generator_ColumnVarNameInTable="columnItems" type="xs:string" />
+              <xs:element name="Address" msprop:Generator_ColumnPropNameInTable="AddressColumn" msprop:Generator_ColumnPropNameInRow="Address" msprop:Generator_UserColumnName="Address" msprop:Generator_ColumnVarNameInTable="columnAddress" type="xs:string" />
+              <xs:element name="Remain" msprop:Generator_UserColumnName="Remain" msprop:Generator_ColumnPropNameInTable="RemainColumn" msprop:Generator_ColumnPropNameInRow="Remain" msprop:Generator_ColumnVarNameInTable="columnRemain" type="xs:string" minOccurs="0" />
+              <xs:element name="Phone" msprop:Generator_ColumnPropNameInRow="Phone" msprop:Generator_ColumnPropNameInTable="PhoneColumn" msprop:Generator_ColumnVarNameInTable="columnPhone" msprop:Generator_UserColumnName="Phone" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,55 @@
+﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Zamzam.Application.DTOs.V1;
+using Zamzam.Application.Interfaces.Repositories;
+using Zamzam.Domain.V1.Entites;
+using Zamzam.Shared;
+
+namespace Zamzam.Application.Features.V1.CollectorVillages.Commands.Delete;
+
+public record CollectorVillageDeleteCommand() : IRequest<Result<CollectorVillageDto>>
+{
+    public int CollectorId { get; set; }
+    public int VillageId { get; set; }
+}
+
+internal class CollectorVillageDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CollectorVillageDeleteCommand, Result<CollectorVillageDto>>
+{
+    public async Task<Result<CollectorVillageDto>> Handle(CollectorVillageDeleteCommand request, CancellationToken cancellationToken)
+    {
+
+        CollectorVillage village = new();
+
+        var villages = unitOfWork.Repository<CollectorVillage>().Entities
+            .Where(x => x.VillageId == request.VillageId)
+            .Include(x => x.Employee)
+            .ToList();
+        if(villages.Count != 0)
+        {
+            if(villages.Count != 1)
+                foreach(var vilag in villages)
+                {
+                    if(vilag.CollectorId == 64)
+                        continue;
+
+                    unitOfWork.Repository<CollectorVillage>().HardDelete(vilag);
+                }
+
+            village = villages.First();
+
+            if(village.CollectorId != request.CollectorId && village.CollectorId != 64)
+                return await Result<CollectorVillageDto>.FailureAsync($"هذه المنطقة مسجلة لدى المحصل  {village.Employee?.Name ?? ""}");
+        }
+        village.CollectorId = 64;
+        var toUpdated = village != null ? await unitOfWork.Repository<CollectorVillage>()
+            .UpdateAsync(village) : null;
+
+        village?.AddDomainEvent(new CollectorVillageDeletedEvent(village));
+
+        int count = await unitOfWork.Save(cancellationToken);
+
+        return count > 0 ? await Result<CollectorVillageDto>.SuccessAsync((CollectorVillageDto)toUpdated)
+            : await Result<CollectorVillageDto>.FailureAsync("لم يتم حذف تسجيل المنطقة للمحصل");
+
+    }
+}

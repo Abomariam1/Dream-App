@@ -1,0 +1,13 @@
+﻿global using CsvHelper;
+global using CsvHelper.Configuration;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Hosting;
+global using System.Globalization;
+global using System.Text.Json;
+global using Zamzam.Application.Extentions;
+global using Zamzam.EF.Extensions;
+global using Zamzam.Infrastructure.Extensions;
+global using Zamzam.Seeding.Converters;
+global using Zamzam.Seeding.Models;
+global using Zamzam.Seeding.Services;

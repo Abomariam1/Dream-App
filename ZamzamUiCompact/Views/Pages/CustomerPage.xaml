@@ -1,0 +1,278 @@
+﻿<Page x:Class="ZamzamUiCompact.Views.Pages.CustomerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ZamzamUiCompact.Views.Pages"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      xmlns:pages="clr-namespace:ZamzamUiCompact.ViewModels.Pages"
+      d:DataContext="{d:DesignInstance Type=local:CustomerPage}"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1800"
+      ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+      ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      x:Name="CustPage"
+      FontSize="14">
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded" SourceName="CustPage">
+            <i:InvokeCommandAction Command="{Binding ViewModel.SatartUpCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <Grid Name="newCustomerGrid">
+
+        <Grid.Resources>
+            <Style TargetType="StackPanel">
+                <Setter Property="Margin" Value="10"/>
+            </Style>
+        </Grid.Resources>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            
+            <Grid >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <StackPanel >
+                        <TextBlock Text="اسم العميل" Margin="5" FontSize="16"/>
+                        <ui:TextBox Text="{Binding ViewModel.CustomerName}"/>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="1رقم التليفون" Margin="5" FontSize="16"/>
+                        <ui:TextBox Text="{Binding ViewModel.PhoneNumber1}"/>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="2رقم التليفون" Margin="5" FontSize="16"/>
+                        <ui:TextBox Text="{Binding ViewModel.PhoneNumber2}"/>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="العنوان1" Margin="5" />
+                        <ui:TextBox Text="{Binding ViewModel.Address1}"/>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="العنوان2" Margin="5" />
+                        <ui:TextBox Text="{Binding ViewModel.Address2}"/>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="الرقم القومي" Margin="5"/>
+                        <ui:TextBox Text="{Binding ViewModel.NationalId}"/>
+                    </StackPanel>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" x:Name="Stack2">
+
+                    <StackPanel >
+                        <TextBlock Text="ملاحظات" Margin="5" FontSize="16"/>
+                        <ui:TextBox FontSize="16" Text="{Binding ViewModel.Notes}"/>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="المحافظة" Margin="5" FontSize="16"/>
+                        <ComboBox x:Name="CustGovCbo" ItemsSource="{Binding ViewModel.GovernorateList}"
+                                DisplayMemberPath="ArabicName"
+                                SelectedItem="{Binding ViewModel.Governorate}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged" SourceName="CustGovCbo">
+                                    <i:InvokeCommandAction Command="{Binding ViewModel.GetCitiesCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+
+
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="المركز" Margin="5" FontSize="16"/>
+                        <ComboBox x:Name="CustCityCBo" ItemsSource="{Binding ViewModel.CityList}"
+                                DisplayMemberPath="ArabicName"
+                                SelectedItem="{Binding ViewModel.City}"
+                                >
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged" SourceName="CustCityCBo">
+                                    <i:InvokeCommandAction Command="{Binding ViewModel.GetVIllagesCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel >
+                        <TextBlock Text="المدينة / القرية" Margin="5" FontSize="16"/>
+                        <ComboBox x:Name="CustVillageCbo" ItemsSource="{Binding ViewModel.VillageList}"
+                                DisplayMemberPath="VillageName"
+                                SelectedItem="{Binding ViewModel.Village}"
+                                >
+                        </ComboBox>
+                    </StackPanel>
+
+                    <CheckBox Margin="10" Content="في القائمة السوداء"
+                            IsChecked="{Binding ViewModel.IsBlackList}"/>
+
+                    <CheckBox Margin="10" Content="يواجه مشكلة"
+                            IsChecked="{Binding ViewModel.HasProplem}"/>
+
+                </StackPanel>
+                <StackPanel Grid.Row="1"
+                            Orientation="Horizontal"
+                            Grid.ColumnSpan="2"
+                            Margin="10"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+                    <Button Content="اضافة" Height="40" Width="100" Margin="10 0"
+                        FontSize="18" Command="{Binding ViewModel.AddCommand}"/>
+
+                    <Button Content="تعديل" Height="40" Width="100" Margin="10 0"
+                        FontSize="18" Command="{Binding ViewModel.UpdateCommand}"/>
+                </StackPanel>
+
+            </Grid>
+
+
+            <ui:DataGrid Grid.Column="2" ItemsSource="{Binding ViewModel.Customers}"
+                            SelectedItem="{Binding ViewModel.Customer}"
+                            AutoGenerateColumns="False"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                             
+                            MaxHeight="500">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" FontWeight="Bold"/>
+                    <DataGridTextColumn Header="رقم التليفون1" Binding="{Binding Phone1}"/>
+                    <DataGridTextColumn Header="رقم التليفون2" Binding="{Binding Phone2}"/>
+                    <DataGridTextColumn Header="العنوان1" Binding="{Binding Address1}"/>
+                    <DataGridTextColumn Header="العنوان2" Binding="{Binding Address2}"/>
+                    <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes}"/>
+                    <DataGridCheckBoxColumn Header="لديه مشكلة" Binding="{Binding IsProplem}"/>
+                    <DataGridCheckBoxColumn Header="القائمة السوداء" Binding="{Binding IsBlackList}"/>
+                </ui:DataGrid.Columns>
+                <ui:DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{StaticResource ApplicationBackgroundBrush}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ui:DataGrid.RowStyle>
+                
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding ViewModel.FillTextsCommand}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+
+            </ui:DataGrid>
+        </Grid>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+
+                <StackPanel >
+                    <TextBlock Text="المحافظة" Margin="5" FontSize="16"/>
+                    <ComboBox x:Name="govCBo"
+                              ItemsSource="{Binding ViewModel.GovernorateList}"
+                              DisplayMemberPath="ArabicName"
+                              MinWidth="150"
+                              SelectedItem="{Binding ViewModel.GovernorateSearch}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged" SourceName="govCBo">
+                            <i:InvokeCommandAction Command="{Binding ViewModel.GetSearchedCitiesCommand}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel >
+                    <TextBlock Text="المركز" Margin="5" FontSize="16"/>
+                <ComboBox x:Name="cityCBo" ItemsSource="{Binding ViewModel.CitiesCOllection}"
+                              DisplayMemberPath="ArabicName"
+                              MinWidth="150"  
+                              SelectedItem="{Binding ViewModel.SearchCity}"
+                                >
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged" SourceName="cityCBo">
+                            <i:InvokeCommandAction Command="{Binding ViewModel.GetSearchedVIllagesCommand}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+
+                    </ComboBox>
+                </StackPanel>
+
+            <StackPanel >
+                    <TextBlock Text="المدينة / القرية" Margin="5" FontSize="16"/>
+                    <ComboBox x:Name="villageCBo" ItemsSource="{Binding ViewModel.VillageCollection}"
+                              MinWidth="150" 
+                              DisplayMemberPath="VillageName"
+                              SelectedItem="{Binding ViewModel.SearchVillage}"
+                                >
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged" SourceName="villageCBo">
+                            <i:InvokeCommandAction Command="{Binding ViewModel.GetByVillageCommand}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </ComboBox>
+                </StackPanel>
+                    
+            <StackPanel Margin="30 10">
+                <TextBlock Text="كل المدن / القرى" Margin="5" FontSize="16"/>
+                <ui:AutoSuggestBox  x:Name="AutoVillageBox"  MinWidth="200"
+                                            OriginalItemsSource="{Binding ViewModel.AllVillages}" 
+                                            DisplayMemberPath="VillageName"
+                                            PlaceholderText="بحث عن قرية"
+                                            IsTextSearchEnabled="True" 
+                                            IsSuggestionListOpen="False"
+                                            UpdateTextOnSelect="True"
+                                            IsTextSearchCaseSensitive ="False"
+                                            SuggestionChosen="AutoVillageBox_SuggestionChosen"
+                                            >
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SuggestionChosen" SourceName="AutoVillageBox">
+                            <i:InvokeCommandAction Command="{Binding ViewModel.GetByVillageCommand}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+
+                </ui:AutoSuggestBox>
+            </StackPanel>
+        </StackPanel>
+        
+        <ui:InfoBar  Grid.Row="2" Foreground="AliceBlue"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Title="{Binding ViewModel.InfoBarTitle}"
+                            Message="{Binding ViewModel.Message}"
+                            Severity="{Binding ViewModel.Saverty}"
+                            IsOpen="{Binding ViewModel.Status}"
+                            IsClosable="True" 
+                            Visibility="{Binding ViewModel.Status,
+                    Converter={StaticResource BooleanToVisibilityConverter}}"
+                            />
+
+    </Grid>
+        
+</Page>

@@ -1,0 +1,171 @@
+﻿<Page x:Class="ZamzamUiCompact.Views.Pages.Queries.CombienDailyPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ZamzamUiCompact.Views.Pages.Queries"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" 
+      xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      xmlns:glob="clr-namespace:System.Globalization;assembly=mscorlib"
+      d:DataContext="{d:DesignInstance Type=local:CombienDailyPage}"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1700"
+      ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+      ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False"
+      x:Name="dailyCombien"
+      Title="CombienDailyPage">
+    <Page.Resources>
+        <ObjectDataProvider x:Key="date" ObjectType="{x:Type sys:DateTime}"/>
+    </Page.Resources>
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded" SourceName="dailyCombien">
+            <i:InvokeCommandAction Command="{Binding ViewModel.GetCombienationCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <Grid >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="5*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0"
+                BorderBrush="Bisque"
+                BorderThickness="1"
+                CornerRadius="10">
+                <StackPanel>
+                    <TextBlock  Margin="20"
+                                FontSize="16">
+                        <Run Text="اجمالي تحصيل شهر"/>
+                        <Run Text=" "/>
+                        <Run Text="{Binding Source={StaticResource date}
+                            ,Mode=OneWay,Path=Now
+                            ,ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}
+                            ,StringFormat={}{0:MMMM} }" 
+                             Foreground="DarkKhaki"
+                             FontSize="18"
+                             />
+                    </TextBlock>
+                    <ui:ListView ItemsSource="{Binding ViewModel.MonthlycombiendModels}">
+                        <ListView.View>
+                            <GridView>
+                                <GridView.Columns>
+                                    <GridViewColumn Header="المحصل"
+                                            DisplayMemberBinding="{Binding CollectorName}"/>
+                                    <GridViewColumn Header="المجموع" 
+                                            DisplayMemberBinding="{Binding Total}"/>
+                                </GridView.Columns>
+                            </GridView>
+                        </ListView.View>
+                    </ui:ListView>
+                    <StackPanel Orientation="Horizontal" Margin="20">
+                        <TextBlock Text="Total" 
+                                   Margin="20 0"
+                                   FontSize="18"/>
+                        <TextBlock Text="{Binding ViewModel.MonthlyTotal}"
+                                    FontSize="18"
+                                   Foreground="LightGreen"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="1" 
+                BorderBrush="Bisque"
+                BorderThickness="2"
+                CornerRadius="10">
+                <Grid >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <ui:Button Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Height="60"
+                        FontSize="22"
+                        Margin="20 0"
+                               Command="{Binding ViewModel.PrintCombienationCommand}"
+                        Content="تصدير الي اكسيل"/>
+                </Grid>
+
+            </Border>
+        </Grid>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="5*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0"
+                BorderBrush="Bisque"
+                BorderThickness="1"
+                CornerRadius="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="التحصيل من يوم" Margin="20 5 5 0"
+                                FontSize="16"/>
+                        <DatePicker DisplayDate="{Binding ViewModel.CollectingDate,StringFormat={}{0:dd-MM-yyyy}}"
+                                    SelectedDate="{Binding ViewModel.CollectingDateFrom,StringFormat={}{0:dd-MM-yyyy}}"
+                                    MinWidth="120"/>
+                        <TextBlock Text="الي يوم" Margin="20 5 5 0"
+        FontSize="16"/>
+                        <DatePicker DisplayDate="{Binding ViewModel.CollectingDateTo,StringFormat={}{0:dd-MM-yyyy}}"
+            SelectedDate="{Binding ViewModel.CollectingDate,StringFormat={}{0:dd-MM-yyyy}}"
+            MinWidth="120"/>
+
+                        <ui:Button Margin="20 0" Content="عرض"
+                                   Command="{Binding ViewModel.GetDailyCombienCommand}"/>
+                    </StackPanel>
+                    <ui:ListView ItemsSource="{Binding ViewModel.DailycombiendModels}">
+                        <ListView.View>
+                            <GridView>
+                                <GridView.Columns>
+                                    <GridViewColumn Header="المحصل"
+                                            DisplayMemberBinding="{Binding CollectorName}"/>
+                                    <GridViewColumn Header="المجموع" 
+                                            DisplayMemberBinding="{Binding Total}"/>
+                                </GridView.Columns>
+                            </GridView>
+                        </ListView.View>
+                    </ui:ListView>
+                    <StackPanel Orientation="Horizontal" Margin="20">
+                        <TextBlock Text="Total" 
+                                   Margin="20 0"
+                                   FontSize="18"/>
+                        <TextBlock Text="{Binding ViewModel.DailyTotal}"
+                                    FontSize="18"
+                                   Foreground="LightGreen"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="1" 
+                BorderBrush="Bisque"
+                BorderThickness="2"
+                CornerRadius="10">
+                <Grid >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <ui:Button Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Height="60"
+                        FontSize="22"
+                        Margin="20 0"
+                               Command="{Binding ViewModel.PrintDailyCombienationCommand}"
+                        Content="تصدير الي اكسيل"/>
+                </Grid>
+
+            </Border>
+        </Grid>
+
+    </Grid>
+</Page>

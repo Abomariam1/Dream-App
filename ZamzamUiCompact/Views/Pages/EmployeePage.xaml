@@ -1,0 +1,396 @@
+﻿<Page x:Class="ZamzamUiCompact.Views.Pages.EmployeePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+      xmlns:local="clr-namespace:ZamzamUiCompact.Views.Pages" 
+      xmlns:models ="clr-namespace:ZamzamUiCompact.Models"
+      xmlns:pages="clr-namespace:ZamzamUiCompact.ViewModels.Pages" 
+      xmlns:helpers="clr-namespace:ZamzamUiCompact.Helpers" 
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      d:DataContext="{d:DesignInstance Type=local:EmployeePage}"
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="1400"
+      ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+      ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      x:Name="employeepage"
+      FontSize="16"
+      ScrollViewer.CanContentScroll="False"
+      Title="EmployeePage">
+    <Page.Resources>
+        <helpers:BytesToImageConverter x:Key="BytesToImageConverter"/>
+    </Page.Resources>
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded" SourceName="employeepage">
+            <i:InvokeCommandAction Command="{Binding ViewModel.StartUpCommand}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!--Form-->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="100"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" x:Name="empGrid">
+                <Grid.ColumnDefinitions >
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="10 0">
+
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="الاسم:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="ادخل اسم الموظف" 
+                                        Text="{Binding ViewModel.EmployeeName}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="تليفون1:"  MinWidth="90"
+                                          Margin="5" VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="ادخل رقم التليفون" 
+                                        Text="{Binding ViewModel.Phone1}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="تليفون2:"  MinWidth="90"
+                            Margin="5" VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="ادخل رقم التليفون" 
+                                        Text="{Binding ViewModel.Phone2}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="العنوان1:" MinWidth="90"
+                                          Margin="5" VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="العنوان" 
+                                        Text="{Binding ViewModel.Address1}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="2العنوان:" MinWidth="90"
+                                          Margin="5" VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="العنوان"
+                                        Text="{Binding ViewModel.Address2}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.Row="0" Margin="10 0">
+                    <DockPanel Margin="0 5"
+                HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="المحافظة:"
+                            MinWidth="90"
+                            Grid.Column="0"
+                            Margin="5"
+                            VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CboEMpGove"
+                                      ItemsSource="{Binding ViewModel.GovernoratesList}"
+                                      SelectedItem="{Binding ViewModel.Governorate}"
+                                      DisplayMemberPath="ArabicName"
+                                      IsEditable="False"
+                                      >
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged" SourceName="CboEMpGove">
+                                        <i:InvokeCommandAction Command="{Binding ViewModel.GetCitiesCommand}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="المركز:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CboEMpCity"
+                                      ItemsSource="{Binding ViewModel.CitesList}"
+                                      SelectedItem="{Binding ViewModel.City}"
+                                      DisplayMemberPath="ArabicName"
+                                      IsEditable="False" >
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged" SourceName="CboEMpCity">
+                                        <i:InvokeCommandAction Command="{Binding ViewModel.GetVIllagesCommand}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="القرية / المدينة:"
+                            MinWidth="90"
+                            Margin="5"
+                            VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CboEMpVillage" ItemsSource="{Binding ViewModel.VillagesList}"
+                                      SelectedItem="{Binding ViewModel.SelectedVillage}"
+                                      DisplayMemberPath="ArabicName"
+                                      IsEditable="False" >
+                            </ComboBox>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5"
+                HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="الرقم القومي:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="ادخل الرقم القومي المكون من 14 رقم"
+                                        Text="{Binding ViewModel.NationalId}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="تاريخ الميلاد:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <DatePicker HorizontalAlignment="Stretch"
+                                        SelectedDate="{Binding ViewModel.BirthDate}"
+                                        SelectedDateFormat="Short"
+                                        FirstDayOfWeek="Saturday" />
+                        </StackPanel>
+                    </DockPanel>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" >
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+
+                            <ui:TextBlock Text="المسمى الوظيفي:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="المسمى الوظيفي"
+                                        Text="{Binding ViewModel.JobTitel}"/>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="تاريخ التعيين:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <DatePicker HorizontalAlignment="Stretch"
+                                SelectedDate="{Binding ViewModel.HireDate}"
+                                SelectedDateFormat="Short" FirstDayOfWeek="Saturday" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DockPanel Margin="0 5"  HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="المرتب:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ui:NumberBox x:Name="num"
+                                          PlaceholderText="{Binding RelativeSource={RelativeSource Mode=Self},Path=Minimum,StringFormat=C}" 
+                                          SmallChange="10" LargeChange="100"
+                                          Minimum="1000" Maximum="100000"
+                                          Value="{Binding ViewModel.Salary,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                          KeyDown="NumberBox_KeyDown"
+                                          />
+                        </StackPanel>
+                    </DockPanel>
+                    
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="المؤهلات:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ui:TextBox PlaceholderText="المؤهلات" 
+                                        Text="{Binding ViewModel.Qualification}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    
+                    <DockPanel Margin="0 5" HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="القسم:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CboDepartment"
+                                      ItemsSource="{Binding ViewModel.Departments}"
+                                      SelectedItem="{Binding ViewModel.SelectedDepartment}"
+                                      DisplayMemberPath="DepartmentName">
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    
+                    <DockPanel Margin="0 5"
+                               HorizontalAlignment="Stretch">
+                        <StackPanel Margin="0 0 0 10">
+                            <ui:TextBlock Text="الموقف من العمل:"
+                                          MinWidth="90"
+                                          Margin="5"
+                                          VerticalAlignment="Center"/>
+                            <ComboBox SelectedIndex="{Binding ViewModel.IsActive}" >
+                                <ComboBoxItem Content="يعمل"/>
+                                <ComboBoxItem Content="لا يعمل"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                    </DockPanel>
+
+                    <!--<DockPanel Margin="0 5"
+                               HorizontalAlignment="Stretch">
+
+                        <ui:Image CornerRadius="10" Height="150" 
+                                  Source="{Binding ViewModel.Photo,Mode=TwoWay,
+                                          Converter={StaticResource BytesToImageConverter},FallbackValue={StaticResource defaultImage}}"
+                                  Width="{Binding RelativeSource={RelativeSource Mode=Self},Path=Height}"
+                                  BorderThickness="1" BorderBrush="Wheat"
+                            />
+                        <Button Content="اضافة صورة" Command="{Binding ViewModel.AddPhotoCommand}"/>
+
+                    </DockPanel>-->
+
+                </StackPanel>
+
+            </Grid>
+            <!--Buttoms-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Grid.Column="0" Grid.ColumnSpan="3"
+                        HorizontalAlignment="Center" Margin="0 20">
+                <ui:Button Content="جديد" Height="45" Width="70"
+                           CornerRadius="5" Margin="10 0"
+                           Command="{Binding ViewModel.NewEmployeeCommand}"/>
+                <ui:Button Content="اضافة" Height="45" Width="70"
+                           CornerRadius="5" Margin="10 0"
+                           Command="{Binding ViewModel.AddCommand}"
+                           IsEnabled="{Binding ViewModel.Enabled}"/>
+                <ui:Button Content="تعديل" Height="45" Width="70"
+                           CornerRadius="5" Margin="10 0"
+                           Command="{Binding ViewModel.UpdateCommand}"
+                           IsEnabled="{Binding ViewModel.Enabled}"/>
+                <ui:Button Content="حذف" Height="45" Width="70"
+                           CornerRadius="5" Margin="10 0"
+                           Command="{Binding ViewModel.DeleteCommand}"
+                           IsEnabled="{Binding ViewModel.Enabled}"/>
+                <ui:Button Content="بحث" Height="45" Width="70"
+                           CornerRadius="5" Margin="10 0"/>
+                <ui:AutoSuggestBox x:Name="autoBox"
+                                   MinWidth="250"
+                                   OriginalItemsSource="{Binding ViewModel.Employees}"
+                                   DisplayMemberPath="EmployeeName"
+                                   IsTextSearchCaseSensitive="False"
+                                   IsSuggestionListOpen="False"
+                                   UpdateTextOnSelect="True"
+                                   PlaceholderText="بحث باسم الموظف"
+                                   SuggestionChosen="autoBox_SuggestionChosen"
+                            >
+                    <!--<i:Interaction.Triggers>
+                <i:EventTrigger EventName="TextChanged" SourceName="{Binding ElementName=autoBox}" >
+                    <i:InvokeCommandAction Command="{Binding ViewModel.TextChangedAutoBoxCommand}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>-->
+                </ui:AutoSuggestBox>
+            </StackPanel>
+
+            <!--InfoBar-->
+            <StackPanel Grid.Row="2">
+                <ui:InfoBar Grid.Row="2" Foreground="AliceBlue"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center"
+                Title="{Binding ViewModel.InfoBarTitle}"
+                Message="{Binding ViewModel.Message}"
+                Severity="{Binding ViewModel.Saverty}"
+                IsOpen="{Binding ViewModel.Status}"
+                IsClosable="True" 
+                Visibility="{Binding ViewModel.Status,
+                            Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </StackPanel>
+        </Grid>
+        
+        <!--TreeView-->
+        <ui:DynamicScrollViewer Grid.Column="1"
+                                VerticalScrollBarVisibility="Visible"
+                                IsScrollingVertically="True"
+                                VerticalAlignment="Top"
+                                >
+            <TreeView x:Name="trview"
+                      Height="800"
+                      Margin="10 0"
+                      Padding="10"
+                      ItemsSource="{Binding ViewModel.Departments}"
+                      
+                      SelectedItemChanged="TreeView_SelectedItemChanged" >
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate DataType="{x:Type models:DepartmentModel}" ItemsSource="{Binding Employees}">
+                            <TextBlock Text="{Binding DepartmentName}" />
+                        <HierarchicalDataTemplate.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:EmployeeModel}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding EmployeeName}" Foreground="Beige"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </HierarchicalDataTemplate.ItemTemplate>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+
+                    <!--<TreeView.Resources>
+                    <HierarchicalDataTemplate DataType="{x:Type models:DepartmentModel}">
+                        <TextBlock Text="{Binding DepartmentName}"/>
+                    </HierarchicalDataTemplate>
+                    <HierarchicalDataTemplate DataType="{x:Type models:EmployeeModel}">
+                        <TextBlock Text="{Binding EmployeeName}"/>
+                    </HierarchicalDataTemplate>
+                </TreeView.Resources>-->
+                
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectedItemChanged">
+                        <i:InvokeCommandAction Command="{Binding ViewModel.FillProperitiesCommand}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </TreeView>
+        </ui:DynamicScrollViewer>
+    </Grid>
+</Page>
