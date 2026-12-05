@@ -1,11 +1,12 @@
-﻿using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.DTOs.V1.Lite;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.DTOs.V1.Lite;
 
-namespace Zamzam.Application.DTOs.V1;
-public class SaleResponse: DtoBase
+namespace Dream.Application.DTOs.V1;
+
+public class SaleResponse : DtoBase
 {
-    public int OrderId { get; set; }
-    public CustomerLiteDto CustomerLite { get; set; }
+    public Guid OrderId { get; set; }
+    public CustomerLiteDto? CustomerLite { get; set; }
     public DateTime OrderDate { get; set; } = DateTime.Now.Date;
     public decimal TotalPrice { get; set; }
     public decimal TotalDiscount { get; set; }

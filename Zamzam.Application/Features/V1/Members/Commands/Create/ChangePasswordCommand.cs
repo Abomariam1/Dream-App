@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Zamzam.Application.Security;
-using Zamzam.Shared;
+using Dream.Application.Security;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Members.Commands.Create;
+namespace Dream.Application.Features.V1.Members.Commands.Create;
 public record ChangePasswordCommand(string UserName, string OldPassword, string NewPassword, string ConfirmNewPassword): IRequest<Result<int>>;
 
 internal class ChangePasswordCommandHandler(UserManager<ApplicationUser> _userManager): IRequestHandler<ChangePasswordCommand, Result<int>>

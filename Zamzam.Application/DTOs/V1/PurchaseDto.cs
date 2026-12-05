@@ -1,11 +1,11 @@
-﻿using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
 
-namespace Zamzam.Application.DTOs.V1;
+namespace Dream.Application.DTOs.V1;
 
 public class PurchaseDto : DtoBase
 {
-    public int PurchaseId { get; set; }
+    public Guid PurchaseId { get; set; }
     public int SuppInvID { get; set; } // رقم فاتورة المورد
     public DateTime OrderDate { get; set; }
     public decimal TotalPrice { get; set; }
@@ -13,8 +13,8 @@ public class PurchaseDto : DtoBase
     public decimal TotalPayed { get; set; } // اجمالي المدفوع
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
     public InvoiceType InvoiceType { get; set; } // كاش او اجل
-    public int EmployeeId { get; set; }
-    public int SupplierId { get; set; }
+    public Guid EmployeeId { get; set; }
+    public Guid SupplierId { get; set; }
     public List<OrderDetailsDto> Details { get; set; } = [];
 
 

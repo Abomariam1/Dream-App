@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Maintainences.Queries.Common;
+namespace Dream.Application.Features.V1.Maintainences.Queries.Common;
 
-public record GetMaintenanceCustomersQuery(int VillageId) : IRequest<Result<List<CustomerLiteDto>>>;
+public record GetMaintenanceCustomersQuery(Guid VillageId) : IRequest<Result<List<CustomerLiteDto>>>;
 
 public class GetMaintenanceCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetMaintenanceCustomersQuery, Result<List<CustomerLiteDto>>>
 {

@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Seeding.Models;
+﻿namespace Dream.Seeding.Models;
 public sealed class SellMap: ClassMap<SalesModelSeading>
 {
     public SellMap()

@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1;
+﻿namespace Dream.Application.DTOs.V1;
 public class CustomSaleOrderDto
 {
     public string CustomerName { get; set; } = string.Empty;

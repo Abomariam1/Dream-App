@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
-using Zamzam.Application.Features.V1.Builders;
+using Dream.Application.Features.V1.Builders;
 
-namespace Zamzam.Application.Extentions;
+namespace Dream.Application.Extentions;
 
 public static class IServiceCollectionExtensions
 {

@@ -1,7 +1,8 @@
-﻿using Zamzam.Domain.V1.Common;
+﻿using Dream.Domain.V1.Common;
 
-namespace Zamzam.Domain.V1.Entites;
-public class City: BaseAuditableEntity
+namespace Dream.Domain.V1.Entites;
+
+public class City : BaseAuditableEntity
 {
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
@@ -9,8 +10,7 @@ public class City: BaseAuditableEntity
     public string Capital { get; set; } = "";
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
-    public int GovernorateId { get; set; }
-    public Guid GovernorateGuid { get; set; }
+    public Guid GovernorateId { get; set; }
     public virtual Governorate? Governorate { get; set; } = new();
     public virtual ICollection<Village>? Villages { get; set; } = [];
 

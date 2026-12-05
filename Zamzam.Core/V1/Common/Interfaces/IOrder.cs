@@ -1,9 +1,9 @@
-﻿using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
 
-namespace Zamzam.Domain.V1.Common.Interfaces;
+namespace Dream.Domain.V1.Common.Interfaces;
 
-public interface IOrder: IEntity
+public interface IOrder : IEntity
 {
     public DateTime OrderDate { get; set; }
     public decimal TotalPrice { get; set; }
@@ -13,7 +13,7 @@ public interface IOrder: IEntity
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
     public OrderType OrderType { get; set; } // نوع العملية {بيع, شراء, مرتجع مبيعات, مرتجع مشتريات } و
     public InvoiceType InvoiceType { get; set; } // نوع الفاتورة {كاش,اجل} و
-    public int EmployeeId { get; set; } // الموظف المسؤول عن العملية
+    public Guid EmployeeId { get; set; } // الموظف المسؤول عن العملية
     public ICollection<OrderDetail> OrderDetails { get; set; }
 
 }

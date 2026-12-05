@@ -1,6 +1,6 @@
-﻿using Zamzam.Application.DTOs.V1.Email;
+﻿using Dream.Application.DTOs.V1.Email;
 
-namespace Zamzam.Application.Interfaces;
+namespace Dream.Application.Interfaces;
 
 public interface IEmailService
 {

@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.CustomerInstallments.Commands.Create;
+namespace Dream.Application.Features.V1.CustomerInstallments.Commands.Create;
 
-public record CreateCustomerInstallmentCommand(int CustomerId, decimal Balance, decimal InstalmentValue)
+public record CreateCustomerInstallmentCommand(Guid CustomerId, decimal Balance, decimal InstalmentValue, Guid CreatedBy)
     : IRequest<Result<CustomerInstallmentDto>>;
 
 internal class CreateCustomerInstallmentCommandHandler(IUnitOfWork unitOfWork)
@@ -18,16 +18,15 @@ internal class CreateCustomerInstallmentCommandHandler(IUnitOfWork unitOfWork)
             .GetByNameAsync(x => x.CustomerId == request.CustomerId);
         try
         {
-            if(customer == null || customer.CustomerId <= 0)
+            if(customer == null || customer.CustomerId == Guid.Empty)
             {
                 CustomerInstallment? newCustmer = new()
                 {
-                    EntityId = Guid.CreateVersion7(),
+                    Id = Guid.CreateVersion7(),
                     CustomerId = request.CustomerId,
-                    CustomerGuid = customer != null ? customer.CustomerGuid : Guid.CreateVersion7(),
                     Balance = request.Balance,
                     InstalmentValue = request.InstalmentValue,
-                    CreatedBy = "Mostafa",
+                    CreatedBy = request.CreatedBy,
                     LastPayment = DateTime.Now,
                 };
                 CustomerInstallment? added = await unitOfWork.Repository<CustomerInstallment>().AddAsync(newCustmer);

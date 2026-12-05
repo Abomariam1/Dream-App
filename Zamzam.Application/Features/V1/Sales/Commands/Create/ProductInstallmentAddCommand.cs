@@ -1,10 +1,10 @@
 ﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Create;
+namespace Dream.Application.Features.V1.Sales.Commands.Create;
 
 public record ProductInstallmentAddCommand(List<ProductInstallmentDto> ProductInstallments) : IRequest<Result<bool>>;
 internal class ProductInstallmentAddCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<ProductInstallmentAddCommand, Result<bool>>

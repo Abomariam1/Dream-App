@@ -157,8 +157,6 @@
                                                 )
                                                 <Run Text="{Binding CustomerCount}"/>
                                                 (
-                                                <Run Text="   "/>
-                                                <Run Text="{Binding TotalBalance,StringFormat={}{0:####}}"/>
                                         </TextBlock>
 
                                     </DataTemplate>

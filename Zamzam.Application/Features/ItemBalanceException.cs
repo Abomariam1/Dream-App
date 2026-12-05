@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.Features
+﻿namespace Dream.Application.Features
 {
     [Serializable]
     internal class ItemBalanceException: Exception

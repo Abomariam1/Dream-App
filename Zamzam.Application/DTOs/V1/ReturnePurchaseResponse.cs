@@ -1,8 +1,8 @@
-﻿namespace Zamzam.Application.DTOs.V1;
-public class ReturnePurchaseResponse: DtoBase
+﻿namespace Dream.Application.DTOs.V1;
+
+public class ReturnePurchaseResponse : DtoBase
 {
-    public Guid EntityId { get; set; }
-    public int PurchaseId { get; set; }
+    public Guid PurchaseId { get; set; }
     public int SuppInvID { get; set; }
     public DateTime OrderDate { get; set; }
     public decimal TotalPrice { get; set; }
@@ -11,8 +11,8 @@ public class ReturnePurchaseResponse: DtoBase
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
     public int InvoiceType { get; set; }
     public string ResonForReturn { get; set; } = string.Empty;
-    public int EmployeeId { get; set; }
-    public int SupplierId { get; set; }
+    public Guid EmployeeId { get; set; }
+    public Guid SupplierId { get; set; }
     public List<OrderDetailsDto>? Details { get; set; }
 
 }

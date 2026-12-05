@@ -3,7 +3,7 @@ using ZamzamUiCompact.ViewModels.Pages.Common;
 
 namespace ZamzamUiCompact.ViewModels.Pages;
 
-public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService): OrderViewModel
+public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService) : OrderViewModel
 {
     const string RePurchaseController = "ReturnPurchase";
     const string purchaseController = "Purchase";
@@ -44,8 +44,8 @@ public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDi
         if(employees.Count == 0)
             Validate("لايوجد موظفين", "Error", InfoBarSeverity.Error);
 
-        //List<ItemModel> items = await GetItems();
-        //Items = new ObservableCollection<ItemModel>(items);
+        //List<ProductModel> items = await GetItems();
+        //Items = new ObservableCollection<ProductModel>(items);
 
         List<PurchasesInvSuppModel> invSuppModels = await GetPurchasesList();
         PurchasesList = new ObservableCollection<PurchasesInvSuppModel>(invSuppModels);
@@ -60,17 +60,16 @@ public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDi
         Purchase = await GetPurchase(PurchasesInv.PurchaseId);
         if(Purchase != null && Purchase.Details != null)
         {
-            ItemLite item = new();
-            Items.Clear();
+            ProductLite item = new();
+            Products.Clear();
             Purchase.Details.ForEach(x =>
             {
-                item.ItemId = x.ItemId;
-                item.ItemName = x.ItemName!;
-                Items.Add(item);
+                item.ProductId = x.ProductId;
+                item.ProductName = x.ProductName!;
+                Products.Add(item);
             }
             );
-        }
-        else
+        } else
             Validate("لم يتم ايجاد الفاتورة", "Error", InfoBarSeverity.Error);
 
     }
@@ -78,8 +77,8 @@ public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDi
     [RelayCommand]
     public void AddReturnOrderDetails()
     {
-        int qt = Purchase.Details!.Single(x => x.ItemId == Item.ItemId).Quantity;
-        decimal prc = Purchase.Details!.Single(x => x.ItemId == Item.ItemId).Price;
+        int qt = Purchase.Details!.Single(x => x.ProductId == Product.ProductId).Quantity;
+        decimal prc = Purchase.Details!.Single(x => x.ProductId == Product.ProductId).Price;
         if(Quantity > qt)
         {
             Validate($" الكمية المرتجعة اكبر من الكمية في الفاتورة, اقصي كمية هي {qt}", "Error", InfoBarSeverity.Error);
@@ -92,19 +91,18 @@ public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDi
 
         }
 
-        OrderDetailsModel? item = OrderDetails.FirstOrDefault(x => x.ItemId == Item.ItemId);
+        OrderDetailsModel? item = OrderDetails.FirstOrDefault(x => x.ProductId == Product.ProductId);
         if(item == null)
         {
-            OrderDetail.ItemId = Item.ItemId;
-            OrderDetail.ItemName = Item.ItemName;
+            OrderDetail.ProductId = Product.ProductId;
+            OrderDetail.ProductName = Product.ProductName;
             OrderDetail.Quantity = Quantity;
             OrderDetail.Price = Price;
             OrderDetail.Discount = Discount;
             OrderDetail.Total = Total;
             OrderDetails.Add(OrderDetail);
             CalcPrices();
-        }
-        else
+        } else
             Validate("لايمكن اضافة الصنف مرتين", "Error", InfoBarSeverity.Error);
     }
 
@@ -190,9 +188,9 @@ public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDi
         return result.Data;
     }
 
-    private async Task<List<ItemModel>> GetItems()
+    private async Task<List<ProductModel>> GetItems()
     {
-        Result<List<ItemModel>>? result = await unitOfWork.Service<ItemModel>()
+        Result<List<ProductModel>>? result = await unitOfWork.Service<ProductModel>()
             .GetAllAsync(ItemController);
         if(!result.Succeeded)
             return [];
@@ -208,7 +206,7 @@ public partial class ReturnPurchasesViewModel(IUnitOfWork unitOfWork, IContentDi
         return result.Data;
     }
 
-    private async Task<PurchaseModel> GetPurchase(int purchaseNum)
+    private async Task<PurchaseModel> GetPurchase(Guid purchaseNum)
     {
         Result<PurchaseModel> result = await unitOfWork.Service<PurchaseModel>()
             .GetByIdAsync($"{purchaseController}/{purchaseNum}");

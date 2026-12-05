@@ -1,9 +1,9 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.Purchases.Commands.Update;
+namespace Dream.Application.Features.V1.Purchases.Commands.Update;
 
-public class PurchaseUpdatedEvent(PurchaseOrder purchaseOrder): BaseEvent
+public class PurchaseUpdatedEvent(PurchaseOrder purchaseOrder) : BaseEvent
 {
-    public PurchaseOrder PurchaseOrder { get; } = purchaseOrder;
+    public PurchaseOrder PurchaseOrder => purchaseOrder;
 }

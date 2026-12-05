@@ -1,36 +1,36 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Candles;
+using Dream.Application.DTOs.V1.Maintenances;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Application.DTOs.V1.Maintenances;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Maintainences.Queries.Common;
+namespace Dream.Application.Features.V1.Maintainences.Queries.Common;
 
-public record GetMaintenanceItemsQuery(int CustomerId) : IRequest<Result<List<MaintenanceItemDto>>>;
+public record GetMaintenanceItemsQuery(Guid CustomerId) : IRequest<Result<List<MaintenanceItemDto>>>;
 
 internal class GetMaintenanceItemsQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetMaintenanceItemsQuery, Result<List<MaintenanceItemDto>>>
 {
     public async Task<Result<List<MaintenanceItemDto>>> Handle(GetMaintenanceItemsQuery request, CancellationToken cancellationToken)
     {
         var items = unitOfWork.Repository<Maintenance>().Entities
-            .Include(x => x.Item)
-            .ThenInclude(x => x!.ItemCategory)
-            .Include(x => x.Item)
+            .Include(x => x.Product)
+            .ThenInclude(x => x!.ProductCategory)
+            .Include(x => x.Product)
             .ThenInclude(x => x!.FilterCandels)
             .Where(x => x.CustomerId == request.CustomerId)
             .Join(unitOfWork.Repository<FilterCandle>().Entities
             .Include(x => x.Candle),
-            x => x.ItemId,
+            x => x.ProductId,
             x => x.FilterId,
             (it, fc) => new
             {
                 MaintenanceId = it.Id,
-                ItemId = it.Item!.Id,
-                ItemName = it.Item.Name,
-                CategoryId = it.Item.ItemCategoryId,
-                it.Item.ItemCategory!.CategoryName,
+                ItemId = it.Product!.Id,
+                ItemName = it.Product!.Name,
+                CategoryId = it.Product!.ProductCategoryId,
+                it.Product!.ProductCategory!.CategoryName,
                 fc
             })
             .GroupBy(x => new
@@ -44,7 +44,7 @@ internal class GetMaintenanceItemsQueryHandler(IUnitOfWork unitOfWork) : IReques
             .Select(x => new MaintenanceItemDto
             {
                 MaintenanceId = x.Key.MaintenanceId,
-                ItemId = x.Key.ItemId,
+                ProductId = x.Key.ItemId,
                 ItemName = x.Key.ItemName,
                 CategoryId = x.Key.CategoryId,
                 CategoryName = x.Key.CategoryName,

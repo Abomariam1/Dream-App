@@ -1,6 +1,6 @@
-﻿using Zamzam.Shared.Interfaces.Mediator;
+﻿using Dream.Shared.Interfaces.Mediator;
 
-namespace Zamzam.Shared.Mediator;
+namespace Dream.Shared.Mediator;
 
 public class Sender(IServiceProvider provider) : ISender
 {

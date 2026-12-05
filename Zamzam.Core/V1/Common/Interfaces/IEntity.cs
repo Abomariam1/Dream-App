@@ -1,7 +1,7 @@
-﻿namespace Zamzam.Domain.V1.Common.Interfaces;
+﻿namespace Dream.Domain.V1.Common.Interfaces;
 
 public interface IEntity
 {
-    public int Id { get; }
+    public Guid Id { get; }
     public bool IsDeleted { get; }
 }

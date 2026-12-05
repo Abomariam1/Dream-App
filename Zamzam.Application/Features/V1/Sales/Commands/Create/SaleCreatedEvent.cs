@@ -1,7 +1,7 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Common.Interfaces;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Common.Interfaces;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Create;
+namespace Dream.Application.Features.V1.Sales.Commands.Create;
 
 public class SaleCreatedEvent(IOrder saleOrder): BaseEvent
 {

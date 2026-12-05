@@ -1,20 +1,20 @@
 ﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Category.Query;
+namespace Dream.Application.Features.V1.Category.Query;
 
-public record GetAllCategories : IRequest<Result<List<ItemCategoryDto>>>;
+public record GetAllCategories : IRequest<Result<List<ProductCategoryDto>>>;
 
-internal class GetAllCategoriesHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetAllCategories, Result<List<ItemCategoryDto>>>
+internal class GetAllCategoriesHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetAllCategories, Result<List<ProductCategoryDto>>>
 {
-    public async Task<Result<List<ItemCategoryDto>>> Handle(GetAllCategories request, CancellationToken cancellationToken)
+    public async Task<Result<List<ProductCategoryDto>>> Handle(GetAllCategories request, CancellationToken cancellationToken)
     {
-        var categories = unitOfWork.Repository<ItemCategory>().GetAll().ConvertAll(x => (ItemCategoryDto)x);
+        var categories = unitOfWork.Repository<ProductCategory>().GetAll().ConvertAll(x => (ProductCategoryDto)x);
 
-        return await Result<List<ItemCategoryDto>>.SuccessAsync(categories);
+        return await Result<List<ProductCategoryDto>>.SuccessAsync(categories);
     }
 }
 

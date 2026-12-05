@@ -4,7 +4,8 @@ using ZamzamUiCompact.Models.Lite;
 using ZamzamUiCompact.Models.Queries;
 
 namespace ZamzamUiCompact.ViewModels.Pages.Queries;
-public partial class InstallmentCustomerDelayQueryViewModel(IUnitOfWork unitOfWork, ISnackbarService snackbarService): BaseValidator
+
+public partial class InstallmentCustomerDelayQueryViewModel(IUnitOfWork unitOfWork, ISnackbarService snackbarService) : BaseValidator
 {
     const string employeeController = "Employee";
     const string installmentController = "Installment";
@@ -24,13 +25,13 @@ public partial class InstallmentCustomerDelayQueryViewModel(IUnitOfWork unitOfWo
     [RelayCommand]
     public async Task GetDelayedCustomers()
     {
-        if(Employee is null || Employee.EmployeeId == 0) return;
+        if(Employee is null || Employee.EmployeeId == Guid.Empty) return;
         var list = await unitOfWork.Service<InstallmentCollectorDelayModel>()
             .GetAllAsync($"{installmentController}/GetDelayedCustomers/{Employee.EmployeeId}");
         if(list.Succeeded)
         {
             DelayedCustomerCollection = [.. list.Data.OrderBy(x => x.VillageId)];
-            TotalDelayed = list.Data.Sum(x => x.InstalmentValue-x.Payed);
+            TotalDelayed = list.Data.Sum(x => x.InstalmentValue - x.Payed);
         }
     }
 
@@ -41,9 +42,8 @@ public partial class InstallmentCustomerDelayQueryViewModel(IUnitOfWork unitOfWo
             .GetAllAsync($"{employeeController}/getallLite");
         if(result.Succeeded)
         {
-            Employees = new ObservableCollection<EmployeeLiteModel>(result.Data.Where(x => x.DepartmentId == 6));
-        }
-        else
+            Employees = new ObservableCollection<EmployeeLiteModel>(result.Data.Where(x => x.DepartmentId == Guid.Parse("01A18DBB-9326-789E-A6AE-ECDE36203EFE")));
+        } else
             Validate(result.Message, "Error", InfoBarSeverity.Error);
     }
 

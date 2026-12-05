@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.Maintenances;
+﻿namespace Dream.Application.DTOs.V1.Maintenances;
 public class PrintMaintenanceDto
 {
     public string CustomerName { get; set; } = string.Empty;

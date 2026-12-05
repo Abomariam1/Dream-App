@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.CollectorVillages.Queries;
+namespace Dream.Application.Features.V2.CollectorVillages.Queries;
 // Have to revesun the logic of this query to get the correct result, and also to make it more efficient by using the right joins and filters
 public record CollectorCustomersDistributionQuery(Guid CollectorId) : IRequest<Result<List<CollectorCustomerDistributionDto>>>;
 

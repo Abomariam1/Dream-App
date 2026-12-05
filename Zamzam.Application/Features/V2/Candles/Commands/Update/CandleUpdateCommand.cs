@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2.Candles;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V2.Types;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.Candles;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V2.Types;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.Candles.Commands.Update;
+namespace Dream.Application.Features.V2.Candles.Commands.Update;
 
 public class CandleUpdateCommand : IRequest<Result<CandleDto>>
 {

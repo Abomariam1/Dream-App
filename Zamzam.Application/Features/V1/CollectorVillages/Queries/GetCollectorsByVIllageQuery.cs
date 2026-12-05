@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Lite;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Lite;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Queries;
+namespace Dream.Application.Features.V1.CollectorVillages.Queries;
 
-public record GetCollectorsByVIllageQuery(int VillageId) : IRequest<Result<List<EmployeeLiteDto>>>;
+public record GetCollectorsByVIllageQuery(Guid VillageId) : IRequest<Result<List<EmployeeLiteDto>>>;
 
 internal class GetCollectorsByVIllageQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetCollectorsByVIllageQuery, Result<List<EmployeeLiteDto>>>
 {

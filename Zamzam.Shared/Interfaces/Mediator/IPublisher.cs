@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Shared.Interfaces.Mediator;
+﻿namespace Dream.Shared.Interfaces.Mediator;
 
 public interface IPublisher<T> where T : class
 {    /// <summary>

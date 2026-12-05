@@ -1,16 +1,16 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Commands.Delete;
+namespace Dream.Application.Features.V1.CollectorVillages.Commands.Delete;
 
 public record CollectorVillageDeleteCommand() : IRequest<Result<CollectorVillageDto>>
 {
-    public int CollectorId { get; set; }
-    public int VillageId { get; set; }
+    public Guid CollectorId { get; set; }
+    public Guid VillageId { get; set; }
 }
 
 internal class CollectorVillageDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CollectorVillageDeleteCommand, Result<CollectorVillageDto>>
@@ -29,7 +29,7 @@ internal class CollectorVillageDeleteCommandHandler(IUnitOfWork unitOfWork) : IR
             if(villages.Count != 1)
                 foreach(var vilag in villages)
                 {
-                    if(vilag.CollectorId == 64)
+                    if(vilag.Employee.Name == "المحصل الافتراضي")
                         continue;
 
                     unitOfWork.Repository<CollectorVillage>().HardDelete(vilag);
@@ -37,10 +37,12 @@ internal class CollectorVillageDeleteCommandHandler(IUnitOfWork unitOfWork) : IR
 
             village = villages.First();
 
-            if(village.CollectorId != request.CollectorId && village.CollectorId != 64)
+            if(village.CollectorId != request.CollectorId && village.Employee.Name != "المحصل الافتراضي")
                 return await Result<CollectorVillageDto>.FailureAsync($"هذه المنطقة مسجلة لدى المحصل  {village.Employee?.Name ?? ""}");
         }
-        village.CollectorId = 64;
+        var defaultcollector = unitOfWork.Repository<Employee>().Entities
+            .First(x => x.Name == "المحصل الافتراضي");
+        village.Employee = defaultcollector;
         var toUpdated = village != null ? await unitOfWork.Repository<CollectorVillage>()
             .UpdateAsync(village) : null;
 

@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Common;
+﻿namespace Dream.Domain.V2.Common;
 
 public abstract class AggregateRoot : BaseAuditableEntity
 {

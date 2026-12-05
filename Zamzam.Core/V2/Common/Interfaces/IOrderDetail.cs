@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Common.Interfaces;
+﻿namespace Dream.Domain.V2.Common.Interfaces;
 
 public interface IOrderDetail
 {

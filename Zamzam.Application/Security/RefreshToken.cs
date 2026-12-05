@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using Zamzam.Domain.V1.Common;
+using Dream.Domain.V1.Common;
 
-namespace Zamzam.Application.Security;
+namespace Dream.Application.Security;
 public class RefreshToken: BaseAuditableEntity
 {
     public string UserId { get; set; } = Guid.CreateVersion7().ToString();

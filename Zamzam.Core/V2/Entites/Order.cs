@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using Zamzam.Domain.V2.Common;
-using Zamzam.Domain.V2.Common.Interfaces;
-using Zamzam.Domain.V2.Types;
+using Dream.Domain.V2.Common;
+using Dream.Domain.V2.Common.Interfaces;
+using Dream.Domain.V2.Types;
 
-namespace Zamzam.Domain.V2.Entites;
+namespace Dream.Domain.V2.Entites;
 
 /// <summary>
 /// Represents a business order, including financial totals, status, parties involved, and line item details.

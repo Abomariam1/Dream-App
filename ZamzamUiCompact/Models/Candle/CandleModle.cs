@@ -1,7 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models.Candle;
-public class CandleModle: Model
+
+public class CandleModle : Model
 {
-    public int CandleId { get; set; }
+    public Guid CandleId { get; set; }
     public string CandleName { get; set; } = string.Empty;
     public byte CandelType { get; set; }
     public int LifeExpectancy { get; set; }

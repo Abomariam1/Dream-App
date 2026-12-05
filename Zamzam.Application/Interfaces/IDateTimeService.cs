@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.Interfaces;
+﻿namespace Dream.Application.Interfaces;
 
 public interface IDateTimeService
 {

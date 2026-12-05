@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Zamzam.Application.Security;
+namespace Dream.Application.Security;
 public class TokenRequest
 {
     [Required]

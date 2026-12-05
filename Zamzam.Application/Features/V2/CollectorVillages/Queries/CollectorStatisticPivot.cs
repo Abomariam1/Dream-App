@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2.Pivots;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.Pivots;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.CollectorVillages.Queries;
+namespace Dream.Application.Features.V2.CollectorVillages.Queries;
 
 public record CollectorStatisticPivot(Guid CollectorId) : IRequest<Result<List<CollectorStatisticDto>>>;
 
@@ -121,7 +121,7 @@ public class CollectorStatisticPivotHandler(IZamzamDb context) : IRequestHandler
 //            ins.CustomerId,
 //            ins._customer!.VillageId,
 //            ins._customer.Village!.ArabicName,
-//            od.ItemId,
+//            od.ProductId,
 //            Quntity = od.Quantity
 //        }),
 //        d => d.CustomerId,

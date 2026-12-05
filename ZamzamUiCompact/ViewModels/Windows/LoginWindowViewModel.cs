@@ -74,7 +74,7 @@ public partial class LoginWindowViewModel(
                     };
                     string newUserSettings = JsonSerializer.Serialize(settingsOPtions, options);
 
-                    string loginSettingsPath = "C:\\Zamzam\\UserSettings.json";
+                    string loginSettingsPath = "C:\\Dream\\UserSettings.json";
 
 
                     File.WriteAllText(loginSettingsPath, newUserSettings);

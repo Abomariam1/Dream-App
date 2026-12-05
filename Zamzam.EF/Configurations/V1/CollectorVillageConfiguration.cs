@@ -1,18 +1,19 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class CollectorVillageConfiguration : IEntityTypeConfiguration<CollectorVillage>, IV1Configuration
 {
     public void Configure(EntityTypeBuilder<CollectorVillage> builder)
     {
-        //builder.Property(x => x.CustomerInstallmentId)
+        //builder.Property(x => x.ProductInstallmentId)
         //    .UseIdentityColumn()
         //    .ValueGeneratedOnAdd();
-        builder.HasKey(x => x.Id);
+        builder.Ignore(x => x.Id);
+        builder.HasKey(x => new { x.CollectorId, x.VillageId });
 
         builder.HasOne(x => x.Village)
             .WithMany(x => x.CollectorVillages)

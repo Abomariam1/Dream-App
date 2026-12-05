@@ -78,8 +78,8 @@
                                                     >
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding ItemName}" 
-                                                           FontSize="16"
+                                                <TextBlock Text="{Binding ProductName}" 
+                                                           FontSize="14"
                                                            Width="auto"
                                                            MinWidth="120"
                                                            Foreground="BurlyWood"
@@ -91,11 +91,11 @@
                                     <GridViewColumn Header="الكمية" >
                                         <GridViewColumn.CellTemplate >
                                             <DataTemplate >
-                                                <TextBlock Text="{Binding ItemCount}"
+                                                <TextBlock Text="{Binding ProductCount}"
                                                            MinWidth="80"
-                                                           FontSize="22"
+                                                           FontSize="14"
                                                            Foreground="GreenYellow"
-                                                           HorizontalAlignment="Stretch"
+                                                           HorizontalAlignment="Center"
                                                            />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -139,8 +139,8 @@
                         <DataGridTextColumn Header="المنطقة" Binding="{Binding VillageName}"/>
                         <DataGridTextColumn Header="تاريخ المرتجع" Binding="{Binding ReturnDate,StringFormat={}{0:dd-MM-yyyy}}"/>
                         <DataGridTextColumn Header="سبب الاسترجاع" Binding="{Binding ResoneForReturn}"/>
-                        <DataGridTextColumn Header="المستلم" Binding="{Binding EmployeeName}"/>
-                        <DataGridTextColumn Header="الصنف" Binding="{Binding ItemName}"/>
+                        <DataGridTextColumn Header="المستلم" Binding="{Binding RecipientName}"/>
+                        <DataGridTextColumn Header="الصنف" Binding="{Binding ProductName}"/>
                     </ui:DataGrid.Columns>
                 </ui:DataGrid>
             </Border>

@@ -4,9 +4,9 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Zamzam.Application.Interfaces.Repositories;
+using Dream.Application.Interfaces.Repositories;
 
-namespace Zamzam.Application.Security;
+namespace Dream.Application.Security;
 
 public class Token(IOptionsMonitor<JwtConfig> jwtMonitor,
     TokenValidationParameters tokenValidationParameters,

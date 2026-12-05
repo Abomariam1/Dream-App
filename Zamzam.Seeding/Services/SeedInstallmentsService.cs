@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Features.V1.InstallmentPayment.Commands.Create;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Features.V1.InstallmentPayment.Commands.Create;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
 
-namespace Zamzam.Seeding.Services;
+namespace Dream.Seeding.Services;
 
 public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork, Common common)
 {
@@ -28,7 +28,7 @@ public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork,
 
     // 4- Update Customer Balance in CustomerInstallments in 
 
-    public void SeedPayments(int employeeId)
+    public void SeedPayments(Guid employeeId)
     {
         int count = InstallmentMappings.Max(x => x.InstallmentId);
         for(int i = 1; i <= count; i++)
@@ -58,12 +58,12 @@ public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork,
                             instalment.InstallmentName = named.InstallmentName;
                             InstallmentPaymentCreateCommand command = new()
                             {
-                                CustomerInstallmentId = customerinstallment.Id,
+                                ProductInstallmentId = customerinstallment.Id,
                                 PayedOn = instalment.InstallmentDate,
                                 Value = instalment.Payed,
                                 Notes = instalment.Notes ?? "",
                                 EmployeeId = employeeId,
-                                CreatedBy = "Mostafa"
+                                CreatedBy = Guid.Parse("00000000-0000-0000-0000-000000000001")
                             };
                             var sent = mediator.Send(command).GetAwaiter().GetResult();
                             if(sent.Succeeded)
@@ -88,11 +88,11 @@ public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork,
     }
 
 
-    public int GetCustumerId(InstallmentMappingJson customer)
+    public Guid GetCustumerId(InstallmentMappingJson customer)
     {
-        if(customer is null) return 0;
+        if(customer is null) return Guid.Empty;
         CustomerLiteDto? cust = Customers.FirstOrDefault(x => x.CustomerName == customer.InstallmentName);
-        return cust is not null ? cust.CustomerId : 0;
+        return cust is not null ? cust.CustomerId : Guid.Empty;
     }
 
 
@@ -106,7 +106,7 @@ public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork,
     }
 
 
-    public void AddNotFoundCustmer(string name, int employeeId, string path)
+    public void AddNotFoundCustmer(string name, Guid employeeId, string path)
     {
         lock(toLock)
         {
@@ -140,7 +140,7 @@ public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork,
         }
     }
 
-    public void AddFoundMultiNamedCustmer(IEnumerable<CustomerLiteDto> installments, int employeeId, string path)
+    public void AddFoundMultiNamedCustmer(IEnumerable<CustomerLiteDto> installments, Guid employeeId, string path)
     {
         lock(toLock)
         {
@@ -157,13 +157,13 @@ public class SeedInstallmentsService(IMediator mediator, IUnitOfWork unitOfWork,
     public void FixInstallmentDatePayment()
     {
         var payed = unitOfWork.Repository<CustomerInstallment>().Entities
-            .Include(x => x.Installments)
-            .Where(x => x.Installments != null && x.Installments.Count > 0 && x.Balance > 0);
+            .Include(x => x.ProductInstallments)
+            .Where(x => x.ProductInstallments != null && x.ProductInstallments.Count > 0 && x.Balance > 0);
         foreach(var cust in payed)
         {
-            if(cust.LastPayment < cust.Installments.Max(x => x.PayedOn))
+            if(cust.LastPayment < cust.ProductInstallments.Max(x => x.PayedOn))
             {
-                cust.LastPayment = cust.Installments.Max(x => x.PayedOn);
+                cust.LastPayment = cust.ProductInstallments.Max(x => x.PayedOn);
                 unitOfWork.Repository<CustomerInstallment>().Update(cust);
             }
         }

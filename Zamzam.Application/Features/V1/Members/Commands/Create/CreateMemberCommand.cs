@@ -1,12 +1,12 @@
-﻿using MediatR;
+﻿using Dream.Application.Security;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
-using Zamzam.Application.Security;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Members.Commands.Create;
+namespace Dream.Application.Features.V1.Members.Commands.Create;
 
-public record CreateMemberCommand: IRequest<Result<int>>
+public record CreateMemberCommand : IRequest<Result<int>>
 {
     public required string UserName { get; set; }
     public required string Password { get; set; }
@@ -17,7 +17,7 @@ public record CreateMemberCommand: IRequest<Result<int>>
 
 }
 
-internal class CreateMemberCommandHandler(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager): IRequestHandler<CreateMemberCommand, Result<int>>
+internal class CreateMemberCommandHandler(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager) : IRequestHandler<CreateMemberCommand, Result<int>>
 {
 
     public async Task<Result<int>> Handle(CreateMemberCommand request, CancellationToken cancellationToken)
@@ -27,19 +27,13 @@ internal class CreateMemberCommandHandler(UserManager<ApplicationUser> userManag
             UserName = request.UserName,
             Email = request.Email,
         };
-        if(!string.IsNullOrEmpty(request.Permission))
-        {
-            var permission = await roleManager.GetRoleNameAsync(new IdentityRole(request.Permission));
-            if(permission == null)
-            {
-                return await Result<int>.FailureAsync("الصلاحية غير موجودة");
-            }
-            var role = await userManager.AddToRoleAsync(user, permission);
-            if(!role.Succeeded)
-            {
-                return await Result<int>.FailureAsync(string.Join(Environment.NewLine, role.Errors.Select(e => e.Description)));
-            }
-        }
+        string permission = request.Permission;
+
+        if(!string.IsNullOrEmpty(permission))
+            await roleManager.GetRoleNameAsync(new IdentityRole(permission));
+        else
+            return await Result<int>.FailureAsync("برجاء ادخال الصلاحية");
+
 
         if(await userManager.FindByNameAsync(user.UserName) != null)
         {
@@ -47,6 +41,11 @@ internal class CreateMemberCommandHandler(UserManager<ApplicationUser> userManag
         }
 
         IdentityResult? result = await userManager.CreateAsync(user, request.Password);
+        IdentityResult? role = await userManager.AddToRoleAsync(user, permission);
+        if(!role.Succeeded)
+        {
+            return await Result<int>.FailureAsync(string.Join(Environment.NewLine, role.Errors.Select(e => e.Description)));
+        }
 
         if(result.Succeeded)
         {

@@ -1,9 +1,10 @@
 ﻿namespace ZamzamUiCompact.Models.Lite;
-public class VillageLiteModel: Model
+
+public class VillageLiteModel : Model
 {
-    public int VillageId { get; set; }
+    public Guid VillageId { get; set; }
     public string VillageName { get; set; } = string.Empty;
-    public int CityId { get; set; }
+    public Guid CityId { get; set; }
     public int CustomerCount { get; init; }
     public decimal TotalBalance { get; init; }
 

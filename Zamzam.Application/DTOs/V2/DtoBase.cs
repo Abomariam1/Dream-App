@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V2;
+﻿namespace Dream.Application.DTOs.V2;
 
 public class DtoBase
 {

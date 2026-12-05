@@ -1,10 +1,10 @@
 ﻿using MediatR;
-using Zamzam.Application.DTOs.V2.CityDTOs;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.CityDTOs;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V2.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.Cities.Queries;
+namespace Dream.Application.Features.V2.Cities.Queries;
 
 public record GetAllCitiesByGovernorateId(Guid GovernorateId) : IRequest<Result<List<CityDto>>>;
 

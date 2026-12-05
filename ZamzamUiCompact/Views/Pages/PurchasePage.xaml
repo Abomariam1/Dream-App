@@ -94,9 +94,9 @@
 
                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0" >
                     <TextBlock Text="اسم الصنف" Margin="5" FontSize="16"/>
-                    <ComboBox ItemsSource="{Binding ViewModel.Items}"
-                              DisplayMemberPath="ItemName"
-                              SelectedItem="{Binding ViewModel.Item}"
+                    <ComboBox ItemsSource="{Binding ViewModel.Products}"
+                              DisplayMemberPath="ProductName"
+                              SelectedItem="{Binding ViewModel.Product}"
                               />
                 </StackPanel>
                 
@@ -156,7 +156,7 @@
                              IsReadOnly="True" 
                              HorizontalAlignment="Center">
                     <ui:DataGrid.Columns>
-                        <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ItemName}"
+                        <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ProductName}"
                                         Width="*" />
                         <DataGridTextColumn Header="الكمية" Binding="{Binding Quantity}"
                                         Width="*" />

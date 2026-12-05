@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Pivots;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Pivots;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Queries;
+namespace Dream.Application.Features.V1.CollectorVillages.Queries;
 
-public record CollectorStatisticPivot(int CollectorId) : IRequest<Result<List<CollectorStatisticDto>>>;
+public record CollectorStatisticPivot(Guid CollectorId) : IRequest<Result<List<CollectorStatisticDto>>>;
 
 public class CollectorStatisticPivotHandler(IUnitOfWork unitOfWork) : IRequestHandler<CollectorStatisticPivot, Result<List<CollectorStatisticDto>>>
 {
@@ -64,11 +64,11 @@ public class CollectorStatisticPivotHandler(IUnitOfWork unitOfWork) : IRequestHa
 
         var result = unitOfWork.Repository<Installment>().Entities
             .Where(x => x.PayedOn >= current)
-            .GroupBy(x => new { x.EmployeeId, x.CustomerInstallmentId })
+            .GroupBy(x => new { x.EmployeeId, x.ProductInstallmentId })
             .Select(x => new
             {
                 CollectorId = x.Key.EmployeeId,
-                installmentId = x.Key.CustomerInstallmentId,
+                installmentId = x.Key.ProductInstallmentId,
                 TotalPayed = x.Sum(x => x.Value)
             });
 
@@ -121,7 +121,7 @@ public class CollectorStatisticPivotHandler(IUnitOfWork unitOfWork) : IRequestHa
 //            ins.CustomerId,
 //            ins._customer!.VillageId,
 //            ins._customer.Village!.ArabicName,
-//            od.ItemId,
+//            od.ProductId,
 //            Quntity = od.Quantity
 //        }),
 //        d => d.CustomerId,

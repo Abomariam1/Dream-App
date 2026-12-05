@@ -1,22 +1,22 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Cities.Commands.UpdateCommand;
+namespace Dream.Application.Features.V1.Cities.Commands.UpdateCommand;
 
 public record CityUpdateCommand : IRequest<Result<CityDto>>
 {
-    public int CityId { get; set; }
+    public Guid CityId { get; set; }
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
     public string Capital { get; set; } = "";
     public int Population { get; set; }
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
-    public int GovernorateId { get; set; }
-    public string? UpdatedBy { get; set; } = string.Empty;
+    public Guid GovernorateId { get; set; }
+    public Guid? UpdatedBy { get; set; } = Guid.Empty;
 
 }
 

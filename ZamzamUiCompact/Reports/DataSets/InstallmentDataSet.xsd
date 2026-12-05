@@ -21,8 +21,11 @@
               <xs:element name="CustomerId" msprop:Generator_ColumnPropNameInTable="CustomerIdColumn" msprop:Generator_ColumnPropNameInRow="CustomerId" msprop:Generator_UserColumnName="CustomerId" msprop:Generator_ColumnVarNameInTable="columnCustomerId" type="xs:string" minOccurs="0" />
               <xs:element name="Items" msprop:Generator_ColumnPropNameInTable="ItemsColumn" msprop:Generator_ColumnPropNameInRow="Items" msprop:Generator_UserColumnName="Items" msprop:Generator_ColumnVarNameInTable="columnItems" type="xs:string" />
               <xs:element name="Address" msprop:Generator_ColumnPropNameInTable="AddressColumn" msprop:Generator_ColumnPropNameInRow="Address" msprop:Generator_UserColumnName="Address" msprop:Generator_ColumnVarNameInTable="columnAddress" type="xs:string" />
-              <xs:element name="Remain" msprop:Generator_UserColumnName="Remain" msprop:Generator_ColumnPropNameInTable="RemainColumn" msprop:Generator_ColumnPropNameInRow="Remain" msprop:Generator_ColumnVarNameInTable="columnRemain" type="xs:string" minOccurs="0" />
-              <xs:element name="Phone" msprop:Generator_ColumnPropNameInRow="Phone" msprop:Generator_ColumnPropNameInTable="PhoneColumn" msprop:Generator_ColumnVarNameInTable="columnPhone" msprop:Generator_UserColumnName="Phone" type="xs:string" minOccurs="0" />
+              <xs:element name="Remain" msprop:Generator_ColumnPropNameInTable="RemainColumn" msprop:Generator_ColumnPropNameInRow="Remain" msprop:Generator_UserColumnName="Remain" msprop:Generator_ColumnVarNameInTable="columnRemain" type="xs:string" minOccurs="0" />
+              <xs:element name="Phone" msprop:Generator_UserColumnName="Phone" msprop:Generator_ColumnPropNameInTable="PhoneColumn" msprop:Generator_ColumnPropNameInRow="Phone" msprop:Generator_ColumnVarNameInTable="columnPhone" type="xs:string" minOccurs="0" />
+              <xs:element name="ProductName" msprop:Generator_ColumnPropNameInRow="ProductName" msprop:Generator_ColumnPropNameInTable="ProductNameColumn" msprop:Generator_ColumnVarNameInTable="columnProductName" msprop:Generator_UserColumnName="ProductName" type="xs:string" minOccurs="0" />
+              <xs:element name="Payed" msprop:Generator_ColumnPropNameInRow="Payed" msprop:Generator_ColumnPropNameInTable="PayedColumn" msprop:Generator_ColumnVarNameInTable="columnPayed" msprop:Generator_UserColumnName="Payed" type="xs:string" minOccurs="0" />
+              <xs:element name="Count" msprop:Generator_ColumnPropNameInRow="Count" msprop:Generator_ColumnPropNameInTable="CountColumn" msprop:Generator_ColumnVarNameInTable="columnCount" msprop:Generator_UserColumnName="Count" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

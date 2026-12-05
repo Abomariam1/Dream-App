@@ -1,17 +1,17 @@
-﻿using MediatR;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using System.ComponentModel.DataAnnotations;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.FilterCandleF.Command.Delete;
+namespace Dream.Application.Features.V1.FilterCandleF.Command.Delete;
 
 public record FilterCandleDeleteCommand : IRequest<Result<int>>
 {
     [Required]
-    public int FilterId { get; set; }
+    public Guid FilterId { get; set; }
     [Required]
-    public int CandleId { get; set; }
+    public Guid CandleId { get; set; }
 }
 
 internal class FilterCandleDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<FilterCandleDeleteCommand, Result<int>>

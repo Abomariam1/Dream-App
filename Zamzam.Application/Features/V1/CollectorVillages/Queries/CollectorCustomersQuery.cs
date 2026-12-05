@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Queries;
+namespace Dream.Application.Features.V1.CollectorVillages.Queries;
 
-public record CollectorCustomersQuery(int CollectorId) : IRequest<Result<IEnumerable<CollectorCustomerDto>>>;
+public record CollectorCustomersQuery(Guid CollectorId) : IRequest<Result<IEnumerable<CollectorCustomerDto>>>;
 internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<CollectorCustomersQuery, Result<IEnumerable<CollectorCustomerDto>>>
 {
     public async Task<Result<IEnumerable<CollectorCustomerDto>>> Handle(CollectorCustomersQuery request, CancellationToken cancellationToken)
@@ -48,7 +48,7 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
                 });
 
         var orderDetails = unitOfWork.Repository<OrderDetail>().Entities
-            .Include(od => od.Item)
+            .Include(od => od.Product)
             .Where(od => !(od.IsReturned || od.IsDeleted));
 
         var ordersWithDetails = joinedOrders
@@ -67,11 +67,11 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
                     orderDetailsGroup.Order.Notes,
                     orderDetailsGroup.Order.VillageName,
                     ItemCount = detail.Quantity,
-                    ItemName = detail.Item.Name ?? string.Empty
+                    ItemName = detail.Product.Name ?? string.Empty
                 });
 
         var customersWithInstallments = unitOfWork.Repository<CustomerInstallment>().Entities
-            .Include(ci => ci.Installments)
+            .Include(ci => ci.ProductInstallments)
             .Where(ci => ci.Balance > 0);
 
         var result = ordersWithDetails
@@ -86,10 +86,10 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
                     CustomerAddress = order.CustomerAddress ?? string.Empty,
                     Notes = order.Notes ?? string.Empty,
                     Balance = customer.Balance,
-                    ItemName = order.ItemName,
-                    ItemsCount = order.ItemCount,
+                    ProductName = order.ItemName,
+                    ProductsCount = order.ItemCount,
                     LastPayment = customer.LastPayment,
-                    TotalPayed = customer.Installments != null ? customer.Installments.Sum(inst => inst.Value) : 0,
+                    TotalPayed = customer.ProductInstallments != null ? customer.ProductInstallments.Sum(inst => inst.InstalmentValue) : 0,
                     VillageName = order.VillageName
                 });
         if(result is null)

@@ -1,11 +1,11 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Candles;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Candles.Commands.Create;
+namespace Dream.Application.Features.V1.Candles.Commands.Create;
 
 public record CandleCreateCommand : IRequest<Result<CandleDto>>
 {
@@ -14,7 +14,7 @@ public record CandleCreateCommand : IRequest<Result<CandleDto>>
     public int LifeExpectancy { get; set; }
     public decimal PurchasePrice { get; set; }
     public decimal SellingPrice { get; set; }
-    public string CreatedBy { get; set; } = string.Empty;
+    public Guid CreatedBy { get; set; } = Guid.Empty;
 }
 
 internal class CandleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CandleCreateCommand, Result<CandleDto>>
@@ -23,7 +23,7 @@ internal class CandleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHand
     {
         Candle candle = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             CandelType = (CandleType)request.CandelType,
             CandleName = request.CandleName,
             LifeExpectancy = request.LifeExpectancy,

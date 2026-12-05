@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.Security;
+﻿namespace Dream.Application.Security;
 public class JwtConfig
 {
     public string Secret { get; set; } = string.Empty;

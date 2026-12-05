@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Slaves.Commands.Create;
+namespace Dream.Application.Features.V1.Slaves.Commands.Create;
 
-public record SlaveCreateCommand(string Name, Guid MasterId, int FkId) : IRequest<Result<SlaveDto>>;
+public record SlaveCreateCommand(string Name, Guid MasterId, Guid FkId) : IRequest<Result<SlaveDto>>;
 
 internal class SlaveCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SlaveCreateCommand, Result<SlaveDto>>
 {
@@ -17,10 +17,10 @@ internal class SlaveCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandl
             var slave = new SlaveTable
             {
                 Name = request.Name,
-                EntityId = Guid.CreateVersion7(),
+                Id = Guid.CreateVersion7(),
                 MasterId = request.MasterId,
                 FkId = request.FkId,
-                CreatedBy = "Mostafa",
+                CreatedBy = Guid.CreateVersion7(),
                 CreatedDate = DateTime.UtcNow,
             };
             var reslt = await unitOfWork.Repository<SlaveTable>().AddAsync(slave);

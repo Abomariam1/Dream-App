@@ -1,10 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Employees.Commands.Create;
+namespace Dream.Application.Features.V1.Employees.Commands.Create;
 
 public record EmployeeCreateCommand : IRequest<Result<EmployeeDTO>>
 {
@@ -20,10 +20,10 @@ public record EmployeeCreateCommand : IRequest<Result<EmployeeDTO>>
     public decimal Salary { get; set; }
     public string? Qualification { get; set; } = string.Empty;
     public string? Photo { get; set; }
-    public bool NotActive { get; set; }
-    public int DepartmentId { get; set; }
-    public int VillageId { get; set; }
-    public string? CreatedBy { get; set; }
+    public bool IsActive { get; set; }
+    public Guid DepartmentId { get; set; }
+    public Guid VillageId { get; set; }
+    public Guid? CreatedBy { get; set; }
 }
 internal class EmployeeCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<EmployeeCreateCommand, Result<EmployeeDTO>>
 {
@@ -33,7 +33,7 @@ internal class EmployeeCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHa
         var village = await unitOfWork.Repository<Village>().GetByIdAsync(request.VillageId);
         Employee Emp = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             Name = request.EmployeeName,
             Phone1 = request.Phone1 ?? "",
             Phone2 = request.Phone2 ?? "",
@@ -46,11 +46,9 @@ internal class EmployeeCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHa
             Salary = request.Salary,
             Qualification = request.Qualification!,
             Photo = [],
-            NotActive = request.NotActive,
+            IsActive = request.IsActive,
             DepartmentId = request.DepartmentId,
-            DepartmentGuid = department!.EntityId,
             VillageId = request.VillageId,
-            VillageGuid = village!.EntityId,
             CreatedBy = request.CreatedBy,
             CreatedDate = DateTime.Now
         };

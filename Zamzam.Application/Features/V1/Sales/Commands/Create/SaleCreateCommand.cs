@@ -1,20 +1,20 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Features.V1.Customers.Commands.Create;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Common.Interfaces;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Features.V1.Customers.Commands.Create;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Common.Interfaces;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Create;
+namespace Dream.Application.Features.V1.Sales.Commands.Create;
 
 public record SaleCreateCommand : IRequest<Result<SaleResponse>>
 {
-    public required CustomerDto Customer { get; set; }
+    public CustomerDto Customer { get; set; }
     public DateTime OrderDate { get; set; } = DateTime.Now.Date;
     public decimal TotalPrice { get; set; }
     public decimal TotalDiscount { get; set; }
@@ -24,39 +24,26 @@ public record SaleCreateCommand : IRequest<Result<SaleResponse>>
     public decimal InstallmentValue { get; set; }
     public int InstallmentPeriodInMonths { get; set; }
     public DateTime EndOfInstallmentDate { get; set; }
-    public int[]? SalesTeam { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid[]? SalesTeam { get; set; }
+    public Guid EmployeeId { get; set; }
     public ICollection<OrderDetailsDto>? OrderDetails { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 }
 
 internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SaleCreateCommand, Result<SaleResponse>>
 {
     public async Task<Result<SaleResponse>> Handle(SaleCreateCommand request, CancellationToken cancellationToken)
     {
-        if(request.OrderDetails == null)
+        if(request.OrderDetails?.Count == 0)
             return Result<SaleResponse>.Failure("يجب اضافة اصناف للفاتورة اولا!!!!");
         //Customer
-        Customer? customer = unitOfWork.Repository<Customer>().GetById(request.Customer.CustomerId);
-
-        Village? village = new();
-        if(customer != null && customer.Id > 0)
-            village = unitOfWork.Repository<Village>().GetById(customer.VillageId);
-        else if(request.Customer.VillageId > 0)
-            village = unitOfWork.Repository<Village>().GetById(request.Customer.VillageId);
-        else
-            return Result<SaleResponse>.Failure("لم يتم العثور على القرية المحددة للعميل");
-
-
-        var seller = unitOfWork.Repository<Employee>().GetById(request.EmployeeId);
-        if(seller == null || seller.Id == 0)
-            return Result<SaleResponse>.Failure("لم يتم العثور على الموظف المحدد للفاتورة");
-
-        if(customer is null || customer.Id == 0)
+        Customer? customer = new();
+        if(request.Customer.CustomerId == Guid.Empty)
         {
+
             customer = new()
             {
-                EntityId = Guid.CreateVersion7(),
+                Id = Guid.CreateVersion7(),
                 Name = request.Customer.CustomerName,
                 Phone1 = request.Customer.Phone1,
                 Phone2 = request.Customer.Phone2,
@@ -65,37 +52,44 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                 NationalCardId = request.Customer.NationalCardId,
                 Notes = request.Customer.Notes,
                 VillageId = request.Customer.VillageId,
-                VillageGuid = request.Customer.VillageGuid != null ? request.Customer.VillageGuid : Guid.CreateVersion7(),
                 CreatedBy = request.CreatedBy,
             };
-
-
-
             customer = unitOfWork.Repository<Customer>().Add(customer);
             customer.AddDomainEvent(new CreatedCustomerEvent(customer));
-        }
+
+        } else
+            customer = unitOfWork.Repository<Customer>().GetById(request.Customer.CustomerId);
+
+        Village? village = new();
+        if(request.Customer.VillageId != Guid.Empty)
+            village = unitOfWork.Repository<Village>().GetById(request.Customer.VillageId);
+        else
+            return Result<SaleResponse>.Failure("يجب اختيار القرية للعميل اولا!!!!");
+
+        if(request.EmployeeId == Guid.Empty)
+            return Result<SaleResponse>.Failure("يجب اختيار الموظف المحدد للفاتورة");
+
+        var seller = unitOfWork.Repository<Employee>().GetById(request.EmployeeId);
 
         List<OrderDetail> details = [];
-        List<Item> items = [];
+        List<Product> items = [];
         List<SalesTeam> team = [];
         Guid orderGuid = Guid.CreateVersion7();
 
         // Order Details
-        foreach(OrderDetailsDto requestDetails in request.OrderDetails)
+        foreach(OrderDetailsDto requestDetails in request.OrderDetails!)
         {
-            Item? product = unitOfWork.Repository<Item>().Entities
-                .Include(x => x.ItemCategory)
-                .FirstOrDefault(x => x.Id == requestDetails.ItemId);
+            Product? product = unitOfWork.Repository<Product>().Entities
+                .Include(x => x.ProductCategory)
+                .FirstOrDefault(x => x.Id == requestDetails.ProductId);
 
             if(product == null)
-                return await Result<SaleResponse>.FailureAsync($"لم يتم العثور على الصنف {requestDetails.ItemName}");
+                return await Result<SaleResponse>.FailureAsync($"لم يتم العثور على الصنف {requestDetails.ProductName}");
 
             details.Add(new()
             {
-                EntityId = Guid.CreateVersion7(),
-                OrderGuid = orderGuid,
-                Item = product,
-                ItemGuid = product.EntityId,
+                Id = Guid.CreateVersion7(),
+                Product = product,
                 Quantity = requestDetails.Quantity,
                 Price = requestDetails.Price,
                 Discount = requestDetails.Discount,
@@ -111,7 +105,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
             product.Balance -= requestDetails.Quantity;
             product.UpdatedDate = DateTime.Now;
             product.UpdatedBy = request.CreatedBy;
-            unitOfWork.Repository<Item>().Update(product);
+            unitOfWork.Repository<Product>().Update(product);
         }
 
         // Order
@@ -123,7 +117,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                 {
                     saleOrder = new SaleOrder()
                     {
-                        EntityId = orderGuid,
+                        Id = orderGuid,
                         OrderDate = request.OrderDate,
                         TotalPrice = request.TotalPrice,
                         TotalDiscount = request.TotalDiscount,
@@ -132,9 +126,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                         OrderType = OrderType.Sell,
                         InvoiceType = InvoiceType.Cash,
                         EmployeeId = request.EmployeeId,
-                        EmployeeGuid = seller.EntityId,
                         Customer = customer,
-                        CustomerGuid = customer.EntityId,
                         OrderDetails = details,
                         CreatedBy = request.CreatedBy,
                         CreatedDate = DateTime.Now,
@@ -151,8 +143,6 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                             team.Add(new SalesTeam()
                             {
                                 EmployeeId = emplo,
-                                EmployeeGuid = employee != null ? employee.EntityId : Guid.Empty,
-                                OrderGuid = addedOrder.EntityId,
                                 Order = addedOrder,
                                 OrderId = addedOrder.Id,
                                 CreatedBy = request.CreatedBy,
@@ -167,7 +157,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                 {
                     saleOrder = new InstallmentedSaleOrder()
                     {
-                        EntityId = orderGuid,
+                        Id = orderGuid,
                         OrderDate = request.OrderDate,
                         TotalPrice = request.TotalPrice,
                         TotalDiscount = request.TotalDiscount,
@@ -179,9 +169,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                         InstallmentPeriodInMonths = request.InstallmentPeriodInMonths,
                         EndOfInstallmentDate = request.OrderDate.AddMonths(request.InstallmentPeriodInMonths),
                         EmployeeId = request.EmployeeId,
-                        EmployeeGuid = seller.EntityId,
                         Customer = customer,
-                        CustomerGuid = customer.EntityId,
                         OrderDetails = details,
                         CreatedBy = request.CreatedBy,
                         CreatedDate = DateTime.Now,
@@ -200,9 +188,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                             team.Add(new SalesTeam()
                             {
                                 EmployeeId = employ,
-                                EmployeeGuid = employee != null ? employee.EntityId : Guid.Empty,
                                 Order = addedOrder,
-                                OrderGuid = orderGuid,
                                 CreatedBy = request.CreatedBy,
                                 CreatedDate = DateTime.Now
                             });
@@ -211,49 +197,49 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                         unitOfWork.Repository<SalesTeam>().AddRang(team);
                     }
                     // CustomerInstallment Table
-                    CustomerInstallment? installment = await unitOfWork.Repository<CustomerInstallment>().GetByIdAsync(customer.Id);
+                    CustomerInstallment? CustomerInstallment = await unitOfWork.Repository<CustomerInstallment>().GetByIdAsync(customer.Id);
                     List<ProductInstallment> productInstallments = [];
 
 
-                    if(installment != null && installment.CustomerId > 0)
+                    if(CustomerInstallment != null && CustomerInstallment.CustomerId != Guid.Empty)
                     {
-                        installment.Balance += saleOrder.TotalRemaining;
-                        installment.InstalmentValue += request.InstallmentValue;
-                        installment.IsFinished = false;
-                        installment.UpdatedBy = request.CreatedBy;
-                        installment.UpdatedDate = DateTime.Now;
-                        await unitOfWork.Repository<CustomerInstallment>().UpdateAsync(installment);
+                        CustomerInstallment.Balance += saleOrder.TotalRemaining;
+                        CustomerInstallment.InstalmentValue += request.InstallmentValue;
+                        CustomerInstallment.IsFinished = false;
+                        CustomerInstallment.UpdatedBy = request.CreatedBy;
+                        CustomerInstallment.UpdatedDate = DateTime.Now;
+                        await unitOfWork.Repository<CustomerInstallment>().UpdateAsync(CustomerInstallment);
                     } else
                     {
                         var newInstallment = new CustomerInstallment()
                         {
-                            EntityId = Guid.CreateVersion7(),
+                            Id = Guid.CreateVersion7(),
                             Customer = customer,
-                            CustomerGuid = customer.EntityId,
                             OrderID = orderGuid,
                             LastPayment = request.OrderDate,
                             ProductInstallments = productInstallments,
                             Balance = saleOrder.TotalRemaining,
                             InstalmentValue = request.InstallmentValue,
+
                             CreatedBy = request.CreatedBy,
                             CreatedDate = DateTime.Now,
                         };
 
-                        installment = newInstallment;
-                        CustomerInstallment? savedCustomerInstallment = await unitOfWork.Repository<CustomerInstallment>().AddAsync(installment);
+                        CustomerInstallment = newInstallment;
+                        CustomerInstallment? savedCustomerInstallment = await unitOfWork.Repository<CustomerInstallment>().AddAsync(CustomerInstallment);
                     }
 
                     foreach(OrderDetail od in details)
                     {
                         ProductInstallment productInstallment = new()
                         {
-                            EntityId = Guid.CreateVersion7(),
-                            CustomerInstallment = installment,
-                            InstalmentValue = od.Item.InstallmentValue > 0 ? od.Item.InstallmentValue : (request.InstallmentValue / request.OrderDetails.Count),
+                            Id = Guid.CreateVersion7(),
+                            CustomerInstallment = CustomerInstallment,
+                            InstalmentValue = od.Quantity == 1 ? od.Product.InstallmentValue : (request.InstallmentValue * od.Quantity),
                             Balance = od.NetPrice,
                             PayedOn = request.OrderDate,
                             OrderId = orderGuid,
-                            ProductId = od.Item.EntityId,
+                            ProductId = od.ProductId,
                             CreatedBy = request.CreatedBy,
                             CreatedDate = DateTime.Now
                         };
@@ -270,16 +256,13 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
 
         details.ForEach(od =>
             {
-                if(od.Item.ItemCategory.FilterType != FilterType.None)
+                if(od.Product.ProductCategory.FilterType != FilterType.None)
                 {
                     maintenances.Add(new Maintenance
                     {
-                        EntityId = Guid.CreateVersion7(),
-                        CustomerGuid = customer.EntityId,
+                        Id = Guid.CreateVersion7(),
                         OrderDetails = od,
-                        OrderGuid = od.OrderGuid,
-                        Item = od.Item,
-                        ItemGuid = od.ItemGuid,
+                        Product = od.Product,
                         Customer = customer,
                         CreatedBy = od.CreatedBy,
                         CreatedDate = DateTime.Now,
@@ -294,14 +277,13 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
             {
                 List<FilterCandle>? candles = [.. unitOfWork.Repository<FilterCandle>().Entities
                     .Include(x => x.Candle)
-                    .Where(x => x.FilterId == mn.ItemId)];
+                    .Where(x => x.FilterId == mn.ProductId)];
 
                 candles.ForEach(x =>
                 {
                     customerMaintenances.Add(new CustomerMaintenance()
                     {
-                        EntityId = Guid.CreateVersion7(),
-                        MaintenanceGuid = mn.EntityId,
+                        Id = Guid.CreateVersion7(),
                         Maintenance = mn,
                         CandelType = x.Candle.CandelType,
                         LastDate = request.OrderDate,
@@ -317,16 +299,14 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
 
         var collector = unitOfWork.Repository<CollectorVillage>().Entities
             .FirstOrDefault(x => x.VillageId == customer.VillageId);
-        if(collector == null || collector.CollectorId == 0)
+        if(collector == null || collector.CollectorId == Guid.Empty)
         {
-            var col = unitOfWork.Repository<Employee>().Entities.FirstOrDefault(x => x.Id == 64);
+            var col = unitOfWork.Repository<Employee>().Entities.FirstOrDefault(x => x.Name == "المحصل الافتراضي");
             await unitOfWork.Repository<CollectorVillage>().AddAsync(new CollectorVillage
             {
-                EntityId = Guid.CreateVersion7(),
+                Id = Guid.CreateVersion7(),
                 VillageId = customer.VillageId,
-                VillageGuid = customer.VillageGuid,
-                CollectorId = 64,
-                CollectorGuid = col != null ? col.EntityId : Guid.Empty,
+                CollectorId = col?.Id ?? Guid.Empty,
             });
         }
 

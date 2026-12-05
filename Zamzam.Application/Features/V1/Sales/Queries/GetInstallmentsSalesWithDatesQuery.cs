@@ -1,12 +1,12 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Queries;
+namespace Dream.Application.Features.V1.Sales.Queries;
 
 public record GetInstallmentsSalesWithDatesQuery(DateTime StartDate, DateTime EndDate) :
     IRequest<Result<List<SalesInstallmentsBetweenDatesDto>>>;
@@ -38,13 +38,13 @@ internal class GetInstallmentsSalesWithDatesQueryHandler(IUnitOfWork unitOfWork)
                     CustomerName = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.Customer.Name,
                     Phone = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.Customer.Phone1 ?? "",
                     Address = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.Customer.Address1 ?? "",
-                    ItemNames = string.Join(", ", orderCustomerInstallment.orderCustomerInstallment.orderCustomer.OrderDetails.Select(x => x.Item.Name)),
+                    ProductName = string.Join(", ", orderCustomerInstallment.orderCustomerInstallment.orderCustomer.OrderDetails.Select(x => x.Product.Name)),
                     VillageName = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.Customer.Village!.ArabicName ?? "",
                     SalesDate = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.OrderDate,
-                    ItemsCount = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.OrderDetails.Count,
+                    ProductsCount = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.OrderDetails.Count,
                     Total = orderCustomerInstallment.orderCustomerInstallment.orderCustomer.TotalPrice,
-                    Payed = (orderCustomerInstallment.orderCustomerInstallment.installment.Installments != null ?
-                    orderCustomerInstallment.orderCustomerInstallment.installment.Installments.Sum(x => x.Value) : 0) +
+                    Payed = (orderCustomerInstallment.orderCustomerInstallment.installment.ProductInstallments != null ?
+                    orderCustomerInstallment.orderCustomerInstallment.installment.ProductInstallments.Sum(x => x.Installments.Sum(i => i.Value)) : 0) +
                     (orderCustomerInstallment.orderCustomerInstallment.orderCustomer.TotalPayed),
                     Remainnig = orderCustomerInstallment.orderCustomerInstallment.installment.Balance,
                     LastPayment = orderCustomerInstallment.orderCustomerInstallment.installment.LastPayment,

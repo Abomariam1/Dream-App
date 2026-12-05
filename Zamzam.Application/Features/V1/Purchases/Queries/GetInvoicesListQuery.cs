@@ -1,15 +1,15 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Purchases.Queries;
+namespace Dream.Application.Features.V1.Purchases.Queries;
 
 public record GetInvoicesListQuery()
     : IRequest<Result<List<PurchacesSuppInvDto>>>
 {
-    public int PurchaseId { get; set; }
+    public Guid PurchaseId { get; set; }
     public int SuppInvID { get; set; }
 }
 internal class GetInvoicesListQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetInvoicesListQuery, Result<List<PurchacesSuppInvDto>>>

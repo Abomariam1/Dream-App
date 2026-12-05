@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CustomerInstallments.Queries;
+namespace Dream.Application.Features.V1.CustomerInstallments.Queries;
 
 public record AllDelayedInstallmentsQuery : IRequest<Result<IEnumerable<InstallmentCollectorDelayQuery>>>;
 
@@ -15,11 +15,18 @@ public class AllDelayedInstallmentsQueryHandler(IUnitOfWork unitOfWork) : IReque
     {
         var curent = DateTime.Today;
 
+        var getDate = curent.Day switch
+        {
+            <= 17 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 10),
+            _ => new DateTime(curent.Year, curent.Month, 10)
+        };
+
         var delayed = unitOfWork.Repository<CustomerInstallment>().Entities
             .Include(ct => ct.Customer)
             .ThenInclude(x => x!.Village)
+            .Include(x => x.ProductInstallments)
             .Where(x => x.Balance > 0)
-            .Where(x => x.LastPayment < new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 23).Date)
+            .Where(x => x.LastPayment < getDate)
             .Join(unitOfWork.Repository<CollectorVillage>().Entities
             .Include(x => x.Employee),
             inst => inst.Customer!.VillageId,

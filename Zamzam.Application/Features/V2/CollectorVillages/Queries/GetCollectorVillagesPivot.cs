@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V2.Pivots;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
-using Zamzam.Application.DTOs.V2.Pivots;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V2.CollectorVillages.Queries;
+namespace Dream.Application.Features.V2.CollectorVillages.Queries;
 
 public record GetCollectorVillagesPivot : IRequest<Result<IEnumerable<VillgaesItemsPivot>>>;
 
@@ -35,7 +35,7 @@ internal class GetCollectorVillagesPivotHandler(IZamzamDb context) : IRequestHan
                 (o, c) => new
                 {
                     VillageName = o.Village!.ArabicName,
-                    ItemName = o.Product!.Name,
+                    ProductName = o.Product!.Name,
                     Quantity = o.Quantity,
                     CollectorName = c.Employee!.Name
                 })
@@ -43,13 +43,13 @@ internal class GetCollectorVillagesPivotHandler(IZamzamDb context) : IRequestHan
                 new
                 {
                     x.VillageName,
-                    x.ItemName,
+                    x.ProductName,
                     x.CollectorName,
                 })
                 .Select(x => new VillgaesItemsPivot
                 {
                     VillageName = x.Key.VillageName,
-                    ProductName = x.Key.ItemName,
+                    ProductName = x.Key.ProductName,
                     Quantity = x.Sum(x => x.Quantity),
                     CollectorName = x.Key.CollectorName
                 }).ToList();

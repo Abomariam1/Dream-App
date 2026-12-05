@@ -1,9 +1,9 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.Suppliers.Commands.Create;
+namespace Dream.Application.Features.V1.Suppliers.Commands.Create;
 
-public class SupplierCreateEvent(Supplier supplier): BaseEvent
+public class SupplierCreateEvent(Supplier supplier) : BaseEvent
 {
-    public Supplier Supplier { get; } = supplier;
+    public Supplier Supplier => supplier;
 }

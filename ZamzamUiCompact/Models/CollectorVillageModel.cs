@@ -1,9 +1,10 @@
 ﻿namespace ZamzamUiCompact.Models;
-public class CollectorVillageModel: Model
+
+public class CollectorVillageModel : Model
 {
-    public int CollectorId { get; set; }
-    public int VillageId { get; set; }
-    public string CreatedBy { get; set; } = string.Empty;
+    public Guid CollectorId { get; set; }
+    public Guid VillageId { get; set; }
+    public Guid CreatedBy { get; set; } = Guid.Empty;
 
     public override bool Equals(object? obj)
     {

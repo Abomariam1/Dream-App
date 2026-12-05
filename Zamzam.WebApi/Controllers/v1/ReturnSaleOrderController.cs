@@ -1,14 +1,15 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Pivots;
+using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Features.V1.ReturnSales.Commands.Create;
+using Dream.Application.Features.V1.ReturnSales.Queries;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Pivots;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Features.V1.ReturnSales.Commands.Create;
-using Zamzam.Application.Features.V1.ReturnSales.Queries;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class ReturnSaleOrderController(IMediator mediator) : ApiControllerBase
@@ -17,7 +18,8 @@ public class ReturnSaleOrderController(IMediator mediator) : ApiControllerBase
     public async Task<Result<ReturnSaleRespons>> AddReturnSaleOrder(ReturnSaleCreateCommand command)
     {
         if(!ModelState.IsValid) return await Result<ReturnSaleRespons>.FailureAsync("Error");
-        command.CreatedBy = HttpContext.User.Identity?.Name ?? "Anonyous";
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.CreatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
     }
 

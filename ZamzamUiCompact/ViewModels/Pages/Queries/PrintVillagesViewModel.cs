@@ -66,7 +66,7 @@ public partial class PrintVillagesViewModel(IUnitOfWork unitOfWork, INavigationS
     [RelayCommand]
     public void AddToPrintList()
     {
-        if(CollectorVillage is null || CollectorVillage.VillageId == 0)
+        if(CollectorVillage is null || CollectorVillage.VillageId == Guid.Empty)
             return;
         if(PrintVillages.Any(x => x.VillageId == CollectorVillage.VillageId))
             return;
@@ -91,13 +91,13 @@ public partial class PrintVillagesViewModel(IUnitOfWork unitOfWork, INavigationS
     public void RemoveFromPrintList()
     {
 
-        if(PrintVillage is not null || PrintVillage.CityId != 0)
+        if(PrintVillage is not null || PrintVillage.CityId != Guid.Empty)
             PrintVillages.Remove(PrintVillage);
     }
     [RelayCommand]
     public void RemoveAllFromPrintList()
     {
-        if(PrintVillage is null || PrintVillage.VillageId == 0)
+        if(PrintVillage is null || PrintVillage.VillageId == Guid.Empty)
             return;
         PrintVillages.Clear();
     }
@@ -106,7 +106,7 @@ public partial class PrintVillagesViewModel(IUnitOfWork unitOfWork, INavigationS
     public async Task GetCustomers()
     {
         if(PrintVillages.Count == 0) return;
-        List<int> villages = [];
+        List<Guid> villages = [];
         foreach(var village in PrintVillages)
         {
             villages.Add(village.VillageId);
@@ -166,8 +166,6 @@ public partial class PrintVillagesViewModel(IUnitOfWork unitOfWork, INavigationS
     [RelayCommand]
     public async Task PrintRecipt()
     {
-        _ = navigationService.Navigate(typeof(ReportsPage));
-
         var currentDate = DateTime.Now;
         currentDate = currentDate.Day > 20 ? currentDate.AddMonths(1) : currentDate;
         InstallmentReceiptModels.Clear();
@@ -184,8 +182,12 @@ public partial class PrintVillagesViewModel(IUnitOfWork unitOfWork, INavigationS
                 Remain = ((int)item.Remain - item.InstallmentValue) < 0 ? 0.ToString() :
                 ((int)item.Remain - item.InstallmentValue).ToString("#####"),
                 Items = currentDate.ToString("MMMM", CultureInfo.CurrentCulture),
+                ProductName = item.ProductName,
+                Payed = item.Payed.ToString(),
+                Count = item.Count.ToString()
             };
             InstallmentReceiptModels.Add(newRow); // Ensure InstallmentReceiptModels is a List<InstallmentReceiptModel>
+            _ = navigationService.Navigate(typeof(ReportsPage));
         }
 
         notification.OnReportReceived(InstallmentReceiptModels); // Pass the correct data type

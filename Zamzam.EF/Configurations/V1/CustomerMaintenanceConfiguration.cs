@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class CustomerMaintenanceConfiguration : IEntityTypeConfiguration<CustomerMaintenance>, IV1Configuration
 {
@@ -14,7 +14,7 @@ public class CustomerMaintenanceConfiguration : IEntityTypeConfiguration<Custome
 
         builder.Property(x => x.CandelType)
             .HasConversion(x => x.ToString(),
-            x => (CandleType)Enum.Parse(typeof(CandleType), x))
+            x => Enum.Parse<CandleType>(x))
             .HasMaxLength(13);
 
         builder.HasOne(x => x.Maintenance)

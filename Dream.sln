@@ -9,27 +9,27 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{EF93EE2F-B
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentatin", "Presentatin", "{F895CF5E-A4BA-4B32-9F2B-2F03A92844F8}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.Domain", "Zamzam.Core\Zamzam.Domain.csproj", "{A533AC94-7144-4AB3-AB0B-A125F0AA387A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.Domain", "Zamzam.Core\Dream.Domain.csproj", "{A533AC94-7144-4AB3-AB0B-A125F0AA387A}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.EF", "Zamzam.EF\Zamzam.EF.csproj", "{E22B8E40-E23E-4AA3-B6F9-331F4C88C52E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.EF", "Zamzam.EF\Dream.EF.csproj", "{E22B8E40-E23E-4AA3-B6F9-331F4C88C52E}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.Application", "Zamzam.Application\Zamzam.Application.csproj", "{D9112414-28FC-4311-B238-E3681EC6CD06}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.Application", "Zamzam.Application\Dream.Application.csproj", "{D9112414-28FC-4311-B238-E3681EC6CD06}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{1887879D-A356-4F36-80CF-7813435A0BAA}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.Shared", "Zamzam.Shared\Zamzam.Shared.csproj", "{9A6ADFFA-3BA4-4C2E-BFDB-B75CF257A04F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.Shared", "Zamzam.Shared\Dream.Shared.csproj", "{9A6ADFFA-3BA4-4C2E-BFDB-B75CF257A04F}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.Infrastructure", "Zamzam.Infrastructure\Zamzam.Infrastructure.csproj", "{0420BBBD-0390-4934-9A21-5BCF73FDE1BE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.Infrastructure", "Zamzam.Infrastructure\Dream.Infrastructure.csproj", "{0420BBBD-0390-4934-9A21-5BCF73FDE1BE}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.Contracts", "Zamzam.Contracts\Zamzam.Contracts.csproj", "{BE8C9E24-46B7-41B7-9D9E-0433EA82D5F8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.Contracts", "Zamzam.Contracts\Dream.Contracts.csproj", "{BE8C9E24-46B7-41B7-9D9E-0433EA82D5F8}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.WebApi", "Zamzam.WebApi\Zamzam.WebApi.csproj", "{0CC8D494-E4E3-47FF-B4DE-7EF30AFD592E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Dream.WebApi", "Zamzam.WebApi\Dream.WebApi.csproj", "{0CC8D494-E4E3-47FF-B4DE-7EF30AFD592E}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZamzamUiCompact", "ZamzamUiCompact\ZamzamUiCompact.csproj", "{DFEB36F2-7180-481F-874D-8B113A09DFDA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Installations", "Installations", "{810150AD-45D9-45CD-A953-5156265E1FE3}"
 EndProject
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Zamzam.SetupUi", "Zamzam.SetupUi\Zamzam.SetupUi.vdproj", "{8FAEC0C3-7505-4581-AB70-1E58AE200A4D}"
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Dream.SetupUi", "Zamzam.SetupUi\Zamzam.SetupUi.vdproj", "{8FAEC0C3-7505-4581-AB70-1E58AE200A4D}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Zamzam.Seeding", "Zamzam.Seeding\Zamzam.Seeding.csproj", "{40B98663-2A13-471D-B467-8BCC0E6810D4}"
 EndProject

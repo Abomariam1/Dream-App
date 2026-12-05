@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.DashBoard;
+﻿namespace Dream.Application.DTOs.V1.DashBoard;
 
 public class Top10ProductsDto : DtoBase
 {

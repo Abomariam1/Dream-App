@@ -44,8 +44,8 @@ public partial class OrderViewModel : BaseValidator
 
     [ObservableProperty] ObservableCollection<EmployeeLiteModel> _employees = [];
 
-    [ObservableProperty] ItemLite _item = new();
-    [ObservableProperty] ObservableCollection<ItemLite> _items = [];
+    [ObservableProperty] ProductLite _Product = new();
+    [ObservableProperty] ObservableCollection<ProductLite> _Products = [];
 
     [ObservableProperty] decimal _totalPrice;
 
@@ -62,11 +62,11 @@ public partial class OrderViewModel : BaseValidator
     [RelayCommand]
     public virtual void AddOrderDetails()
     {
-        OrderDetailsModel? detail = OrderDetails.FirstOrDefault(x => x.ItemId == Item.ItemId);
+        OrderDetailsModel? detail = OrderDetails.FirstOrDefault(x => x.ProductId == Product.ProductId);
         if(detail == null)
         {
-            OrderDetail.ItemId = Item.ItemId;
-            OrderDetail.ItemName = Item.ItemName;
+            OrderDetail.ProductId = Product.ProductId;
+            OrderDetail.ProductName = Product.ProductName;
             OrderDetail.Quantity = Quantity;
             OrderDetail.Price = Price;
             OrderDetail.Discount = Discount;

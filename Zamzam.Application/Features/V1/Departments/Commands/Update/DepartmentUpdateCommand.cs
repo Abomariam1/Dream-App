@@ -1,17 +1,17 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Features.V1.Departments.Commands.Create;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Features.V1.Departments.Commands.Create;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Departments.Commands.Update;
+namespace Dream.Application.Features.V1.Departments.Commands.Update;
 
 public record DepartmentUpdateCommand : IRequest<Result<DepartmentDTO>>
 {
-    public int DepartmentId { get; set; }
+    public Guid DepartmentId { get; set; }
     public required string DepartmentName { get; set; }
-    public string? UpdatedBy { get; set; }
+    public Guid? UpdatedBy { get; set; }
     public DateTime? UpdatedOn { get; set; }
 }
 

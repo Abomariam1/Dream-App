@@ -1,7 +1,7 @@
-﻿using Zamzam.Application.DTOs.V2.Villages;
-using Zamzam.Domain.V2.Entites;
+﻿using Dream.Application.DTOs.V2.Villages;
+using Dream.Domain.V2.Entites;
 
-namespace Zamzam.Application.DTOs.V2.Customers;
+namespace Dream.Application.DTOs.V2.Customers;
 
 public class CustomerDto : DtoBase
 {

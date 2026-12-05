@@ -1,13 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using Zamzam.Domain.V1.Common.Interfaces;
+﻿using Dream.Domain.V1.Common.Interfaces;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Zamzam.Domain.V1.Common;
+namespace Dream.Domain.V1.Common;
 
 public abstract class BaseEntity : IEntity
 {
     private readonly List<BaseEvent> _domainEvents = [];
-    public int Id { get; set; }
-    public Guid EntityId { get; set; }
+    public Guid Id { get; set; }
     public bool IsDeleted { get; set; }
     [NotMapped]
     public IReadOnlyCollection<BaseEvent> DomainEvents => _domainEvents.AsReadOnly();

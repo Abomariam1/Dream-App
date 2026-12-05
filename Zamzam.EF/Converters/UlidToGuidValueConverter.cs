@@ -1,4 +1,4 @@
-﻿namespace Zamzam.EF.Converters
+﻿namespace Dream.EF.Converters
 {
     public class UlidToGuidValueConverter
     {

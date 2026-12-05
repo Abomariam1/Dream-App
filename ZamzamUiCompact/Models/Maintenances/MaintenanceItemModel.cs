@@ -2,12 +2,12 @@
 
 namespace ZamzamUiCompact.Models.Maintenances;
 
-public class MaintenanceItemModel: Model
+public class MaintenanceItemModel : Model
 {
-    public int MaintenanceId { get; set; }
-    public int ItemId { get; set; }
-    public string ItemName { get; set; } = string.Empty;
-    public int CategoryId { get; set; }
+    public Guid MaintenanceId { get; set; }
+    public Guid ProductId { get; set; }
+    public string ProductName { get; set; } = string.Empty;
+    public Guid CategoryId { get; set; }
     public string CategoryName { get; set; } = string.Empty;
     public List<CandleLiteModel> Candles { get; set; } = [];
 }

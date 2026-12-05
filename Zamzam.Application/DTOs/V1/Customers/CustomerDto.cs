@@ -1,13 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
+using System.ComponentModel.DataAnnotations;
 
-namespace Zamzam.Application.DTOs.V1.Customers;
+namespace Dream.Application.DTOs.V1.Customers;
 
-public class CustomerDto: DtoBase
+public class CustomerDto : DtoBase
 {
-    public Guid EntityId { get; set; }
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
 
     [MaxLength(100)]
     public string CustomerName { get; set; } = "عميل افتراضي";
@@ -30,14 +28,12 @@ public class CustomerDto: DtoBase
     public string? Notes { get; set; } = string.Empty;
     public bool? IsProplem { get; set; } = false;
     public bool? IsBlackList { get; set; } = false;
-    public int VillageId { get; set; }
-    public Guid VillageGuid { get; set; }
+    public Guid VillageId { get; set; }
     public VillageDto? VillageDto { get; set; }
 
     public static explicit operator CustomerDto(Customer? v) => v == null ? new CustomerDto() :
         new CustomerDto
         {
-            EntityId = v.EntityId,
             CustomerId = v.Id,
             CustomerName = v.Name,
             Phone1 = v.Phone1,
@@ -47,7 +43,6 @@ public class CustomerDto: DtoBase
             NationalCardId = v.NationalCardId,
             Notes = v.Notes,
             VillageId = v.VillageId,
-            VillageGuid = v.VillageGuid,
             IsProplem = v.IsProplem,
             IsBlackList = v.IsBlackList,
             CreatedBy = v.CreatedBy,

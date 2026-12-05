@@ -1,9 +1,9 @@
 ﻿using MediatR;
-using Zamzam.Application.DTOs.V2.ProducrCategory;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.ProducrCategory;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.Category.Query;
+namespace Dream.Application.Features.V2.Category.Query;
 
 public record GetAllCategoriesQuery : IRequest<Result<List<ProductCategoryDto>>>;
 

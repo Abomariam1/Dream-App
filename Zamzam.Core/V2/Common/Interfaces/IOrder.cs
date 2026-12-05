@@ -1,7 +1,7 @@
-﻿using Zamzam.Domain.V2.Entites;
-using Zamzam.Domain.V2.Types;
+﻿using Dream.Domain.V2.Entites;
+using Dream.Domain.V2.Types;
 
-namespace Zamzam.Domain.V2.Common.Interfaces;
+namespace Dream.Domain.V2.Common.Interfaces;
 
 public interface IOrder : IEntity
 {

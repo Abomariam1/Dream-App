@@ -1,22 +1,22 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Application.Features.V1.Candles.Commands.Create;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Candles;
+using Dream.Application.Features.V1.Candles.Commands.Create;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Candles.Commands.Update;
+namespace Dream.Application.Features.V1.Candles.Commands.Update;
 
 public class CandleUpdateCommand : IRequest<Result<CandleDto>>
 {
-    public int CandleId { get; set; }
+    public Guid CandleId { get; set; }
     public string CandleName { get; set; } = string.Empty;
     public byte CandelType { get; set; }
     public int LifeExpectancy { get; set; }
     public decimal PurchasePrice { get; set; }
     public decimal SellingPrice { get; set; }
-    public string UpdatedBy { get; set; } = string.Empty;
+    public Guid UpdatedBy { get; set; } = Guid.Empty;
 }
 
 internal class CandleUpdateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CandleUpdateCommand, Result<CandleDto>>

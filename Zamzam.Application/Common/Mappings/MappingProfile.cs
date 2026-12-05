@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using System.Reflection;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Domain.V1.Entites;
+using Dream.Application.DTOs.V1;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Common.Mappings;
+namespace Dream.Application.Common.Mappings;
 
 public class MappingProfile: Profile
 {
@@ -46,7 +46,7 @@ public class MappingProfile: Profile
         //.ForMember(dst => dst.DepartmentName,
         //src => src.MapFrom(x => x.DepName))
         //.ForMember(dst => dst.DepartmentId,
-        //src => src.MapFrom(x => x.CustomerInstallmentId))
+        //src => src.MapFrom(x => x.ProductInstallmentId))
         //.ForMember(dst => dst.Employees,
         //src => src.MapFrom(x => x.Employees.Where(x => x.IsDeleted == false)))
         //.ReverseMap();

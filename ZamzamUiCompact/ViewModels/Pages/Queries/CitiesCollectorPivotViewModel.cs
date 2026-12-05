@@ -33,7 +33,7 @@ public partial class CitiesCollectorPivotViewModel(IUnitOfWork unitOfWork) : Bas
     [RelayCommand()]
     public async Task GetCitiesCOllectorItemsPivot()
     {
-        Result<List<VillgaesItemsPivotModel>>? result = await unitOfWork.Service<VillgaesItemsPivotModel>()
+        Result<List<VillgaesProductsPivotModel>>? result = await unitOfWork.Service<VillgaesProductsPivotModel>()
             .GetPivot($"{controller}/GetCollectorVillagePivot");
 
         if(result.Succeeded)
@@ -47,7 +47,7 @@ public partial class CitiesCollectorPivotViewModel(IUnitOfWork unitOfWork) : Bas
             })
             .ToDictionary(g => g.Key,
             g => g.ToDictionary(
-                s => s.ItemName,
+                s => s.ProductName,
                 s => s.Quantity));
 
             var data = new DataTable();
@@ -96,7 +96,7 @@ public partial class CitiesCollectorPivotViewModel(IUnitOfWork unitOfWork) : Bas
     [RelayCommand]
     public async Task GetCollectorCustomersDistribution()
     {
-        if(Collector is null || Collector.EmployeeId == 0)
+        if(Collector is null || Collector.EmployeeId == Guid.Empty)
             return;
 
         Result<List<CollectorCustomerDistributionModel>>? result = await unitOfWork.Service<CollectorCustomerDistributionModel>()

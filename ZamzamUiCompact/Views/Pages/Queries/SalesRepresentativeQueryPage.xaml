@@ -74,6 +74,7 @@
                     <ui:ListView Grid.Row="0"
                                  ItemsSource="{Binding ViewModel.SalesRepresentativeItemsList}"
                                  MinHeight="250"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                  >
                         <ui:ListView.View>
                             <GridView AllowsColumnReorder="True" >
@@ -82,8 +83,8 @@
                                                     >
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding ItemName}" 
-                                                           FontSize="16"
+                                                <TextBlock Text="{Binding ProductName}" 
+                                                           FontSize="12"
                                                            Width="auto"
                                                            MinWidth="120"
                                                            Foreground="BurlyWood"
@@ -95,9 +96,9 @@
                                     <GridViewColumn Header="الكمية" >
                                         <GridViewColumn.CellTemplate >
                                             <DataTemplate >
-                                                <TextBlock Text="{Binding ItemCount}"
+                                                <TextBlock Text="{Binding ProductCount}"
                                                            MinWidth="80"
-                                                           FontSize="22"
+                                                           FontSize="12"
                                                            Foreground="GreenYellow"
                                                            HorizontalAlignment="Stretch"
                                                            />
@@ -218,7 +219,7 @@
                                 <GridViewColumn Header="عدد الاجهزة" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding ItemsCount}"
+                                            <TextBlock Text="{Binding ProductCount}"
                                                        Foreground="BurlyWood"
                                                        HorizontalAlignment="Center"/>
                                         </DataTemplate>
@@ -228,7 +229,7 @@
                                 <GridViewColumn Header="اسماء الاجهزة" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate >
-                                            <TextBlock Text="{Binding ItemNames}"
+                                            <TextBlock Text="{Binding ProductNames}"
                                                        Foreground="BurlyWood"
                                                        TextWrapping="Wrap"
                                                        

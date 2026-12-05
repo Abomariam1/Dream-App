@@ -1,7 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models.Cities;
-public class GovernorateModel: Model
+
+public class GovernorateModel : Model
 {
-    public int GovernorateId { get; set; }
+    public Guid GovernorateId { get; set; }
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
     public int Population { get; set; }

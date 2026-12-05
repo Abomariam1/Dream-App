@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using Zamzam.Domain.V2.Common.Interfaces;
+using Dream.Domain.V2.Common.Interfaces;
 
-namespace Zamzam.Domain.V2.Common;
+namespace Dream.Domain.V2.Common;
 
 public abstract class BaseEntity : IEntity
 {

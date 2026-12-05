@@ -3,11 +3,11 @@ using Microsoft.Extensions.Logging;
 
 namespace ZamzamUiCompact.ViewModels.Pages;
 
-public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService, ILogger<DepartmentViewModel> logger): BaseValidator
+public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService, ILogger<DepartmentViewModel> logger) : BaseValidator
 {
     const string departmentControler = "Department";
     public event EventHandler? FormSubmissionCompleted;
-    [ObservableProperty] private int _id;
+    [ObservableProperty] private Guid _id;
     //[NotifyPropertyChangedFor(nameof(SelectedDepartment))]
     [ObservableProperty]
     [Required(ErrorMessage = "يجب ادحال اسم القسم!!!")]
@@ -76,8 +76,7 @@ public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogS
                     FormSubmissionCompleted?.Invoke(this, EventArgs.Empty);
                 }
             }
-        }
-        else
+        } else
         {
             Message = string.Join(Environment.NewLine, GetErrors().Select(e => e.ErrorMessage));
             Validate(Message, "Error", InfoBarSeverity.Error);
@@ -104,7 +103,7 @@ public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogS
             return;
         }
 
-        if(SelectedDepartment.DepartmentId == 0)
+        if(SelectedDepartment.DepartmentId == Guid.Empty)
         {
             Validate("يجب اختيار قسم للتعديل", "Warning", InfoBarSeverity.Warning);
             return;
@@ -122,8 +121,7 @@ public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogS
             Departments[index] = model;
             OnPropertyChanged(nameof(Departments));
             Validate(response.Message, "Succeeded", InfoBarSeverity.Success);
-        }
-        else
+        } else
         {
             Validate($"خطاء: {response.Message}", "Error", InfoBarSeverity.Error);
         }
@@ -148,7 +146,7 @@ public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogS
             return;
         }
 
-        if(SelectedDepartment?.DepartmentId == 0)
+        if(SelectedDepartment?.DepartmentId == Guid.Empty)
         {
             Validate("يجب اخيار قسم للحذف", "Warning", InfoBarSeverity.Warning);
             return;
@@ -159,8 +157,7 @@ public partial class DepartmentViewModel(IUnitOfWork unitOfWork, IContentDialogS
         {
             Validate(result.Message, "Succeeded", InfoBarSeverity.Success);
             Departments.Remove(SelectedDepartment);
-        }
-        else
+        } else
         {
             Validate(result.Message, "Error", InfoBarSeverity.Error);
 

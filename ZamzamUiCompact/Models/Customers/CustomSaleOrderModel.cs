@@ -4,7 +4,7 @@ namespace ZamzamUiCompact.Models.Customers;
 
 public class CustomSaleOrderModel : Model
 {
-    public int OrderId { get; set; }
+    public Guid OrderId { get; set; }
     public CustomerLiteModel CustomerLite { get; set; } = new CustomerLiteModel();
     public DateTime OrderDate { get; set; } = DateTime.Now.Date;
     public decimal TotalPrice { get; set; }

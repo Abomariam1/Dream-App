@@ -1,10 +1,10 @@
 ﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1.Candles;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Candles.Queries;
+namespace Dream.Application.Features.V1.Candles.Queries;
 
 public record GetAllCandles : IRequest<Result<List<CandleDto>>>;
 internal class GetAllCandlesHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetAllCandles, Result<List<CandleDto>>>

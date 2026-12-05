@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2.CityDTOs;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.CityDTOs;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.Cities.Commands.UpdateCommand;
+namespace Dream.Application.Features.V2.Cities.Commands.UpdateCommand;
 
 public record CityUpdateCommand : IRequest<Result<CityDto>>
 {

@@ -3,12 +3,12 @@ using ZamzamUiCompact.ViewModels.Pages.Common;
 
 namespace ZamzamUiCompact.ViewModels.Pages;
 
-public partial class PurchaseViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService): OrderViewModel
+public partial class PurchaseViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService) : OrderViewModel
 {
     const string purchaseController = "Purchase";
     const string supplierController = "Supplier";
     const string employeeController = "Employee";
-    const string ItemController = "Item";
+    const string ProductController = "Product";
 
     [ObservableProperty]
     //[RegularExpression(@" ^ [0 - 9] * $")]
@@ -23,7 +23,7 @@ public partial class PurchaseViewModel(IUnitOfWork unitOfWork, IContentDialogSer
     {
         await GetAllSuppliers();
         await GetAllemployees();
-        await GetAllItems();
+        await GetAllProducts();
     }
 
     [RelayCommand]
@@ -88,10 +88,10 @@ public partial class PurchaseViewModel(IUnitOfWork unitOfWork, IContentDialogSer
         Employees = new ObservableCollection<EmployeeLiteModel>(emps.Data);
     }
 
-    private async Task GetAllItems()
+    private async Task GetAllProducts()
     {
-        Result<List<ItemLite>>? itms = await unitOfWork.Service<ItemLite>().GetAllAsync($"{ItemController}/LiteItems");
-        Items = new ObservableCollection<ItemLite>(itms.Data);
+        Result<List<ProductLite>>? products = await unitOfWork.Service<ProductLite>().GetAllAsync($"{ProductController}/LiteProducts");
+        Products = new ObservableCollection<ProductLite>(products.Data);
     }
 
 }

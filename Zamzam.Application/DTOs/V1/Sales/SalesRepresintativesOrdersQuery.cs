@@ -1,11 +1,12 @@
-﻿namespace Zamzam.Application.DTOs.V1.Sales;
+﻿namespace Dream.Application.DTOs.V1.Sales;
+
 public class SalesRepresintativesOrdersQuery
 {
     public string CustomerName { get; set; } = string.Empty;
     public string Phone { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
-    public int ItemsCount { get; set; }
-    public string ItemNames { get; set; } = string.Empty;
+    public int ProductCount { get; set; }
+    public string ProductNames { get; set; } = string.Empty;
     public string VillageName { get; set; } = string.Empty;
     public DateTime SalesDate { get; set; }
     public string InvoiceType { get; set; } = string.Empty; // نوع الفاتورة {كاش,اجل} و

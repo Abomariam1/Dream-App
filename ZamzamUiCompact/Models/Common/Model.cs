@@ -1,11 +1,9 @@
-﻿using System.Text.Json.Serialization;
-using ZamzamUiCompact.Models.InterFaces;
+﻿using ZamzamUiCompact.Models.InterFaces;
 
 namespace ZamzamUiCompact.Models
 {
-    public class Model: IModel
+    public class Model : IModel
     {
-        [JsonIgnore]
-        public Guid? Id { get; set; } = Guid.NewGuid();
+        public Guid? Id { get; set; } = Guid.Empty;
     }
 }

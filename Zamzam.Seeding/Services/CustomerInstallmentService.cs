@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Features.V1.CustomerInstallments.Commands.Create;
+using Dream.Application.Features.V1.Seeding;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Features.V1.CustomerInstallments.Commands.Create;
-using Zamzam.Application.Features.V1.Seeding;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Seeding.Services;
+namespace Dream.Seeding.Services;
 
 public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWork, Common common)
 {
@@ -17,7 +17,7 @@ public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWo
         List<CustomerInstallmentDto>? orders = common.GetInstallmentOrders();
         orders.ForEach(o =>
         {
-            Result<CustomerInstallmentDto>? saved = mediator.Send(new CreateCustomerInstallmentCommand(o.CustomerId, o.Balance, o.InstalmentValue))
+            Result<CustomerInstallmentDto>? saved = mediator.Send(new CreateCustomerInstallmentCommand(o.CustomerId, o.Balance, o.InstalmentValue, GetUserIdFromClaims()))
             .GetAwaiter().GetResult();
             Console.WriteLine($"Customer Id => {o.CustomerId} ({o.Balance})");
             succeeded = saved.Succeeded;
@@ -27,6 +27,7 @@ public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWo
         return succeeded;
     }
 
+
     public void updatedCustomerBalance()
     {
         decimal balance = 0;
@@ -34,7 +35,7 @@ public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWo
         decimal totalPayed = 0;
 
         var customers = unitOfWork.Repository<CustomerInstallment>().Entities
-            .Include(c => c.Installments);
+            .Include(c => c.ProductInstallments);
         foreach(var customer in customers)
         {
             var orders = unitOfWork.Repository<InstallmentedSaleOrder>().Entities
@@ -45,10 +46,10 @@ public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWo
             {
                 totalRemaining += order.TotalRemaining;
             }
-            var HasRows = customer.Installments.Any();
+            var HasRows = customer.ProductInstallments.Any();
             if(HasRows)
             {
-                totalPayed = customer.Installments.Sum(p => p.Value);
+                totalPayed = customer.ProductInstallments.Sum(p => p.InstalmentValue);
                 balance = totalRemaining - totalPayed;
                 customer.Balance = balance;
                 var updated = unitOfWork.Repository<CustomerInstallment>().Update(customer);
@@ -80,9 +81,9 @@ public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWo
         return result.Succeeded;
 
     }
-    public async Task<Result<List<int>>> UpdateCustomerInstallmentLastPayment()
+    public async Task<Result<List<Guid>>> UpdateCustomerInstallmentLastPayment()
     {
-        Result<List<int>>? result = await mediator.Send(new UpdateCustomerInstallmentLastPayment());
+        Result<List<Guid>>? result = await mediator.Send(new UpdateCustomerInstallmentLastPayment(GetUserIdFromClaims()));
         if(!File.Exists("CustomerInstallments.txt"))
             File.Create("CustomerInstallments.txt");
         var insts = result.Data;
@@ -98,6 +99,12 @@ public class CustomerInstallmentService(IMediator mediator, IUnitOfWork unitOfWo
         return result;
 
     }
+
+    private Guid GetUserIdFromClaims()
+    {
+        return Guid.Parse("00000000-0000-0000-0000-000000000001");
+    }
+
 
 }
 

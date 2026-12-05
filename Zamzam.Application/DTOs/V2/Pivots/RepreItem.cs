@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V2.Pivots;
+﻿namespace Dream.Application.DTOs.V2.Pivots;
 
 public class RepreItem
 {

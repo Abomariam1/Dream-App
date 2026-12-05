@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Microsoft.EntityFrameworkCore;
 
-namespace Zamzam.Application.Features;
+namespace Dream.Application.Features;
 
 public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unitOfWork)
 {
@@ -30,14 +30,14 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
 
         foreach(var order in requestedODs)
         {
-            Item? item = await unitOfWork.Repository<Item>().GetByIdAsync(order.ItemId);
+            Product? item = await unitOfWork.Repository<Product>().GetByIdAsync(order.ProductId);
             if(item != null)
             {
                 item.Balance += order.Quantity;
             } else
                 throw new ItemBalanceException($"الصنف {item!.Name} غير متوفر");
 
-            await unitOfWork.Repository<Item>().UpdateAsync(item);
+            await unitOfWork.Repository<Product>().UpdateAsync(item);
         }
         return requestedODs;
     }
@@ -52,12 +52,12 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
         // UpdateSell the product balance for any products that have been added or removed.
         foreach(OrderDetail oldOD in oldODs)
         {
-            if(requestedODs.FirstOrDefault(x => x.ItemId == oldOD.ItemId) == null)
+            if(requestedODs.FirstOrDefault(x => x.ProductId == oldOD.ProductId) == null)
             {
-                var item = unitOfWork.Repository<Item>().Entities
-                    .Include(x => x.ItemCategory)
-                    .FirstOrDefault(x => x.Id == oldOD.ItemId);
-                if(item!.ItemCategory!.FilterType != FilterType.None)
+                var item = unitOfWork.Repository<Product>().Entities
+                    .Include(x => x.ProductCategory)
+                    .FirstOrDefault(x => x.Id == oldOD.ProductId);
+                if(item!.ProductCategory!.FilterType != FilterType.None)
                 {
                     var maintenance = unitOfWork.Repository<Maintenance>().Entities
                         .Include(x => x.CustomerMaintenances)
@@ -77,22 +77,22 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
         {
             var order = unitOfWork.Repository<SaleOrder>().Entities
                       .First(x => x.Id == requestedOD.OrderId);
-            var item = unitOfWork.Repository<Item>().Entities
-                .Include(x => x.ItemCategory)
+            var item = unitOfWork.Repository<Product>().Entities
+                .Include(x => x.ProductCategory)
 
-                .FirstOrDefault(x => x.Id == requestedOD.ItemId);
-            if(item.ItemCategory.FilterType != FilterType.None)
+                .FirstOrDefault(x => x.Id == requestedOD.ProductId);
+            if(item.ProductCategory.FilterType != FilterType.None)
             {
                 var maintenance = await unitOfWork.Repository<Maintenance>().AddAsync(new Maintenance
                 {
-                    ItemId = requestedOD.ItemId,
+                    ProductId = requestedOD.ProductId,
                     OrderId = requestedOD.Id,
                     CustomerId = order.CustomerId
                 });
 
                 var filterCandles = unitOfWork.Repository<FilterCandle>().Entities
                     .Include(x => x.Candle)
-                    .Where(x => x.FilterId == requestedOD.ItemId);
+                    .Where(x => x.FilterId == requestedOD.ProductId);
                 foreach(var candle in filterCandles)
                     await unitOfWork.Repository<CustomerMaintenance>().AddAsync(new CustomerMaintenance
                     {
@@ -102,7 +102,7 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
                         NextDate = order.OrderDate.AddMonths(candle.Candle.LifeExpectancy)
                     });
             }
-            OrderDetail? oldOD = oldODs.Find(x => x.ItemId == requestedOD.ItemId);
+            OrderDetail? oldOD = oldODs.Find(x => x.ProductId == requestedOD.ProductId);
             if(oldOD == null)
             {
                 await unitOfWork.Repository<OrderDetail>().AddAsync(requestedOD);
@@ -121,17 +121,17 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
 
     private async Task IncreaseBalance(OrderDetail order)
     {
-        Item? item = await unitOfWork.Repository<Item>().GetByIdAsync(order.ItemId);
+        Product? item = await unitOfWork.Repository<Product>().GetByIdAsync(order.ProductId);
         if(item != null)
             item.Balance += order.Quantity;
         else
             throw new ItemBalanceException($"الصنف {item!.Name} غير متوفر");
 
-        await unitOfWork.Repository<Item>().UpdateAsync(item);
+        await unitOfWork.Repository<Product>().UpdateAsync(item);
     }
     private async Task DecreaseBalance(OrderDetail order)
     {
-        Item? item = await unitOfWork.Repository<Item>().GetByIdAsync(order.ItemId);
+        Product? item = await unitOfWork.Repository<Product>().GetByIdAsync(order.ProductId);
         if(item != null)
         {
             if(item.Balance < order.Quantity || item.Balance == 0)
@@ -140,11 +140,11 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
         } else
             throw new ItemBalanceException($"الصنف {item!.Name} غير متوفر");
 
-        await unitOfWork.Repository<Item>().UpdateAsync(item);
+        await unitOfWork.Repository<Product>().UpdateAsync(item);
     }
     private async Task UpdateBalance(OrderDetail requsted, OrderDetail old, OrderType orderType)
     {
-        Item? item = await unitOfWork.Repository<Item>().GetByIdAsync(requsted.ItemId);
+        Product? item = await unitOfWork.Repository<Product>().GetByIdAsync(requsted.ProductId);
         if(item != null)
         {
             switch(orderType)
@@ -152,7 +152,7 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
                 case OrderType.Purchase:
                 case OrderType.SellReturns:
                     item.Balance += (requsted.Quantity - old.Quantity);
-                    await unitOfWork.Repository<Item>().UpdateAsync(item);
+                    await unitOfWork.Repository<Product>().UpdateAsync(item);
                     break;
                 case OrderType.Sell:
                 case OrderType.PurchasReturns:
@@ -160,7 +160,7 @@ public class OrderDetalsCommand(List<OrderDetail> requestedODs, IUnitOfWork unit
                     if((requsted.Quantity - old.Quantity) > 0 && (item.Balance < requsted.Quantity || item.Balance == 0))
                         throw new ItemBalanceException($"لا توجد كمية كافية للصنف {item.Name} في المخزن");
                     item.Balance -= (requsted.Quantity - old.Quantity);
-                    await unitOfWork.Repository<Item>().UpdateAsync(item);
+                    await unitOfWork.Repository<Product>().UpdateAsync(item);
                     break;
                 default:
                     break;

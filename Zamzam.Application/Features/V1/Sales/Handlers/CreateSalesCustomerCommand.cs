@@ -1,9 +1,9 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Sales.Handlers;
+namespace Dream.Application.Features.V1.Sales.Handlers;
 
 public record CreateSalesCustomerCommand(CustomerDto Customer) : IRequest<Customer>;
 
@@ -13,7 +13,7 @@ internal class CreateSalesCustomerCommandHandler(IUnitOfWork unitOfWork) : IRequ
     {
         var customer = new Customer();
         // Check if the customer is null or empty
-        if(request.Customer != null && request.Customer.CustomerId > 0)
+        if(request.Customer != null && request.Customer.CustomerId == Guid.Empty)
         {
             customer = unitOfWork.Repository<Customer>().Entities
                 .FirstOrDefault(x => x.Id == request.Customer.CustomerId);

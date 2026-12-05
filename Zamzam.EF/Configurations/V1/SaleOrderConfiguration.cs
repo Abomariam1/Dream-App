@@ -1,20 +1,19 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1
+namespace Dream.EF.Configurations.V1;
+
+public class SaleOrderConfiguration : IEntityTypeConfiguration<SaleOrder>, IV1Configuration
 {
-    public class SaleOrderConfiguration : IEntityTypeConfiguration<SaleOrder>, IV1Configuration
+    public void Configure(EntityTypeBuilder<SaleOrder> builder)
     {
-        public void Configure(EntityTypeBuilder<SaleOrder> builder)
-        {
-            builder.HasBaseType<Order>();
+        builder.HasBaseType<Order>();
 
-            builder.HasOne(s => s.Customer)
-                .WithMany(c => c.SaleOrders)
-                .HasForeignKey(c => c.CustomerId)
-                .OnDelete(DeleteBehavior.Restrict);
-        }
+        builder.HasOne(s => s.Customer)
+            .WithMany(c => c.SaleOrders)
+            .HasForeignKey(c => c.CustomerId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

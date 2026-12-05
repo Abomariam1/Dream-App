@@ -1,9 +1,9 @@
-﻿namespace Zamzam.Application.DTOs.V1;
+﻿namespace Dream.Application.DTOs.V1;
 
 public class DtoBase
 {
-    public string? CreatedBy { get; set; } = "";
+    public Guid? CreatedBy { get; set; } = Guid.Empty;
     public DateTime? CreatedDate { get; set; } = DateTime.Now;
-    public string? UpdatedBy { get; set; } = string.Empty;
+    public Guid? UpdatedBy { get; set; } = Guid.Empty;
     public DateTime? UpdatedDate { get; set; } = DateTime.Now;
 }

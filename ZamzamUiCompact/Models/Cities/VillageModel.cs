@@ -1,14 +1,15 @@
 ﻿namespace ZamzamUiCompact.Models.Cities;
-public class VillageModel: Model
+
+public class VillageModel : Model
 {
-    public int VillageId { get; set; }
+    public Guid VillageId { get; set; }
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
     public int PostalCode { get; set; }
     public int Population { get; set; }
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
-    public int CityId { get; set; }
+    public Guid CityId { get; set; }
     public CityModel? City { get; set; } = new();
 
     public override bool Equals(object? obj)

@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Shared;
+﻿namespace Dream.Shared;
 
 
 public class PaginatedResult<T> : Result<T>

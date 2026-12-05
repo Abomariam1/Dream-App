@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Shared.Interfaces;
+﻿namespace Dream.Shared.Interfaces;
 
 public interface IResult<T>
 {

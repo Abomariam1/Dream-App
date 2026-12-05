@@ -51,14 +51,14 @@ public partial class SalesRepresentativeQueryViewModel(IUnitOfWork unitOfWork) :
     [RelayCommand()]
     public async Task GetRepresentativeSalesItemsQuery()
     {
-        if(Representative == null || Representative.EmployeeId == 0) return;
+        if(Representative == null || Representative.EmployeeId == Guid.Empty) return;
         var query = new { Representative.EmployeeId, FromDate, ToDate };
 
         Result<List<SalesRepresintativeItemsQuery>>? response = await unitOfWork.Service<SalesRepresintativeItemsQuery>()
             .GetListOfObject($"{saleController}/salesRepresentativesItemsQuery", query);
         if(response.Succeeded)
         {
-            SalesRepresentativeItemsList = new ObservableCollection<SalesRepresintativeItemsQuery>(response.Data.OrderBy(c => c.ItemCount));
+            SalesRepresentativeItemsList = new ObservableCollection<SalesRepresintativeItemsQuery>(response.Data.OrderBy(c => c.ProductCount));
             CustomerCount = SalesRepresintativeQuery.Count;
         } else
             Validate(response.Message, "Error", InfoBarSeverity.Error);
@@ -71,7 +71,7 @@ public partial class SalesRepresentativeQueryViewModel(IUnitOfWork unitOfWork) :
         Result<List<EmployeeLiteModel>>? result = await unitOfWork.Service<EmployeeLiteModel>().GetAllAsync($"{employeeController}/getallLite");
         if(result.Succeeded)
         {
-            var rep = result.Data.Where(x => x.DepartmentId == 4)
+            var rep = result.Data.Where(x => x.DepartmentId == Guid.Parse("01A18DBB-7800-7114-9226-79F5F1C6FD4A"))
                 .OrderBy(x => x.EmployeeName)
                 .ToList();
             Representatives = new ObservableCollection<EmployeeLiteModel>(rep);
@@ -102,8 +102,8 @@ public partial class SalesRepresentativeQueryViewModel(IUnitOfWork unitOfWork) :
                 item.CustomerName,
                 item.Phone,
                 item.Address,
-                item.ItemsCount,
-                item.ItemNames,
+                item.ProductCount,
+                item.ProductNames,
                 item.InvoiceType,
                 item.SalesDate.ToString("dd/MM/yyyy"),
                 item.Total,

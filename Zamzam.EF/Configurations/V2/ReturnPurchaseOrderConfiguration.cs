@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.EF.Configurations.Common;
+using Dream.Domain.V2.Entites;
+using Dream.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V2;
+namespace Dream.EF.Configurations.V2;
 
 public class ReturnPurchaseOrderConfiguration : IEntityTypeConfiguration<ReturnPurchaseOrder>, IV2Configuration
 {

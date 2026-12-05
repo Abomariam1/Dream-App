@@ -1,11 +1,12 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1.Lite;
+namespace Dream.Application.DTOs.V1.Lite;
+
 public class EmployeeLiteDto
 {
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; } = string.Empty;
-    public int DepartmentId { get; set; }
+    public Guid DepartmentId { get; set; }
 
 
     public static explicit operator EmployeeLiteDto(Employee v) => v == null ? new() :

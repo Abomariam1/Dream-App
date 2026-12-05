@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.Features.V1.LogIn.Commands;
+using Dream.Application.Features.V1.Members.Commands.Create;
+using Dream.Application.Security;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.Features.V1.LogIn.Commands;
-using Zamzam.Application.Features.V1.Members.Commands.Create;
-using Zamzam.Application.Security;
-using Zamzam.Shared;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 public class AccountController(IMediator mediator,
     ILogger<AccountController> logger,
@@ -48,7 +48,7 @@ public class AccountController(IMediator mediator,
     [HttpGet("getuser")]
     public Result<ActionResult> GetUser() => Result<ActionResult>.Success(Ok());
 
-    [Authorize]
+    //[Authorize]
     [HttpPost("addRole")]
     public async Task<Result<string>> AddRole(string roleName)
     {
@@ -60,7 +60,7 @@ public class AccountController(IMediator mediator,
         }
         IdentityRole role = new(roleName)
         {
-            ConcurrencyStamp = Guid.NewGuid().ToString(),
+            ConcurrencyStamp = Guid.CreateVersion7().ToString(),
 
         };
         IdentityResult result = await roleManager.CreateAsync(role);

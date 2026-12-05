@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Suppliers.Queries;
+namespace Dream.Application.Features.V1.Suppliers.Queries;
 
-public record GetSupplierByIdQuery(int Id) : IRequest<Result<SupplierDto>>;
+public record GetSupplierByIdQuery(Guid Id) : IRequest<Result<SupplierDto>>;
 
 internal class GetSupplierByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetSupplierByIdQuery, Result<SupplierDto>>
 {

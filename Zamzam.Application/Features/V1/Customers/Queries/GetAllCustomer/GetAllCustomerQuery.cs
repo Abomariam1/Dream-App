@@ -1,12 +1,12 @@
 ﻿using MediatR;
 using Microsoft.Extensions.Caching.Memory;
-using Zamzam.Application.Common;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.Common;
+using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Customers.Queries.GetAllCustomer;
+namespace Dream.Application.Features.V1.Customers.Queries.GetAllCustomer;
 
 public record GetAllCustomerQuery : IRequest<Result<List<CustomerLiteDto>>>;
 

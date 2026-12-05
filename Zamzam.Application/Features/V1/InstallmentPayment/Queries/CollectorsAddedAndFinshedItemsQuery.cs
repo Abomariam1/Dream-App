@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.InstallmentPayment.Queries;
+namespace Dream.Application.Features.V1.InstallmentPayment.Queries;
 
 public record CollectorsAddedAndFinshedItemsQuery : IRequest<Result<List<CollectorAddedAndFinshedItemsDto>>>;
 
@@ -38,7 +38,7 @@ internal class CollectorsAddedAndFinshedItemsQueryHandler(IUnitOfWork unitOfWork
             {
                 EmployeeId = nc.Key.CollectorId,
                 EmployeeName = nc.Key.EmployeeName,
-                FinishedItemsInstallmentValue = nc.Sum(add => add.ci.InstalmentValue)
+                FinishedProductsInstallmentValue = nc.Sum(add => add.ci.InstalmentValue)
             }).DefaultIfEmpty();
 
 
@@ -60,8 +60,8 @@ internal class CollectorsAddedAndFinshedItemsQueryHandler(IUnitOfWork unitOfWork
             {
                 EmployeeId = nc.Key.CollectorId,
                 EmployeeName = nc.Key.EmployeeName,
-                AddedItemsCount = nc.Sum(add => add.iso.OrderDetails.Count() > 0 ? add.iso.OrderDetails.Sum(od => od.Quantity) : 0),
-                AddedItemsInstallmentValue = nc.Sum(add => add.iso.InstallmentValue),
+                AddedProductsCount = nc.Sum(add => add.iso.OrderDetails.Count() > 0 ? add.iso.OrderDetails.Sum(od => od.Quantity) : 0),
+                AddedProductsInstallmentValue = nc.Sum(add => add.iso.InstallmentValue),
             }).DefaultIfEmpty();
 
         var result = oldCustomers.Join(
@@ -71,9 +71,9 @@ internal class CollectorsAddedAndFinshedItemsQueryHandler(IUnitOfWork unitOfWork
             (oc, nc) => new CollectorAddedAndFinshedItemsDto
             {
                 EmployeeName = nc.EmployeeName,
-                AddedItemsCount = nc.AddedItemsCount,
-                AddedItemsInstallmentValue = nc.AddedItemsInstallmentValue,
-                FinishedItemsInstallmentValue = oc.FinishedItemsInstallmentValue
+                AddedProductsCount = nc.AddedProductsCount,
+                AddedProductsInstallmentValue = nc.AddedProductsInstallmentValue,
+                FinishedProductsInstallmentValue = oc.FinishedProductsInstallmentValue
             })
             .ToList();
 

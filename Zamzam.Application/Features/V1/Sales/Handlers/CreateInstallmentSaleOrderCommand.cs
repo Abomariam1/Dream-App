@@ -1,9 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Domain.V1.Entites;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Sales.Handlers;
-public record CreateInstallmentSaleOrderCommand: IRequest<InstallmentedSaleOrder>
+namespace Dream.Application.Features.V1.Sales.Handlers;
+
+public record CreateInstallmentSaleOrderCommand : IRequest<InstallmentedSaleOrder>
 {
     public Customer Customer { get; set; } = new();
     public DateTime OrderDate { get; set; } = DateTime.Now.Date;
@@ -14,14 +15,14 @@ public record CreateInstallmentSaleOrderCommand: IRequest<InstallmentedSaleOrder
     public decimal InstallmentValue { get; set; }
     public int InstallmentPeriodInMonths { get; set; }
     public DateTime EndOfInstallmentDate { get; set; }
-    public int[]? SalesTeam { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid[]? SalesTeam { get; set; }
+    public Guid EmployeeId { get; set; }
     public ICollection<OrderDetailsDto>? OrderDetails { get; set; }
     public string? CreatedBy { get; set; }
     public DateTime? CreatedDate { get; set; }
 
 }
-internal class CreateInstallmentSaleOrderCommandHandler: IRequestHandler<CreateInstallmentSaleOrderCommand, InstallmentedSaleOrder>
+internal class CreateInstallmentSaleOrderCommandHandler : IRequestHandler<CreateInstallmentSaleOrderCommand, InstallmentedSaleOrder>
 {
     public Task<InstallmentedSaleOrder> Handle(CreateInstallmentSaleOrderCommand request, CancellationToken cancellationToken)
     {

@@ -1,14 +1,15 @@
 ﻿namespace ZamzamUiCompact.Models.Cities;
-public class CityModel: Model
+
+public class CityModel : Model
 {
-    public int CityId { get; set; }
+    public Guid CityId { get; set; }
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
     public string Capital { get; set; } = "";
     public int Population { get; set; }
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
-    public int GovernorateId { get; set; }
+    public Guid GovernorateId { get; set; }
     public GovernorateModel? Governorate { get; set; } = new();
     public List<VillageModel>? Villages { get; set; } = [];
 

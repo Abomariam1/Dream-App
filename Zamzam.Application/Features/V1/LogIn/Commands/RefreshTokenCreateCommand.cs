@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Application.Security;
-using Zamzam.Shared;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Application.Security;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.LogIn.Commands;
+namespace Dream.Application.Features.V1.LogIn.Commands;
 
 public record RefreshTokenCreateCommand(string Token, string RefreshToken) : IRequest<Result<AuthResult>>;
 internal class RefreshTokenCreateCommandHandler(IUnitOfWork unitOfWork,

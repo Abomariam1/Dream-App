@@ -1,7 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models;
-public class ReturnPurchaseModel: Model
+
+public class ReturnPurchaseModel : Model
 {
-    public int PurchaseId { get; set; }
+    public Guid PurchaseId { get; set; }
     public int SuppInvID { get; set; }
     public DateTime OrderDate { get; set; }
     public decimal TotalPrice { get; set; }
@@ -10,8 +11,8 @@ public class ReturnPurchaseModel: Model
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
     public int InvoiceType { get; set; }
     public string ResonForReturn { get; set; } = string.Empty;
-    public int EmployeeId { get; set; }
-    public int SupplierId { get; set; }
+    public Guid EmployeeId { get; set; }
+    public Guid SupplierId { get; set; }
     public List<OrderDetailsModel>? Details { get; set; }
     public string? CreatedBy { get; set; }
 }

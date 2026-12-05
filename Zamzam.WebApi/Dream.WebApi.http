@@ -1,0 +1,6 @@
+﻿@Dream.WebApi_HostAddress = http://localhost:30496/api/v1
+@villageId = 01A1C094-0DF4-7D40-A910-C5418BD3B66C
+
+GET {{Dream.WebApi_HostAddress}}/Installment/GetCustomerByVillage/01A1C094-0DF4-7D40-A910-C5418BD3B66C
+Authorization : Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI1NDkxNDgzNy1jMzkyLTRiMTEtYjM4Ni1kODgzZmJiYWUzMTciLCJ1bmlxdWVfbmFtZSI6Im1vaGFtYWQiLCJyb2xlIjoiYWRtaW4iLCJuYmYiOjE3OTQ4NzIwODYsImV4cCI6MTgyMTEzNzY4NiwiaWF0IjoxNzk0ODcyMDg2fQ.A-3wZJc6An5VdtL2MxvwMIDTmV_QvWDUdejJkDD85oY
+###

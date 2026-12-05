@@ -1,15 +1,15 @@
-﻿using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Maintainences.Commands.Update;
+namespace Dream.Application.Features.V1.Maintainences.Commands.Update;
 
 public record MaintenanceUpdateCommand : IRequest<Maintenance>
 {
-    public int MaintenanceId { get; set; }
-    public int OrderId { get; set; }
-    public int CustomerId { get; set; }
-    public int ItemId { get; set; }
+    public Guid MaintenanceId { get; set; }
+    public Guid OrderId { get; set; }
+    public Guid CustomerId { get; set; }
+    public Guid ProductId { get; set; }
 }
 
 internal class MaintenanceUpdateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<MaintenanceUpdateCommand, Maintenance>
@@ -21,7 +21,7 @@ internal class MaintenanceUpdateCommandHandler(IUnitOfWork unitOfWork) : IReques
         {
             result.OrderId = request.OrderId;
             result.CustomerId = request.CustomerId;
-            result.ItemId = request.ItemId;
+            result.ProductId = request.ProductId;
             result.AddDomainEvent(new MaintenanceUpdatedEvent(result));
             return result;
         }

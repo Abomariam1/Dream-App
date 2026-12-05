@@ -1,25 +1,25 @@
-﻿using MediatR;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Suppliers.Commands.Delete;
+namespace Dream.Application.Features.V1.Suppliers.Commands.Delete;
 
-public record SupplierDeleteCommand(int Id) : IRequest<Result<int>>;
-internal class SupplierDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SupplierDeleteCommand, Result<int>>
+public record SupplierDeleteCommand(Guid Id) : IRequest<Result<Guid>>;
+internal class SupplierDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SupplierDeleteCommand, Result<Guid>>
 {
-    public async Task<Result<int>> Handle(SupplierDeleteCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(SupplierDeleteCommand request, CancellationToken cancellationToken)
     {
         Supplier? toDelete = await unitOfWork.Repository<Supplier>().Entities
             .Where(x => x.Id == request.Id).FirstOrDefaultAsync();
         if(toDelete == null)
         {
-            return await Result<int>.FailureAsync($"فشل في حذف المورد");
+            return await Result<Guid>.FailureAsync($"فشل في حذف المورد");
         }
         Supplier? deleted = await unitOfWork.Repository<Supplier>().SoftDeleteAsync(request.Id);
         int count = await unitOfWork.Save(cancellationToken);
-        return count > 0 ? await Result<int>.SuccessAsync(deleted.Id, "تم حذف المورد")
-            : await Result<int>.FailureAsync("فشل في حذف المورد");
+        return count > 0 ? await Result<Guid>.SuccessAsync(deleted.Id, "تم حذف المورد")
+            : await Result<Guid>.FailureAsync("فشل في حذف المورد");
     }
 }

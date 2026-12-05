@@ -1,10 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Cities.Commands.CreateCommand;
+namespace Dream.Application.Features.V1.Cities.Commands.CreateCommand;
 
 public record CityCreateCommand : IRequest<Result<CityDto>>
 {
@@ -14,8 +14,8 @@ public record CityCreateCommand : IRequest<Result<CityDto>>
     public int Population { get; set; }
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
-    public int GovernorateId { get; set; }
-    public string CreatedBy { get; set; } = string.Empty;
+    public Guid GovernorateId { get; set; }
+    public Guid CreatedBy { get; set; } = Guid.Empty;
 }
 
 internal class CityCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CityCreateCommand, Result<CityDto>>
@@ -24,7 +24,7 @@ internal class CityCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
     {
         var exist = await unitOfWork.Repository<City>()
             .GetByNameAsync(x => x.ArabicName == request.ArabicName && x.GovernorateId == request.GovernorateId);
-        if(exist != null && exist.Id > 0)
+        if(exist != null && exist.Id != Guid.Empty)
             return await Result<CityDto>.FailureAsync("هذا المركز مسجل من قبل");
 
         var gov = await unitOfWork.Repository<Governorate>().GetByIdAsync(request.GovernorateId);
@@ -33,7 +33,7 @@ internal class CityCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
 
         City city = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             ArabicName = request.ArabicName,
             EnglishName = request.EnglishName,
             Capital = request.Capital,
@@ -41,7 +41,6 @@ internal class CityCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
             Area = request.Area,
             Location = request.Location,
             Governorate = gov,
-            GovernorateGuid = gov.EntityId,
             CreatedBy = request.CreatedBy,
             CreatedDate = DateTime.Now,
         };

@@ -1,9 +1,9 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Sales.Handlers;
+namespace Dream.Application.Features.V1.Sales.Handlers;
 
 public record CreateSaleOrderCommand : IRequest<SaleOrder>
 {
@@ -13,10 +13,10 @@ public record CreateSaleOrderCommand : IRequest<SaleOrder>
     public decimal TotalDiscount { get; set; }
     public decimal TotalPayed { get; set; } // اجمالي المدفوع
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
-    public int[]? SalesTeam { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid[]? SalesTeam { get; set; }
+    public Guid EmployeeId { get; set; }
     public ICollection<OrderDetailsDto>? OrderDetails { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
     public DateTime? CreatedDate { get; set; }
 
 }
@@ -27,6 +27,7 @@ internal class CreateSaleInvoiceCommandHandler(IUnitOfWork unitOfWork) : IReques
     {
         var order = new SaleOrder
         {
+            Id = Guid.CreateVersion7(),
             Customer = request.Customer,
             OrderDate = request.OrderDate,
             TotalPrice = request.TotalPrice,
@@ -39,7 +40,7 @@ internal class CreateSaleInvoiceCommandHandler(IUnitOfWork unitOfWork) : IReques
             EmployeeId = request.EmployeeId,
             OrderDetails = (ICollection<OrderDetail>)(request.OrderDetails != null ? request.OrderDetails?.Select(x => new OrderDetail
             {
-                ItemId = x.ItemId,
+                ProductId = x.ProductId,
                 Quantity = x.Quantity,
                 Price = x.Price,
                 Discount = x.Discount,

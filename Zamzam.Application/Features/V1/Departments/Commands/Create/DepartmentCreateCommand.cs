@@ -1,15 +1,15 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Departments.Commands.Create;
+namespace Dream.Application.Features.V1.Departments.Commands.Create;
 
 public record DepartmentCreateCommand : IRequest<Result<DepartmentDTO>>
 {
     public string DepartmentName { get; set; } = string.Empty;
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
     public DateTime? CreatedOn { get; set; }
 }
 internal class DepartmentCreatedCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<DepartmentCreateCommand, Result<DepartmentDTO>>
@@ -21,7 +21,7 @@ internal class DepartmentCreatedCommandHandler(IUnitOfWork unitOfWork) : IReques
         if(request == null) throw new ArgumentNullException(nameof(request));
         Department dep = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             DepName = request.DepartmentName,
             CreatedBy = request.CreatedBy
         };

@@ -1,12 +1,12 @@
-﻿using MediatR;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.InstallmentPayment.Commands.Delete;
+namespace Dream.Application.Features.V1.InstallmentPayment.Commands.Delete;
 
-public record InstallmentPaymentDeleteCommand(int InstalmentId) : IRequest<Result<int>>;
+public record InstallmentPaymentDeleteCommand(Guid InstalmentId) : IRequest<Result<int>>;
 internal class InstallmentPaymentDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<InstallmentPaymentDeleteCommand, Result<int>>
 {
     public async Task<Result<int>> Handle(InstallmentPaymentDeleteCommand request, CancellationToken cancellationToken)
@@ -15,18 +15,19 @@ internal class InstallmentPaymentDeleteCommandHandler(IUnitOfWork unitOfWork) : 
         if(installment is null) return await Result<int>.FailureAsync("لم يتم العثور على القسط");
 
 
-        CustomerInstallment? customerInstallment = await unitOfWork.Repository<CustomerInstallment>().Entities
-            .Include(x => x.Installments)
-            .FirstOrDefaultAsync(x => x.Id == installment.CustomerInstallmentId, cancellationToken: cancellationToken);
-
-        var productInstallment = await unitOfWork.Repository<ProductInstallment>()
+        ProductInstallment? productInstallment = await unitOfWork.Repository<ProductInstallment>()
             .GetByNameAsync(x => x.Id == installment.ProductInstallmentId);
+
+        CustomerInstallment? customerInstallment = await unitOfWork.Repository<CustomerInstallment>().Entities
+            .Include(x => x.ProductInstallments)
+            .ThenInclude(x => x.Installments)
+            .FirstOrDefaultAsync(x => x.Id == productInstallment.CustomerInstallmentId, cancellationToken);
 
         var saleOrder = new InstallmentedSaleOrder() { OrderDetails = [] };
         try
         {
             saleOrder = await unitOfWork.Repository<InstallmentedSaleOrder>().Entities
-                .FirstAsync(x => x.EntityId == customerInstallment!.OrderID, cancellationToken: cancellationToken);
+                .FirstAsync(x => x.Id == productInstallment!.OrderId, cancellationToken: cancellationToken);
         } catch(Exception)
         {
             return await Result<int>.FailureAsync("لم يتم العثور على القسط");
@@ -34,7 +35,7 @@ internal class InstallmentPaymentDeleteCommandHandler(IUnitOfWork unitOfWork) : 
 
 
 
-        var installments = customerInstallment.Installments?.Where(x => x.Id != installment.Id).ToList();
+        var installments = customerInstallment.ProductInstallments?.Select(x => x.Installments).FirstOrDefault()?.Where(x => x.Id != installment.Id).ToList();
         installments?.RemoveAll(x => x.Id == installment.Id);
 
         customerInstallment.Balance += installment.Value;
@@ -49,7 +50,7 @@ internal class InstallmentPaymentDeleteCommandHandler(IUnitOfWork unitOfWork) : 
 
         _ = await unitOfWork.Repository<CustomerInstallment>().UpdateAsync(customerInstallment);
 
-        if(productInstallment is not null && productInstallment.Id > 0)
+        if(productInstallment is not null && productInstallment.Id != Guid.Empty)
         {
             productInstallment.Balance += installment.Value;
             productInstallment.PayedOn = lastPayed;

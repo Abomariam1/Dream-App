@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Cities.Queries.GettAll;
+namespace Dream.Application.Features.V1.Cities.Queries.GettAll;
 
 public record CityGetAllQuery : IRequest<Result<List<CityDto>>>;
 

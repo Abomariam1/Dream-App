@@ -1,20 +1,20 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1.Lite;
+namespace Dream.Application.DTOs.V1.Lite;
 
 public class ProductLiteDto
 {
-    public int ItemId { get; set; }
-    public string ItemName { get; set; } = string.Empty;
+    public Guid ProductId { get; set; }
+    public string ProductName { get; set; } = string.Empty;
     public decimal InstallmentValue { get; set; }
 
-    public static explicit operator ProductLiteDto(Item v) =>
+    public static explicit operator ProductLiteDto(Product v) =>
         v is null ? new ProductLiteDto()
         :
         new ProductLiteDto()
         {
-            ItemId = v.Id,
-            ItemName = v.Name,
+            ProductId = v.Id,
+            ProductName = v.Name,
             InstallmentValue = v.InstallmentValue
         };
 }

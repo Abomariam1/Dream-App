@@ -1,10 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Customers.Commands.Create;
+namespace Dream.Application.Features.V1.Customers.Commands.Create;
 
 public record CreateCustomerCommand : IRequest<Result<CustomerDto>>
 {
@@ -15,8 +15,8 @@ public record CreateCustomerCommand : IRequest<Result<CustomerDto>>
     public string? Address2 { get; set; } = string.Empty;
     public long NationalCardId { get; set; } = 0;
     public string? Notes { get; set; } = string.Empty;
-    public int VillageId { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid VillageId { get; set; }
+    public Guid? CreatedBy { get; set; }
     public DateTime CreatedOn { get; set; } = DateTime.Now;
 }
 internal class CreateCustomerCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CreateCustomerCommand, Result<CustomerDto>>
@@ -26,7 +26,7 @@ internal class CreateCustomerCommandHandler(IUnitOfWork unitOfWork) : IRequestHa
         var village = await unitOfWork.Repository<Village>().GetByIdAsync(request.VillageId);
         var cust = new Customer()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             Name = request.CustomerName,
             Phone1 = request.Phone1,
             Phone2 = request.Phone2,
@@ -35,7 +35,6 @@ internal class CreateCustomerCommandHandler(IUnitOfWork unitOfWork) : IRequestHa
             NationalCardId = request.NationalCardId,
             Notes = request.Notes,
             VillageId = request.VillageId,
-            VillageGuid = village.EntityId,
             CreatedBy = request.CreatedBy
         };
         Customer? added = await unitOfWork.Repository<Customer>().AddAsync(cust);

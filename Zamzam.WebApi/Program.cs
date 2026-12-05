@@ -1,7 +1,7 @@
 using Asp.Versioning;
-using Zamzam.Application.Extentions;
-using Zamzam.EF.Extensions;
-using Zamzam.Infrastructure.Extensions;
+using Dream.Application.Extentions;
+using Dream.EF.Extensions;
+using Dream.Infrastructure.Extensions;
 
 WebApplicationBuilder? builder = WebApplication.CreateBuilder(args);
 

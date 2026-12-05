@@ -1,6 +1,5 @@
 ﻿using ZamzamUiCompact.Models.Customers;
 using ZamzamUiCompact.Models.Lite;
-using ZamzamUiCompact.Models.Queries;
 
 namespace ZamzamUiCompact.ViewModels.Pages;
 
@@ -13,10 +12,14 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
 
     [ObservableProperty] ObservableCollection<CustomerInstallmentBalanceModel> _customers = [];
     [ObservableProperty] CustomerInstallmentBalanceModel _customer = new();
+    [ObservableProperty] ObservableCollection<ProductInstalmentModel> _customerProductInstallments = [];
+    [ObservableProperty] ProductInstalmentModel _customerProductInstallment = new();
 
     [ObservableProperty] ObservableCollection<CustomerLiteModel> _customerLites = [];
     [ObservableProperty] CustomerLiteModel _customerLite = new();
     [ObservableProperty] ObservableCollection<CustomerLiteModel> _searchedCustomers = [];
+    [ObservableProperty] InstallmentModel _customerInstallment = new();
+    [ObservableProperty] ObservableCollection<InstallmentModel> _customerInstallments = [];
 
     [ObservableProperty] string _customerName = string.Empty;
     [ObservableProperty] string _customerPhone = string.Empty;
@@ -39,18 +42,6 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
     [ObservableProperty] ObservableCollection<VillageLiteModel> _allVillages = [];
     //*************************
 
-    // Clip board
-    [ObservableProperty] InstallmentClipBoard _clipBoard = new();
-    [ObservableProperty] ObservableCollection<InstallmentClipBoard> _clips = [];
-
-    //*************************************
-    [ObservableProperty] InstallmentDailyModel _installment = new();
-    [ObservableProperty] ObservableCollection<InstallmentDailyModel> _installments = [];
-
-    [ObservableProperty] InstallmentModel _customerInstallment = new();
-    [ObservableProperty] ObservableCollection<InstallmentModel> _customerInstallments = [];
-
-
     [RelayCommand]
     public async Task StartUp()
     {
@@ -67,7 +58,7 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         if(result.Succeeded)
         {
             Employees = new ObservableCollection<EmployeeLiteModel>(result.Data);
-            var list = Employees.Where(x => x.DepartmentId == 6).ToList();
+            var list = Employees.Where(x => x.DepartmentId == Guid.Parse("00000000-0000-0000-0000-000000000006")).ToList();
             Collectors = new ObservableCollection<EmployeeLiteModel>(list);
         } else
             Validate(result.Message, "Error", InfoBarSeverity.Error);
@@ -75,7 +66,7 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
 
     public async Task GetCustmers()
     {
-        Result<List<CustomerLiteModel>>? result = await unitOfWork.Service<CustomerLiteModel>().GetAllAsync($"{customerController}/getCustomersLite");
+        Result<List<CustomerLiteModel>>? result = await unitOfWork.Service<CustomerLiteModel>().GetAllAsync($"{customerController}/getallLite");
         if(!result.Succeeded)
         {
             Validate("فشل في جلب بيانات العملاء", "Error", InfoBarSeverity.Error);
@@ -85,40 +76,9 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
     }
 
     [RelayCommand]
-    public void AddClipBoard()
-    {
-        ClipBoard = new()
-        {
-            PayedOn = InstallmentDate.Date,
-            Value = Value,
-            Employee = Employee
-        };
-        Clips.Add(ClipBoard);
-    }
-
-    [RelayCommand]
-    public void RemoveFromClipBoard()
-    {
-        if(ClipBoard != null)
-            Clips.Remove(ClipBoard);
-    }
-
-    [RelayCommand]
-    public void PastFromClipBoard()
-    {
-        if(ClipBoard != null)
-        {
-            InstallmentDate = ClipBoard.PayedOn;
-            Value = ClipBoard.Value;
-
-            Employee = ClipBoard.Employee;
-        }
-    }
-
-    [RelayCommand]
     public async Task GetCustomersOnVellage()
     {
-        if(Village is null || Village.VillageId <= 0)
+        if(Village is null || Village.VillageId == Guid.Empty)
         {
             Validate("يجب اخيار مدينة او قرية", "خطاء", InfoBarSeverity.Error);
             return;
@@ -127,21 +87,21 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         Result<List<CustomerInstallmentBalanceModel>>? customers = await unitOfWork.Service<CustomerInstallmentBalanceModel>()
             .GetAllAsync($"{installmentController}/GetCustomerByVillage/{Village.VillageId}");
 
+
         if(customers.Succeeded)
         {
             CustomerInstallments.Clear();
             Customers = new ObservableCollection<CustomerInstallmentBalanceModel>(customers.Data.OrderBy(c => c.CustomerName));
         } else
             Validate(customers.Message, "خطاء", InfoBarSeverity.Error);
-
     }
 
     [RelayCommand]
     public async Task AddInstallment()
     {
 
-        if(Customer is null || Customer.CustomerId == 0) return;
-        if(Employee is null || Employee.EmployeeId == 0) return;
+        if(Customer is null || Customer.CustomerId == Guid.Empty) return;
+        if(Employee is null || Employee.EmployeeId == Guid.Empty) return;
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions()
         {
@@ -155,7 +115,7 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
 
         InstallmentModel inst = new()
         {
-            CustomerInstallmentId = Customer.CustomerInstallmentId,
+            ProductInstallmentId = CustomerProductInstallment.Id ?? Guid.Empty,
             PayedOn = InstallmentDate,
             Value = Value,
             Notes = Note,
@@ -167,25 +127,13 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         if(result.Succeeded)
         {
             InstallmentModel added = result.Data;
-            InstallmentDailyModel daily = new()
-            {
-                CustomerName = Customer.CustomerName,
-                EmployeeName = Employee.EmployeeName,
-                PayedOn = DateTime.Now,
-                Value = added.Value,
-                Notes = added.Notes,
-            };
-            Installments.Add(daily);
             var newCustomer = Customers;
             int custIndex = newCustomer.IndexOf(Customer);
             added.EmployeeName = Employee.EmployeeName;
-            newCustomer[custIndex].InstallmentsDto.Add(added);
             Customers = newCustomer;
-            CustomerInstallments = [.. newCustomer[custIndex].InstallmentsDto];
-
-            Customers.Where(x => x.CustomerInstallmentId == added.CustomerInstallmentId)
-                .First().Balance -= Value;
             Customers = [.. Customers];
+            CustomerInstallments.Add(added);
+            CustomerInstallments = new ObservableCollection<InstallmentModel>(CustomerInstallments.OrderByDescending(x => x.PayedOn));
             Validate("تم اضافة القسط بنجاح", "اضافة قسط", InfoBarSeverity.Success);
 
         } else
@@ -195,13 +143,13 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
     [RelayCommand]
     public async Task UpdateInstallment()
     {
-        if(CustomerInstallment is null || CustomerInstallment.InstallmentId == 0)
+        if(CustomerInstallment is null || CustomerInstallment.Id == Guid.Empty)
         {
             Validate("يجب اخيار قسط للتعديل", "تعديل قسط", InfoBarSeverity.Error);
             return;
         }
 
-        Customer ??= Customers.First(c => c.CustomerInstallmentId == CustomerInstallment.CustomerInstallmentId);
+        //Customer ??= Customers.First(c => c.CustomerInstallmentId == CustomerInstallment.CustomerInstallmentId);
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions()
         {
@@ -215,8 +163,8 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
 
         InstallmentModel installment = new()
         {
-            InstallmentId = CustomerInstallment.InstallmentId,
-            CustomerInstallmentId = CustomerInstallment.CustomerInstallmentId,
+            Id = CustomerInstallment.Id ?? Guid.Empty,
+            ProductInstallmentId = CustomerInstallment.ProductInstallmentId,
             PayedOn = InstallmentDate,
             Value = Value,
             Notes = Note,
@@ -231,15 +179,7 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         {
             InstallmentModel updated = result.Data;
             var custs = Customers.ToList();
-            var cusIndex = custs.IndexOf(custs.FirstOrDefault(x => x.CustomerInstallmentId == updated.CustomerInstallmentId));
-            custs[cusIndex].Balance -= (updated.Value - CustomerInstallment.Value);
-            Customers = new ObservableCollection<CustomerInstallmentBalanceModel>(custs);
-            Customer = Customers.First(x => x.CustomerInstallmentId == updated.CustomerInstallmentId);
-            var instIndex = Customer.InstallmentsDto.IndexOf(updated);
-            Customer.InstallmentsDto[instIndex] = updated;
             await GetCustomerInstallments();
-            //CustomerInstallment = Customer.InstallmentsDto[instIndex];
-            //CustomerInstallment.EmployeeName = Employee.EmployeeName;
             Validate(result.Message, "تعديل قسط", InfoBarSeverity.Success);
             return;
         }
@@ -250,11 +190,11 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
     [RelayCommand]
     public async Task DeleteInstallment()
     {
-        if(CustomerInstallment is null || CustomerInstallment.InstallmentId == 0)
+        if(CustomerInstallment is null || CustomerInstallment.Id == Guid.Empty)
+        {
             Validate("يجب اخيار قسط للحذف", "حذف قسط", InfoBarSeverity.Error);
-        Customer ??= Customers
-                .First(c => c.CustomerInstallmentId == CustomerInstallment.CustomerInstallmentId);
-
+            return;
+        }
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions()
         {
             Content = $"هل تريد حذف قسط من العميل\n{Customer.CustomerName}\nبتاريخ {CustomerInstallment.PayedOn}؟",
@@ -265,38 +205,37 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
         Result<int>? deleted = await unitOfWork.Service<InstallmentModel>()
-            .DeleteAsync($"{installmentController}/{CustomerInstallment.InstallmentId}");
+            .DeleteAsync($"{installmentController}/{CustomerInstallment.Id}");
 
         if(deleted.Succeeded)
         {
 
 
-            Customers.Single(x => x.CustomerInstallmentId == Customer.CustomerInstallmentId)
+            Customers.Single(x => x.Id == Customer.Id)
                 .Balance += CustomerInstallment.Value;
             Customers = new ObservableCollection<CustomerInstallmentBalanceModel>(Customers);
             await GetCustomerInstallments();
-            Validate(deleted.Message, "حذف قسط", InfoBarSeverity.Success);
-            return;
+            Validate(deleted.Message, "تم حذف قسط بنجاح", InfoBarSeverity.Success);
         }
-        Validate(deleted.Message, "تم حذف قسط بنجاح", InfoBarSeverity.Success);
 
     }
 
     [RelayCommand]
     public async Task GetCustomerInstallments()
     {
-        if(Customer is null || Customer.CustomerId == 0)
+        if(Customer is null || Customer.Id == Guid.Empty)
             return;
-        CustomerInstallments = [];
-        CustomerInstallment = new();
-        CustomerName = Customer.CustomerName;
-        //CustomerInstallments = new ObservableCollection<InstallmentModel>(Customer.InstallmentsDto ?? []);
-        var result = await unitOfWork.Service<InstallmentModel>()
-            .GetAllAsync($"{installmentController}/GetCustomerPayments/{Customer.CustomerInstallmentId}");
-        if(result.Succeeded)
+
+        var productinstallment = Customer.ProductInstallments;
+        List<InstallmentModel>? installments = productinstallment.SelectMany((x, c) => x.Installments).ToList();
+
+        CustomerInstallments = [.. installments];
+        CustomerLite = new()
         {
-            CustomerInstallments = [.. result.Data];
-        }
+            CustomerId = Customer.CustomerId,
+            CustomerName = Customer.CustomerName
+        };
+        CustomerName = CustomerLite.CustomerName;
     }
 
     [RelayCommand]
@@ -307,34 +246,35 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         Value = CustomerInstallment.Value;
         Note = CustomerInstallment.Notes;
         Employee = Employees.First(x => x.EmployeeId == CustomerInstallment.EmployeeId);
+        CustomerName = Customer.CustomerName;
     }
 
-    [RelayCommand]
-    public async Task GetVillagesByCollector()
-    {
-        Result<List<CollectorVillageResponseModel>>? villages = await unitOfWork.Service<CollectorVillageResponseModel>()
-            .GetAllAsync($"{collectorVillageController}/getbyCollector/{Collector.EmployeeId}");
+    //[RelayCommand]
+    //public async Task GetVillagesByCollector()
+    //{
+    //    Result<List<CollectorVillageResponseModel>>? villages = await unitOfWork.Service<CollectorVillageResponseModel>()
+    //        .GetAllAsync($"{collectorVillageController}/getbyCollector/{Collector.RecipientId}");
 
-        if(villages.Succeeded)
-        {
-            //Collectors.Clear();
-            villages.Data.ForEach(x =>
-            {
-                Villages.Add(new VillageLiteModel
-                {
-                    VillageId = x.VillageId,
-                    VillageName = x.VillageName,
-                });
-            });
-        } else
-            Validate(villages.Message, "خطاء", InfoBarSeverity.Error);
+    //    if(villages.Succeeded)
+    //    {
+    //        //Collectors.Clear();
+    //        villages.Data.ForEach(x =>
+    //        {
+    //            Villages.Add(new VillageLiteModel
+    //            {
+    //                VillageId = x.VillageId,
+    //                VillageName = x.VillageName,
+    //            });
+    //        });
+    //    } else
+    //        Validate(villages.Message, "خطاء", InfoBarSeverity.Error);
 
-    }
+    //}
 
     [RelayCommand]
     public async Task GetByCustomer()
     {
-        if(CustomerLite is null || CustomerLite.CustomerId <= 0)
+        if(CustomerLite is null || CustomerLite.CustomerId == Guid.Empty)
         {
             Validate("لا يوجد عميل بهذا الاسم", "خطاء", InfoBarSeverity.Error);
             return;
@@ -373,8 +313,6 @@ public partial class InstallmentViewModel(IUnitOfWork unitOfWork, IContentDialog
         List<VillageLiteModel>? vellagies = await areasList.GetAllLiteVillages();
         AllVillages = new ObservableCollection<VillageLiteModel>(vellagies);
     }
-
-
 
 }
 

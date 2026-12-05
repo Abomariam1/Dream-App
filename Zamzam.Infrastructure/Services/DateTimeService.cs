@@ -1,6 +1,6 @@
-﻿using Zamzam.Application.Interfaces;
+﻿using Dream.Application.Interfaces;
 
-namespace Zamzam.Infrastructure.Services
+namespace Dream.Infrastructure.Services
 {
     public class DateTimeService : IDateTimeService
     {

@@ -1,6 +1,6 @@
-﻿using Zamzam.Domain.V2.Entites;
+﻿using Dream.Domain.V2.Entites;
 
-namespace Zamzam.Application.DTOs.V2;
+namespace Dream.Application.DTOs.V2;
 
 public class GovernorateDto : DtoBase
 {

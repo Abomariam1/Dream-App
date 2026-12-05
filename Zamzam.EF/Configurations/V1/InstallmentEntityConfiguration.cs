@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class InstallmentEntityConfiguration : IEntityTypeConfiguration<Installment>, IV1Configuration
 {
@@ -16,11 +16,6 @@ public class InstallmentEntityConfiguration : IEntityTypeConfiguration<Installme
 
         builder.Property(d => d.PayedOn)
             .HasDefaultValueSql("GETDATE()");
-
-        builder.HasOne(s => s.CustomerInstallment)
-            .WithMany(p => p.Installments)
-            .HasForeignKey(i => i.CustomerInstallmentId)
-            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(e => e.Employee)
             .WithMany(p => p.Installments)

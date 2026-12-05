@@ -1,7 +1,7 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.InstallmentPayment.Commands.Delete;
+namespace Dream.Application.Features.V1.InstallmentPayment.Commands.Delete;
 public class InstallmentPaymentDeletedEvent(Installment installment): BaseEvent
 {
     public Installment Installment { get; } = installment;

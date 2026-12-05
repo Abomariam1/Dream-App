@@ -1,7 +1,7 @@
 ﻿using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [ApiController]
 [ApiVersion("1.0")]

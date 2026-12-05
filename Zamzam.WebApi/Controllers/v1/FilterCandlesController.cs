@@ -1,12 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Candles;
+using Dream.Application.Features.V1.FilterCandleF.Command.Create;
+using Dream.Application.Features.V1.FilterCandleF.Query;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Application.Features.V1.FilterCandleF.Command.Create;
-using Zamzam.Application.Features.V1.FilterCandleF.Query;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class FilterCandlesController(IMediator mediator) : ApiControllerBase
@@ -14,13 +15,14 @@ public class FilterCandlesController(IMediator mediator) : ApiControllerBase
     [HttpPost]
     public async Task<Result<int>> AddFilterCandle(FilterCandleCreateCommand command)
     {
-        command.UserName = User.Identity?.Name;
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.UserName = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
 
     }
 
 
     [HttpGet("GetByItemId/{itemId}")]
-    public async Task<Result<List<CandleDto>>> GetCandles(int itemId) =>
-        await mediator.Send(new GetAllItemCandles(itemId));
+    public async Task<Result<List<CandleDto>>> GetCandles(Guid ProductId) =>
+        await mediator.Send(new GetAllItemCandles(ProductId));
 }

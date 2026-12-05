@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class SupplierOperationConfiguration : IEntityTypeConfiguration<SupplierOperations>, IV1Configuration
 {
@@ -24,7 +24,7 @@ public class SupplierOperationConfiguration : IEntityTypeConfiguration<SupplierO
         builder.Property(x => x.OperationType)
             .HasConversion(
             x => x.ToString(),
-            x => (OperationType)Enum.Parse(typeof(OperationType), x))
+            x => Enum.Parse<OperationType>(x))
             .HasMaxLength(7);
 
         builder.Property(t => t.OldBalance)

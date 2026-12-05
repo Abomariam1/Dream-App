@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2.CollectorVillages;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.CollectorVillages;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.CollectorVillages.Queries;
+namespace Dream.Application.Features.V2.CollectorVillages.Queries;
 
 public record GetVillagesByCollectorQuery(Guid CollectorId) : IRequest<Result<List<CollectorVillageResponse>>>;
 

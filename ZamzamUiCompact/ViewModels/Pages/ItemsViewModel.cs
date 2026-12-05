@@ -2,15 +2,15 @@
 
 public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService) : BaseValidator
 {
-    const string ItemController = "Item";
+    const string ItemController = "Product";
 
     [ObservableProperty]
-    int _itemId;
+    Guid productId;
 
     [Required]
     [MaxLength(50)]
     [ObservableProperty]
-    string _itemName = string.Empty;
+    string _productName = string.Empty;
 
     [Required]
     //[RegularExpression(@" ^ [0 - 9] * $")]
@@ -35,8 +35,8 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [ObservableProperty] DateTime _createdOn;
     [ObservableProperty] string? _updatedBy;
     [ObservableProperty] DateTime _updatedOn;
-    [ObservableProperty] ItemModel _item = new();
-    [ObservableProperty] ObservableCollection<ItemModel> _items = [];
+    [ObservableProperty] ProductModel _product = new();
+    [ObservableProperty] ObservableCollection<ProductModel> _Products = [];
 
     [ObservableProperty] ObservableCollection<CategoryModel> _categories = [];
     [ObservableProperty] CategoryModel _category = new();
@@ -52,8 +52,8 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             return;
         }
         FillItemProperty();
-        ItemModel? checkedItem = Items.FirstOrDefault(x => x.ItemName == Item.ItemName);
-        if(Item.ItemName == checkedItem?.ItemName)
+        ProductModel? checkedItem = Products.FirstOrDefault(x => x.ProductName == Product.ProductName);
+        if(Product.ProductName == checkedItem?.ProductName)
         {
             Validate("هذا الصنف مسجل من قبل", "Error", InfoBarSeverity.Error);
             return;
@@ -61,18 +61,18 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
         {
-            Content = $"هل تريد اضافة الصنف {Item.ItemName}؟",
+            Content = $"هل تريد اضافة الصنف {Product.ProductName}؟",
             Title = "حذف صنف",
             PrimaryButtonText = "نعم",
             CloseButtonText = "الغاء",
         });
         if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
-        Result<ItemModel>? result = await unitOfWork.Service<ItemModel>().AddAsync(ItemController, Item);
+        Result<ProductModel>? result = await unitOfWork.Service<ProductModel>().AddAsync(ItemController, Product);
         if(result.Succeeded)
         {
-            ItemModel? itm = result.Data;
-            Items.Add(itm);
+            ProductModel? itm = result.Data;
+            Products.Add(itm);
             Validate(result.Message, "Success", InfoBarSeverity.Success);
             return;
         } else
@@ -92,27 +92,27 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             return;
         }
 
-        if(Item is null || Item.ItemId > 0)
+        if(Product is null || Product.ProductId != Guid.Empty)
         {
             ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
             {
-                Content = $"هل تريد تعديل الصنف {Item.ItemName}؟",
+                Content = $"هل تريد تعديل الصنف {Product.ProductName}؟",
                 Title = "تعديل صنف",
                 PrimaryButtonText = "نعم",
                 CloseButtonText = "الغاء",
             });
             if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
             FillItemProperty();
-            Result<ItemModel>? result = await unitOfWork.Service<ItemModel>().UpdateAsync(ItemController, Item);
+            Result<ProductModel>? result = await unitOfWork.Service<ProductModel>().UpdateAsync(ItemController, Product);
             if(result.Succeeded)
             {
                 Message = result.Message;
-                int index = Items.IndexOf(Items.FirstOrDefault(x => x.ItemId == Item.ItemId));
-                List<ItemModel>? newList = [.. Items];
+                int index = Products.IndexOf(Products.FirstOrDefault(x => x.ProductId == Product.ProductId));
+                List<ProductModel>? newList = [.. Products];
                 newList.RemoveAt(index);
-                newList.Insert(index, Item);
-                Items.Clear();
-                Items = new ObservableCollection<ItemModel>(newList);
+                newList.Insert(index, Product);
+                Products.Clear();
+                Products = new ObservableCollection<ProductModel>(newList);
                 Validate(result.Message, "Success", InfoBarSeverity.Success);
             } else
             {
@@ -134,7 +134,7 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
         }
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
         {
-            Content = $"هل تريد حذف الصنف {Item.ItemName}؟",
+            Content = $"هل تريد حذف الصنف {Product.ProductName}؟",
             Title = "حذف صنف",
             PrimaryButtonText = "نعم",
             CloseButtonText = "الغاء",
@@ -142,14 +142,14 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
         if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
 
-        if(Item != null)
+        if(Product != null)
         {
-            Result<int>? result = await unitOfWork.Service<ItemModel>().DeleteAsync($"{ItemController}/{Item.ItemId}");
+            Result<int>? result = await unitOfWork.Service<ProductModel>().DeleteAsync($"{ItemController}/{Product.ProductId}");
             if(result.Succeeded)
             {
                 Message = result.Message;
-                var index = Items.IndexOf(Items.FirstOrDefault(x => x.ItemId == Item.ItemId)!);
-                if(index > -1) Items.RemoveAt(index);
+                var index = Products.IndexOf(Products.FirstOrDefault(x => x.ProductId == Product.ProductId)!);
+                if(index > -1) Products.RemoveAt(index);
                 Validate(result.Message, "Success", InfoBarSeverity.Success);
             } else
                 Validate(result.Message, "Error", InfoBarSeverity.Error);
@@ -158,12 +158,12 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     }
 
     [RelayCommand]
-    public async Task<List<ItemModel>> GetAllItemsAsync()
+    public async Task<List<ProductModel>> GetAllItemsAsync()
     {
-        Result<List<ItemModel>>? items = await unitOfWork.Service<ItemModel>().GetAllAsync(ItemController);
+        Result<List<ProductModel>>? items = await unitOfWork.Service<ProductModel>().GetAllAsync(ItemController);
         if(items.Succeeded)
         {
-            Items = new ObservableCollection<ItemModel>(items.Data);
+            Products = new ObservableCollection<ProductModel>(items.Data);
         }
         return [];
     }
@@ -171,28 +171,28 @@ public partial class ItemsViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void FillText()
     {
-        if(Item == null) return;
-        ItemId = Item.ItemId;
-        ItemName = Item.ItemName;
-        Category = Categories.First(x => x.CategoryId == Item.CategoryId);
-        PurchasingPrice = Item.PurchasingPrice;
-        SellingCashPrice = Item.SellingCashPrice;
-        InstallmentPrice = Item.InstallmentPrice;
-        InstallmentValue = Item.InstallmentValue;
-        Balance = Item.Balance;
+        if(Product == null) return;
+        ProductId = Product.ProductId;
+        ProductName = Product.ProductName;
+        Category = Categories.First(x => x.CategoryId == Product.CategoryId);
+        PurchasingPrice = Product.PurchasingPrice;
+        SellingCashPrice = Product.SellingCashPrice;
+        InstallmentPrice = Product.InstallmentPrice;
+        InstallmentValue = Product.InstallmentValue;
+        Balance = Product.Balance;
     }
 
     [RelayCommand]
     public void FillItemProperty()
     {
-        Item.ItemId = ItemId == 0 ? 0 : ItemId;
-        Item.ItemName = ItemName;
-        Item.CategoryId = Category?.CategoryId > 0 ? Category.CategoryId : 0;
-        Item.PurchasingPrice = PurchasingPrice;
-        Item.SellingCashPrice = SellingCashPrice;
-        Item.InstallmentPrice = InstallmentPrice;
-        Item.InstallmentValue = InstallmentValue;
-        Item.Balance = Balance;
+        Product.ProductId = ProductId == Guid.Empty ? Guid.Empty : ProductId;
+        Product.ProductName = ProductName;
+        Product.CategoryId = Category?.CategoryId != Guid.Empty ? Category.CategoryId : Guid.Empty;
+        Product.PurchasingPrice = PurchasingPrice;
+        Product.SellingCashPrice = SellingCashPrice;
+        Product.InstallmentPrice = InstallmentPrice;
+        Product.InstallmentValue = InstallmentValue;
+        Product.Balance = Balance;
     }
 
     [RelayCommand]

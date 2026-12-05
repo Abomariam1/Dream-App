@@ -9,7 +9,7 @@ public partial class CustomerViewModel(
     IContentDialogService dialogService,
     ILogger<CustomerViewModel> logger,
     IOptions<ClientUser> user,
-    AreasList areasList): BaseValidator
+    AreasList areasList) : BaseValidator
 {
     const string customerController = "Customer";
 
@@ -87,7 +87,7 @@ public partial class CustomerViewModel(
             return;
         }
 
-        if(Village is null || Village.VillageId == 0) return;
+        if(Village is null || Village.VillageId == Guid.Empty) return;
 
         var exist = Customers.Where(x => x.CustomerName == CustomerName && x.VillageId == Village.VillageId).Any();
         if(exist)
@@ -125,8 +125,7 @@ public partial class CustomerViewModel(
             Customers.Add(response.Data);
             Validate(response.Message, "Succeeded", InfoBarSeverity.Success);
             logger.LogInformation("Cusutmer {custName} Has been added By {user}", CustomerName, user.Value.UserName);
-        }
-        else
+        } else
         {
             Validate(response.Message, "Error", InfoBarSeverity.Error);
             logger.LogError("Error when add customer \nError=>{err}", response.Message);
@@ -145,9 +144,9 @@ public partial class CustomerViewModel(
             return;
         }
 
-        if(Village is null || Village.VillageId == 0 || Customer is null || Customer.CustomerId == 0) return;
+        if(Village is null || Village.VillageId == Guid.Empty || Customer is null || Customer.CustomerId == Guid.Empty) return;
 
-        var exist = Customer is not null && Customer.CustomerId > 0;
+        var exist = Customer is not null && Customer.CustomerId != Guid.Empty;
         if(!exist)
         {
             Validate("لم يتم العثور على العميل", "Error", InfoBarSeverity.Error);
@@ -186,8 +185,7 @@ public partial class CustomerViewModel(
         {
             await GetByVillage();
             Validate(response.Message, "Succeeded", InfoBarSeverity.Success);
-        }
-        else
+        } else
             Validate(response.Message, "Error", InfoBarSeverity.Error);
 
 
@@ -196,7 +194,7 @@ public partial class CustomerViewModel(
     [RelayCommand]
     public async Task GetByVillage()
     {
-        if(SearchVillage is null || SearchVillage.VillageId == 0) return;
+        if(SearchVillage is null || SearchVillage.VillageId == Guid.Empty) return;
         Result<List<CustomerModel>>? result = await unitOfWork.Service<CustomerModel>().GetAllAsync($"{customerController}/{SearchVillage.VillageId}");
         if(result.Succeeded)
             Customers = new ObservableCollection<CustomerModel>([.. result.Data.OrderBy(c => c.CustomerName)]);
@@ -206,7 +204,7 @@ public partial class CustomerViewModel(
     public async Task GetCities()
     {
         if(Governorate is null) return;
-        if(Governorate.GovernorateId > 0)
+        if(Governorate.GovernorateId != Guid.Empty)
         {
             List<CityModel>? cities = await areasList.GetCities();
             CityList = new ObservableCollection<CityModel>(cities.Where(x => x.GovernorateId == Governorate.GovernorateId));
@@ -217,7 +215,7 @@ public partial class CustomerViewModel(
     public async Task GetVIllages()
     {
         if(City is null) return;
-        if(City.CityId > 0)
+        if(City.CityId != Guid.Empty)
         {
             List<VillageLiteModel>? villages = await areasList.GetAllLiteVillages();
 
@@ -229,7 +227,7 @@ public partial class CustomerViewModel(
     public async Task GetSearchedCities()
     {
         if(GovernorateSearch is null) return;
-        if(GovernorateSearch.GovernorateId > 0)
+        if(GovernorateSearch.GovernorateId != Guid.Empty)
         {
             List<CityModel>? cities = await areasList.GetCities();
             CitiesCOllection = new ObservableCollection<CityModel>(cities.Where(x => x.GovernorateId == GovernorateSearch.GovernorateId));
@@ -240,7 +238,7 @@ public partial class CustomerViewModel(
     public async Task GetSearchedVIllages()
     {
         if(SearchCity is null) return;
-        if(SearchCity.CityId > 0)
+        if(SearchCity.CityId != Guid.Empty)
         {
             var villages = await areasList.GetAllLiteVillages();
             VillageCollection = new ObservableCollection<VillageLiteModel>(villages.Where(x => x.CityId == SearchCity.CityId));
@@ -251,7 +249,7 @@ public partial class CustomerViewModel(
     [RelayCommand]
     public void FillTexts()
     {
-        if(Customer is null || Customer.CustomerId == 0) return;
+        if(Customer is null || Customer.CustomerId == Guid.Empty) return;
 
         CustomerName = Customer.CustomerName;
         PhoneNumber1 = Customer.Phone1 ?? "";

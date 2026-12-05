@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Zamzam.Application.DTOs.V1;
+namespace Dream.Application.DTOs.V1;
 public class UserRegistrationDto
 {
     [Required]

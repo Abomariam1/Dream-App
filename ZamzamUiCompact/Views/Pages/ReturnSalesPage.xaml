@@ -90,30 +90,30 @@
 
                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0" >
                         <TextBlock Text="اسم الصنف" Margin="5" FontSize="16"/>
-                        <ComboBox ItemsSource="{Binding ViewModel.Items}"
-                              DisplayMemberPath="ItemName"
-                              SelectedItem="{Binding ViewModel.Item}"/>
+                        <ComboBox ItemsSource="{Binding ViewModel.Products}"
+                                  SelectedItem="{Binding ViewModel.Product}"
+                                  DisplayMemberPath="ProductName"
+                                  />
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
                         <TextBlock Text="الكمية" Margin="5" FontSize="16"/>
-                        <ui:NumberBox FontSize="16" 
+                        <ui:NumberBox FontSize="14" 
                                   Value="{Binding ViewModel.Quantity}"
                                   Text="{Binding ViewModel.Quantity}"
                                   PlaceholderText="ادخل الكمية"
                                   LargeChange="10"
-                                  SmallChange="1"
-                                  Icon="{ui:SymbolIcon NumberSymbolSquare24}"/>
+                                  SmallChange="1"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
                         <TextBlock Text="السعر" Margin="5" FontSize="16"/>
-                        <ui:NumberBox FontSize="16" Text="{Binding ViewModel.Price}" PlaceholderText="ادخل السعر"/>
+                        <ui:NumberBox FontSize="14" Text="{Binding ViewModel.Price}" PlaceholderText="ادخل السعر"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="10 0">
                         <TextBlock Text="خصم" Margin="5" FontSize="16"/>
-                        <ui:NumberBox FontSize="16" Text="{Binding ViewModel.Discount}"/>
+                        <ui:NumberBox FontSize="14" Text="{Binding ViewModel.Discount}"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="4" VerticalAlignment="Center" Margin="10 0">
@@ -140,7 +140,7 @@
                              CanUserDeleteRows="False"
                              HorizontalAlignment="Center">
                         <ui:DataGrid.Columns>
-                            <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ItemName}"
+                            <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ProductName}"
                                         Width="*" />
                             <DataGridTextColumn Header="الكمية" Binding="{Binding Quantity}"
                                         Width="*" />

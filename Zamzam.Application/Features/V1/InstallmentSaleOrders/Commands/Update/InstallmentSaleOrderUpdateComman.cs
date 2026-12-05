@@ -1,15 +1,15 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Update;
+namespace Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Update;
 
 public record InstallmentSaleOrderUpdateComman : IRequest<Result<SaleResponse>>
 {
-    public int OrderId { get; set; }
+    public Guid OrderId { get; set; }
     public required DateTime OrderDate { get; set; } = DateTime.Now;
     public required decimal TotalPrice { get; set; }
     public required decimal TotalDiscount { get; set; }
@@ -18,18 +18,17 @@ public record InstallmentSaleOrderUpdateComman : IRequest<Result<SaleResponse>>
     public decimal InstallmentValue { get; set; } = decimal.Zero;
     public int InstallmentPeriodInMonths { get; set; }
     public DateTime? EndOfInstallmentDate { get; set; } = DateTime.Now.AddMonths(10);
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public List<OrderDetailsDto>? OrderDetails { get; set; }
-    public int[] SalesTeam { get; set; } = [];
-    public string? CreatedBy { get; set; }
-    public string? UpdatedBy { get; set; }
+    public Guid[] SalesTeam { get; set; } = [];
+    public Guid? UpdatedBy { get; set; }
 }
 public class InstallmentSaleOrderUpdateCommanHandler(IUnitOfWork unitOfWork) : IRequestHandler<InstallmentSaleOrderUpdateComman, Result<SaleResponse>>
 {
     public async Task<Result<SaleResponse>> Handle(InstallmentSaleOrderUpdateComman request, CancellationToken cancellationToken)
     {
         //------تعديل الفاتورة -------
-        if(request.OrderId == 0)
+        if(request.OrderId == Guid.Empty)
             return await Result<SaleResponse>.FailureAsync("برجاء اختيار الفاتورة للتعديل");
         InstallmentedSaleOrder? oldOrder = await unitOfWork.Repository<InstallmentedSaleOrder>().Entities
             .Include(x => x.OrderDetails)
@@ -56,7 +55,7 @@ public class InstallmentSaleOrderUpdateCommanHandler(IUnitOfWork unitOfWork) : I
             OrderDetail orderDetail = new()
             {
                 OrderId = oldOrder.OrderDetails.FirstOrDefault()!.OrderId,
-                ItemId = detail.ItemId,
+                ProductId = detail.ProductId,
                 Quantity = detail.Quantity,
                 Price = detail.Price,
                 CreatedBy = detail.CreatedBy,

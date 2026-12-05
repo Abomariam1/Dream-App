@@ -1,4 +1,4 @@
-﻿namespace Zamzam.EF.Exceptions
+﻿namespace Dream.EF.Exceptions
 {
     public class EntityNotfoundException
     {

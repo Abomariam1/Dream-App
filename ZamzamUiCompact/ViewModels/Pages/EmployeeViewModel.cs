@@ -2,7 +2,7 @@
 
 namespace ZamzamUiCompact.ViewModels.Pages;
 
-public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService): BaseValidator
+public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService) : BaseValidator
 {
     #region Private fields
     const string employeeController = "Employee";
@@ -12,8 +12,8 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
 
     //private readonly string _photoPath =
     //    $"{Directory.GetParent(path: AppDomain.CurrentDomain.BaseDirectory)!
-    //        .Parent!.Parent!.Parent!.FullName}/Assets/zamzamlogo.png";
-    private readonly string _photoPath2 = $"Assets/zamzamlogo.png";
+    //        .Parent!.Parent!.Parent!.FullName}/Assets/dreamLogo.png";
+    private readonly string _photoPath2 = $"Assets/dreamLogo.png";
     #endregion
 
     #region Public Properities
@@ -62,7 +62,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
 
     [ObservableProperty] string? _qualification = string.Empty;
 
-    [ObservableProperty] byte[]? _photo = DefaultImag.zamzamlogo;
+    [ObservableProperty] byte[]? _photo = DefaultImag.dreamLogo;
 
     [ObservableProperty] string _pathPhoto = "";
     [ObservableProperty] bool _isActive;
@@ -104,7 +104,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
     [RelayCommand]
     public async Task StartUp()
     {
-        //Photo = DefaultImag.zamzamlogo;
+        //Photo = DefaultImag.dreamLogo;
         await GetAllEmployeesAsync();
         await GetGovernorates();
         var emps = Employees.GroupBy(x => x.Department)
@@ -135,7 +135,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
         BirthDate = DateTime.Now;
         Salary = 0;
         Qualification = string.Empty;
-        Photo = DefaultImag.zamzamlogo;
+        Photo = DefaultImag.dreamLogo;
         IsActive = false;
         SelectedDepartment = new();
         SelectedVillage = new();
@@ -156,13 +156,13 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
             Validate(Message, "Error", InfoBarSeverity.Error);
             return;
         }
-        if(SelectedDepartment.DepartmentId == 0)
+        if(SelectedDepartment.DepartmentId == Guid.Empty)
         {
             Validate("يجب ادخال القسم اولا", "Error", InfoBarSeverity.Error);
             return;
         }
 
-        if(SelectedVillage.VillageId == 0)
+        if(SelectedVillage.VillageId == Guid.Empty)
         {
             Validate("يجب اختيار مدينة اولا", "Error", InfoBarSeverity.Error);
             return;
@@ -178,7 +178,6 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
         if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
         EmployeeModel? newEmployee = new()
         {
-            EmployeeId = 0,
             EmployeeName = EmployeeName,
             Phone1 = Phone1,
             Phone2 = Phone2,
@@ -204,8 +203,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
             Employees.Add(employee);
             Validate(result.Message, "Succeeded", InfoBarSeverity.Success);
             //Message = city.Message;
-        }
-        else
+        } else
             Validate(result.Message, "error", InfoBarSeverity.Error);
 
         Enabled = true;
@@ -275,7 +273,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
             Validate(Message, "Error", InfoBarSeverity.Error);
             return;
         }
-        if(SelectedDepartment == null || SelectedEmployee.EmployeeId == 0) return;
+        if(SelectedDepartment == null || SelectedEmployee.EmployeeId == Guid.Empty) return;
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
         {
@@ -335,7 +333,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
     public void GetCities()
     {
         if(Governorate is null) return;
-        if(Governorate.GovernorateId > 0)
+        if(Governorate.GovernorateId != Guid.Empty)
         {
             var cities = AllCities
                 .Where(x => x.GovernorateId == Governorate.GovernorateId);
@@ -347,7 +345,7 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
     public void GetVIllages()
     {
         if(City is null) return;
-        if(City.CityId > 0)
+        if(City.CityId != Guid.Empty)
         {
             var villages = AllVillages
             .Where(x => x.CityId == City.CityId);
@@ -420,10 +418,9 @@ public partial class EmployeeViewModel(IUnitOfWork unitOfWork, IContentDialogSer
             FileStream fs = new(path, FileMode.Open, FileAccess.Read);
             BinaryReader reader = new(fs);
             buffer = reader.ReadBytes((int)fs.Length - 1);
-        }
-        catch(Exception)
+        } catch(Exception)
         {
-            buffer = DefaultImag.zamzamlogo;
+            buffer = DefaultImag.dreamLogo;
         }
         return buffer;
 

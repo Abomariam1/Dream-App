@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V2.Lite;
+﻿namespace Dream.Application.DTOs.V2.Lite;
 
 public class CustomerInstallmentLiteDto
 {

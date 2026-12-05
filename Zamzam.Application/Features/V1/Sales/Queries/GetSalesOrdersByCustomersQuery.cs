@@ -1,16 +1,16 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.DTOs.V1.Lite;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.DTOs.V1.Lite;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Queries;
+namespace Dream.Application.Features.V1.Sales.Queries;
 
-public record GetSalesOrdersByCustomersQuery(int CustomersId) : IRequest<Result<List<SaleResponse>>>;
+public record GetSalesOrdersByCustomersQuery(Guid CustomersId) : IRequest<Result<List<SaleResponse>>>;
 
 internal class GetSalesOrdersByCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetSalesOrdersByCustomersQuery, Result<List<SaleResponse>>>
 {
@@ -20,7 +20,7 @@ internal class GetSalesOrdersByCustomersQueryHandler(IUnitOfWork unitOfWork) : I
 
         orders = [.. unitOfWork.Repository<SaleOrder>().Entities
                  .Include(s => s.OrderDetails)
-                 .ThenInclude(x => x.Item)
+                 .ThenInclude(x => x.Product)
                  .Include(s => s.Customer)
                  .Include(s => s.SalesTeams)
                  .Include(s => s.Employee)
@@ -43,8 +43,8 @@ internal class GetSalesOrdersByCustomersQueryHandler(IUnitOfWork unitOfWork) : I
                      },
                      OrderDetails = r.OrderDetails.Select(s => new OrderDetailsDto
                      {
-                         ItemId = s.ItemId,
-                         ItemName = s.Item != null ? s.Item.Name:"",
+                         ProductId = s.ProductId,
+                         ProductName = s.Product != null ? s.Product.Name:"",
                          OrderId = s.OrderId,
                          Price = s.Price,
                          Quantity = s.Quantity,

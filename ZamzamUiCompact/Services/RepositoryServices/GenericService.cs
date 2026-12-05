@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Dream.Shared;
+using Microsoft.Extensions.Logging;
 using System.Text;
 using ZamzamUiCompact.Execptions;
 using ZamzamUiCompact.Models.InterFaces;

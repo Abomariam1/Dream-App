@@ -1,19 +1,19 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CustomerInstallments.Queries;
+namespace Dream.Application.Features.V1.CustomerInstallments.Queries;
 
-public record CustmerInstallmentByVillageList(int VillageId) : IRequest<Result<List<CustomerInstallmentDto>>>;
+public record CustmerInstallmentByVillageList(Guid VillageId) : IRequest<Result<List<CustomerInstallmentDto>>>;
 
 internal class CustmerInstallmentByVillageListHandler(IUnitOfWork unitOfWork) : IRequestHandler<CustmerInstallmentByVillageList, Result<List<CustomerInstallmentDto>>>
 {
     public async Task<Result<List<CustomerInstallmentDto>>> Handle(CustmerInstallmentByVillageList request, CancellationToken cancellationToken)
     {
-        if(request.VillageId == 0)
+        if(request.VillageId == Guid.Empty)
             return await Result<List<CustomerInstallmentDto>>.FailureAsync($"يجب ادخال القرية...");
 
         var village = unitOfWork.Repository<Village>().GetById(request.VillageId);
@@ -27,13 +27,16 @@ internal class CustmerInstallmentByVillageListHandler(IUnitOfWork unitOfWork) : 
         List<CustomerInstallmentDto>? list = [.. unitOfWork.Repository<CustomerInstallment>().Entities
                 .Include(x => x.Customer)
                 .ThenInclude(x => x!.Village)
-                .Include(i => i.Installments)!
-                .ThenInclude(e => e.Employee)
+                .Include(i => i.ProductInstallments)
+                .ThenInclude(e => e.Installments)
+                .ThenInclude(x => x.Employee)
+                .Include(x => x.ProductInstallments)
+                .ThenInclude(x => x.Product)
                 .Where(x => x.Customer!.VillageId == request.VillageId
-                && !(x.IsDeleted || x.IsFinished))
+                && !(x.IsDeleted || x.IsFinished)
+                && !x.ProductInstallments.Any(x => x.IsDeleted))
                 .Select(x => (CustomerInstallmentDto)x)];
-        if(list.Count == 0)
-            return await Result<List<CustomerInstallmentDto>>.FailureAsync($"لا يوجد عملاء في {villageName}");
+
         return await Result<List<CustomerInstallmentDto>>.SuccessAsync(list);
     }
 }

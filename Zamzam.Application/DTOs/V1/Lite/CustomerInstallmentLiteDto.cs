@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.Lite;
+﻿namespace Dream.Application.DTOs.V1.Lite;
 public class CustomerInstallmentLiteDto
 {
     public string Villagename { get; set; } = string.Empty;

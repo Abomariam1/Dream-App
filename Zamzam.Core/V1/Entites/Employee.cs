@@ -1,7 +1,8 @@
-﻿using Zamzam.Domain.V1.Common;
+﻿using Dream.Domain.V1.Common;
 
-namespace Zamzam.Domain.V1.Entites;
-public class Employee: BaseAuditableEntity
+namespace Dream.Domain.V1.Entites;
+
+public class Employee : BaseAuditableEntity
 {
     public string Name { get; set; } = string.Empty;
     public string Phone1 { get; set; } = string.Empty;
@@ -15,11 +16,9 @@ public class Employee: BaseAuditableEntity
     public decimal Salary { get; set; }
     public string Qualification { get; set; } = string.Empty;
     public byte[]? Photo { get; set; }
-    public bool NotActive { get; set; }
-    public int DepartmentId { get; set; }
-    public Guid DepartmentGuid { get; set; }
-    public int VillageId { get; set; }
-    public Guid VillageGuid { get; set; }
+    public bool IsActive { get; set; } = true;
+    public Guid DepartmentId { get; set; }
+    public Guid VillageId { get; set; }
 
 
     public virtual Department? Department { get; set; }

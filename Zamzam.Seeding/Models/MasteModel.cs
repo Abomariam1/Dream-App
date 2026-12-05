@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Zamzam.Seeding.Models;
+namespace Dream.Seeding.Models;
 
 public class MasteModel
 {

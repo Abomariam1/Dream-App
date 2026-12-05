@@ -63,13 +63,12 @@
             <ui:DataGrid ItemsSource="{Binding ViewModel.Customers}"
                          AutoGenerateColumns="False">
                 <ui:DataGrid.Columns>
-                    <DataGridTextColumn Header="رقم العميل" Binding="{Binding CustomerId}"/>
                     <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}"/>
                     <DataGridTextColumn Header="رقم التليفون" Binding="{Binding CustomerPhone}"/>
                     <DataGridTextColumn Header="العنوان" Binding="{Binding CustomerAddress}"/>
                     <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes}"/>
-                    <DataGridTextColumn Header="عدد" Binding="{Binding ItemsCount}"/>
-                    <DataGridTextColumn Header="اسم الجهاز" Binding="{Binding ItemName}"/>
+                    <DataGridTextColumn Header="عدد" Binding="{Binding ProductsCount}"/>
+                    <DataGridTextColumn Header="اسم الجهاز" Binding="{Binding ProductName}"/>
                     <DataGridTextColumn Header="الرصيد" Binding="{Binding Balance}"/>
                     <DataGridTextColumn Header="المدفوع" Binding="{Binding TotalPayed}"/>
                     <DataGridTextColumn Header="اخر عملية دفع" Binding="{Binding LastPayment ,StringFormat=d}"/>

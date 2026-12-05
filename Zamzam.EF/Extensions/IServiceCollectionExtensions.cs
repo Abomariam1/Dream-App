@@ -1,16 +1,16 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Application.Security;
+using Dream.EF.Context;
+using Dream.EF.Repositories;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Application.Security;
-using Zamzam.EF.Context;
-using Zamzam.EF.Repositories;
 
-namespace Zamzam.EF.Extensions;
+namespace Dream.EF.Extensions;
 
 public static class IServiceCollectionExtensions
 {
@@ -24,7 +24,7 @@ public static class IServiceCollectionExtensions
     }
     private static void AddDbContext(this IServiceCollection services, IConfiguration configuration)
     {
-        string? connectionString = configuration.GetConnectionString("DefaultConnection");
+        string? connectionString = configuration.GetConnectionString("DefaultConnection");  //PublicMonsterServer  PrivateMonsterServer   DefaultConnection
         string? zamzamDBConnectionString = configuration.GetConnectionString("DefaultConnection");
 
         services.AddDbContext<ApplicationDbContext>(options =>

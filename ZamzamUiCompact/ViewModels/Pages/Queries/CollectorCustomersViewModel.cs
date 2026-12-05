@@ -4,7 +4,8 @@ using ZamzamUiCompact.Models.Customers;
 using ZamzamUiCompact.Models.Lite;
 
 namespace ZamzamUiCompact.ViewModels.Pages.Queries;
-public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork): BaseValidator
+
+public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork) : BaseValidator
 {
     private readonly string CustomerController = "Customer";
     private readonly string employeeController = "Employee";
@@ -26,7 +27,7 @@ public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork): BaseVa
     [RelayCommand]
     public async Task GetCollectorCustomers()
     {
-        if(Employee is null || Employee.EmployeeId == 0)
+        if(Employee is null || Employee.EmployeeId == Guid.Empty)
         {
             Validate("برجاء اختيار المحصل اولا...", "Error", InfoBarSeverity.Error);
             return;
@@ -38,9 +39,8 @@ public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork): BaseVa
             Customers = [.. result.Data.OrderBy(x => x.VillageName)
                 .ThenBy(x => x.CustomerName)];
             CustomerCount = result.Data.Count;
-            ItemsCount = result.Data.Sum(x => x.ItemsCount);
-        }
-        else
+            ItemsCount = result.Data.Sum(x => x.ProductsCount);
+        } else
             Validate(result.Message, "Error", InfoBarSeverity.Error);
     }
     private async Task GetEmployees()
@@ -50,8 +50,7 @@ public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork): BaseVa
         if(result.Succeeded)
         {
             Employees = new ObservableCollection<EmployeeLiteModel>(result.Data);
-        }
-        else
+        } else
             Validate(result.Message, "Error", InfoBarSeverity.Error);
     }
 
@@ -85,8 +84,8 @@ public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork): BaseVa
                 item.CustomerPhone,
                 item.CustomerAddress,
                 item.Notes,
-                item.ItemsCount,
-                item.ItemName,
+                item.ProductsCount,
+                item.ProductName,
                 (int)item.Balance,
                 (int)item.TotalPayed,
                 item.LastPayment.ToString("dd-MM-yyyy"),

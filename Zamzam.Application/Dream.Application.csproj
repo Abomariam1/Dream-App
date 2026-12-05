@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Features\LogIn\**" />
+    <Compile Remove="Features\Purchases\**" />
+    <Compile Remove="Features\ReturnPurchases\**" />
+    <EmbeddedResource Remove="Features\LogIn\**" />
+    <EmbeddedResource Remove="Features\Purchases\**" />
+    <EmbeddedResource Remove="Features\ReturnPurchases\**" />
+    <None Remove="Features\LogIn\**" />
+    <None Remove="Features\Purchases\**" />
+    <None Remove="Features\ReturnPurchases\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.2.0" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="MediatR" Version="14.2.0" />
+
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.13" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zamzam.Core\Dream.Domain.csproj" />
+    <ProjectReference Include="..\Zamzam.Shared\Dream.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <Folder Include="Features\V1\Governorates\Queris\GetAllQuery\" />
+    <Folder Include="Features\V1\InstallmentSaleOrders\Queries\" />
+    <Folder Include="Features\V1\LogIn\Queries\" />
+    <Folder Include="Features\V1\Members\Commands\Delete\" />
+    <Folder Include="Features\V1\Members\Commands\Update\" />
+    <Folder Include="Features\V1\Members\Queries\" />
+    <Folder Include="Features\V1\Purchases\Commands\Delete\" />
+    <Folder Include="Features\V1\ReturnSales\Commands\Delete\" />
+    <Folder Include="Features\V1\ReturnSales\Commands\Update\" />
+    <Folder Include="Features\V1\ReturnPurchases\Commands\Delete\" />
+    <Folder Include="Features\V1\ReturnPurchases\Commands\Update\" />
+    <Folder Include="Features\V1\ReturnPurchases\Queries\" />
+  </ItemGroup>
+
+</Project>

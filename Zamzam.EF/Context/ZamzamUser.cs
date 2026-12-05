@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Zamzam.EF.Context;
+namespace Dream.EF.Context;
 
 public class ZamzamUser : IdentityUser
 {

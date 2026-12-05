@@ -1,7 +1,7 @@
 using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
+using Dream.Application.Interfaces.Repositories;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Create.EventHandler;
+namespace Dream.Application.Features.V1.Sales.Commands.Create.EventHandler;
 
 public class SaleCreatedEventHandler(IUnitOfWork unitOfWork) : INotificationHandler<SaleCreatedEvent>
 {

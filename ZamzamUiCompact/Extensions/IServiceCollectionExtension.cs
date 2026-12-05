@@ -51,7 +51,7 @@ public static class IServiceCollectionExtension
 
     private static void AddHttpFactory(this IServiceCollection services, IConfiguration configuration)
     {
-        string baseAddress = configuration.GetSection("AppConfig:ServerUrl").Value ?? "http://zamzamapp.runasp.net/api/v1";
+        string baseAddress = configuration.GetSection("ServerUrl:WebUrl").Value ?? "http://dreamapp.runasp.net/api/v1"; //ServerUrl WebUrl
 
         SecureString? retrievedToken = CredentialCache.DefaultNetworkCredentials.SecurePassword;
 

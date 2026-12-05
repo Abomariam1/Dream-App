@@ -1,14 +1,14 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Queries;
+namespace Dream.Application.Features.V1.Sales.Queries;
 
-public record GetOrdersByCustomerQuery(int CustomerId) : IRequest<Result<List<SaleResponse>>>;
+public record GetOrdersByCustomerQuery(Guid CustomerId) : IRequest<Result<List<SaleResponse>>>;
 
 internal class GetOrdersByCustomerQueryHandler(IUnitOfWork unitOfWork)
     : IRequestHandler<GetOrdersByCustomerQuery, Result<List<SaleResponse>>>
@@ -33,7 +33,7 @@ internal class GetOrdersByCustomerQueryHandler(IUnitOfWork unitOfWork)
         }
 
         List<OrderDetailsDto> orderDetails = [];
-        Item? product = new();
+        Product? product = new();
 
         //if(cashResult.Count > 0)
         //    cashResult.ForEach(x => x._orderDetails.ToList()
@@ -44,8 +44,8 @@ internal class GetOrdersByCustomerQueryHandler(IUnitOfWork unitOfWork)
 
         orderDetails.ToList().ForEach(i =>
         {
-            product = unitOfWork.Repository<Item>().Entities.SingleOrDefault(s => s.Id == i.ItemId);
-            i.ItemName = product?.Name;
+            product = unitOfWork.Repository<Product>().Entities.SingleOrDefault(s => s.Id == i.ProductId);
+            i.ProductName = product?.Name;
         });
 
         return orderDetails.Count > 0 ? await Result<List<SaleResponse>>.SuccessAsync([])

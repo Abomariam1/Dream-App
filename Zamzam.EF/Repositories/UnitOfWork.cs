@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage;
 using System.Collections;
 using System.Data;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Common;
-using Zamzam.EF.Context;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Common;
+using Dream.EF.Context;
 
-namespace Zamzam.EF.Repositories;
+namespace Dream.EF.Repositories;
 
 public class UnitOfWork(ApplicationDbContext dbContext) : IUnitOfWork
 {

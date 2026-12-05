@@ -1,12 +1,10 @@
-﻿using Zamzam.Application.Common.Mappings;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1;
+namespace Dream.Application.DTOs.V1;
 
-public class EmployeeDTO: DtoBase
+public class EmployeeDTO : DtoBase
 {
-    public int EmployeeId { get; set; }
-    public Guid EmployeeIdGuid { get; set; }
+    public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; } = string.Empty;
     public string Phone1 { get; set; } = string.Empty;
     public string Phone2 { get; set; } = string.Empty;
@@ -20,10 +18,8 @@ public class EmployeeDTO: DtoBase
     public string? Qualification { get; set; } = string.Empty;
     public string? Photo { get; set; }
     public bool NotActive { get; set; }
-    public int DepartmentId { get; set; }
-    public Guid DepartmentGuid { get; set; }
-    public int VillageId { get; set; }
-    public Guid VillageGuid { get; set; }
+    public Guid DepartmentId { get; set; }
+    public Guid VillageId { get; set; }
     public VillageDto? Village { get; set; } = new();
     public DepartmentDTO? Department { get; set; } = new();
 
@@ -31,7 +27,6 @@ public class EmployeeDTO: DtoBase
          new()
          {
              EmployeeId = v.Id,
-             EmployeeIdGuid = v.EntityId,
              EmployeeName = v.Name,
              Phone1 = v.Phone1,
              Phone2 = v.Phone2,
@@ -44,11 +39,9 @@ public class EmployeeDTO: DtoBase
              Qualification = v.Qualification,
              Salary = v.Salary,
              Photo = Convert.ToBase64String(v.Photo ?? []),
-             NotActive = v.NotActive,
+             NotActive = v.IsActive,
              DepartmentId = v.DepartmentId,
-             DepartmentGuid = v.DepartmentGuid,
              VillageId = v.VillageId,
-             VillageGuid = v.VillageGuid,
              CreatedBy = v.CreatedBy,
              CreatedDate = v.CreatedDate,
              UpdatedBy = v.UpdatedBy,

@@ -1,18 +1,18 @@
-﻿using MediatR;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Seeding;
+namespace Dream.Application.Features.V1.Seeding;
 
-public record UpdateCustomerInstallmentLastPayment : IRequest<Result<List<int>>>;
+public record UpdateCustomerInstallmentLastPayment(Guid UpdatedBy) : IRequest<Result<List<Guid>>>;
 
-internal class UpdateCustomerInstallmentLastPaymentHandler(IUnitOfWork unitOfWork) : IRequestHandler<UpdateCustomerInstallmentLastPayment, Result<List<int>>>
+internal class UpdateCustomerInstallmentLastPaymentHandler(IUnitOfWork unitOfWork) : IRequestHandler<UpdateCustomerInstallmentLastPayment, Result<List<Guid>>>
 {
-    public async Task<Result<List<int>>> Handle(UpdateCustomerInstallmentLastPayment request, CancellationToken cancellationToken)
+    public async Task<Result<List<Guid>>> Handle(UpdateCustomerInstallmentLastPayment request, CancellationToken cancellationToken)
     {
-        List<int> total = [];
+        List<Guid> total = [];
 
         var custs = unitOfWork.Repository<InstallmentedSaleOrder>().Entities
             .Include(x => x.Customer)
@@ -32,7 +32,7 @@ internal class UpdateCustomerInstallmentLastPaymentHandler(IUnitOfWork unitOfWor
                     Balance = cust.TotalRemaining,
                     InstalmentValue = cust.InstallmentValue,
                     LastPayment = cust.OrderDate,
-                    CreatedBy = "Mostafa",
+                    CreatedBy = request.UpdatedBy,
                 };
 
                 var updatedInst = await unitOfWork.Repository<CustomerInstallment>().AddAsync(instCustomer);
@@ -40,6 +40,6 @@ internal class UpdateCustomerInstallmentLastPaymentHandler(IUnitOfWork unitOfWor
             }
         }
         var added = await unitOfWork.Save(cancellationToken);
-        return await Result<List<int>>.SuccessAsync(total);
+        return await Result<List<Guid>>.SuccessAsync(total);
     }
 }

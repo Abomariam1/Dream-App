@@ -24,9 +24,18 @@ public partial class InstallmentPage : INavigableView<InstallmentViewModel>
     {
         if(sender is Wpf.Ui.Controls.ListView custList)
         {
-            CustomerInstallmentBalanceModel? selectedCustomer = (CustomerInstallmentBalanceModel)custList.SelectedItem;
+            ProductInstalmentModel? selectedCustomer = (ProductInstalmentModel)custList.SelectedItem;
             if(selectedCustomer != null)
-                ViewModel.Customer = selectedCustomer;
+            {
+                ViewModel.CustomerProductInstallment = selectedCustomer;
+                var customerId = selectedCustomer.CustomerInstallmentId;
+                var customer = ViewModel.Customers.FirstOrDefault(c => c.Id == customerId);
+                ViewModel.Customer = customer;
+                foreach(InstallmentModel inst in selectedCustomer.Installments)
+                {
+                    ViewModel.CustomerInstallments.Add(inst);
+                }
+            }
 
         }
     }
@@ -48,5 +57,32 @@ public partial class InstallmentPage : INavigableView<InstallmentViewModel>
     {
         IOrderedEnumerable<CustomerLiteModel>? custList = ViewModel.CustomerLites.Where(c => c.CustomerName.Contains(args.Text)).OrderBy(c => c.CustomerName);
         ViewModel.SearchedCustomers = new ObservableCollection<CustomerLiteModel>(custList);
+    }
+
+    private void CustList_Selected(object sender, RoutedEventArgs e)
+    {
+        if(sender is Wpf.Ui.Controls.ListView custList)
+        {
+            CustomerInstallmentBalanceModel? selectedProduct = (CustomerInstallmentBalanceModel)custList.SelectedItem;
+            if(selectedProduct != null)
+            {
+                ViewModel.Customer = selectedProduct;
+            }
+
+        }
+
+    }
+
+    private void InstalList_Selected(object sender, RoutedEventArgs e)
+    {
+        if(sender is Wpf.Ui.Controls.DataGrid custList)
+        {
+            InstallmentModel? selectedProduct = (InstallmentModel)custList.SelectedItem;
+            if(selectedProduct != null)
+            {
+                ViewModel.CustomerInstallment = selectedProduct;
+            }
+
+        }
     }
 }

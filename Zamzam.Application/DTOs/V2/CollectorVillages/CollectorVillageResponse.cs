@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V2.CollectorVillages;
+﻿namespace Dream.Application.DTOs.V2.CollectorVillages;
 
 public class CollectorVillageResponse
 {

@@ -1,10 +1,10 @@
 ﻿using MediatR;
-using Zamzam.Application.DTOs.V2;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V2.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.CollectorVillages.Commands.CreateCommand;
+namespace Dream.Application.Features.V2.CollectorVillages.Commands.CreateCommand;
 
 public record CollectorVillageCreateCommand : IRequest<Result<CollectorVillageDto>>
 {

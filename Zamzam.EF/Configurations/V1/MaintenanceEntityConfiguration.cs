@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class MaintenanceEntityConfiguration : IEntityTypeConfiguration<Maintenance>, IV1Configuration
 {
@@ -16,9 +16,9 @@ public class MaintenanceEntityConfiguration : IEntityTypeConfiguration<Maintenan
             .HasForeignKey(x => x.OrderId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(x => x.Item)
+        builder.HasOne(x => x.Product)
             .WithMany(x => x.Maintenances)
-            .HasForeignKey(x => x.ItemId)
+            .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(x => x.Customer)

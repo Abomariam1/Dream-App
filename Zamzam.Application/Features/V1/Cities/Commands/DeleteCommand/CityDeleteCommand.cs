@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Cities.Commands.DeleteCommand;
+namespace Dream.Application.Features.V1.Cities.Commands.DeleteCommand;
 
-public record CityDeleteCommand(int Id) : IRequest<Result<CityDto>>;
+public record CityDeleteCommand(Guid Id) : IRequest<Result<CityDto>>;
 
 internal class CityDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CityDeleteCommand, Result<CityDto>>
 {

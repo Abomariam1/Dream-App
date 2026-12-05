@@ -1,11 +1,9 @@
-﻿namespace Zamzam.Domain.V1.Entites;
+﻿namespace Dream.Domain.V1.Entites;
 
 public class ReturnPurchaseOrder : Order
 {
-    public int PurchaseId { get; set; }
-    public Guid PurchaseGuid { get; set; }
-    public int SupplierId { get; set; }
-    public Guid SupplierGuid { get; set; }
+    public Guid PurchaseId { get; set; }
+    public Guid SupplierId { get; set; }
     public int InvoiceNumber { get; set; }
     public string ReasonForReturn { get; set; } = string.Empty;
     public virtual PurchaseOrder? Purchase { get; set; }

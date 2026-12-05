@@ -1,14 +1,15 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Features.V1.Suppliers.Commands.Create;
+using Dream.Application.Features.V1.Suppliers.Commands.Delete;
+using Dream.Application.Features.V1.Suppliers.Commands.Update;
+using Dream.Application.Features.V1.Suppliers.Queries;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Features.V1.Suppliers.Commands.Create;
-using Zamzam.Application.Features.V1.Suppliers.Commands.Delete;
-using Zamzam.Application.Features.V1.Suppliers.Commands.Update;
-using Zamzam.Application.Features.V1.Suppliers.Queries;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class SupplierController(IMediator mediator) : ApiControllerBase
@@ -20,9 +21,11 @@ public class SupplierController(IMediator mediator) : ApiControllerBase
         {
             return BadRequest(ModelState);
         }
-        command.CreatedBy = HttpContext.User.Identity!.Name ?? "Anonymous";
+        command.CreatedBy = GetUserIdFromClaims();
         return await mediator.Send(command);
     }
+
+
     [HttpPut]
     public async Task<ActionResult<Result<SupplierDto>>> UpdateSupplier(SupplierUpdateCommand command)
     {
@@ -30,11 +33,11 @@ public class SupplierController(IMediator mediator) : ApiControllerBase
         {
             return BadRequest(ModelState);
         }
-        command.UpdatedBy = HttpContext.User.Identity!.Name ?? "Anonymous";
+        command.UpdatedBy = GetUserIdFromClaims();
         return await mediator.Send(command);
     }
     [HttpDelete("{id}")]
-    public async Task<ActionResult<Result<int>>> DeleteSupplier(int id)
+    public async Task<ActionResult<Result<Guid>>> DeleteSupplier(Guid id)
     {
         if(!ModelState.IsValid)
             return BadRequest(ModelState);
@@ -47,10 +50,16 @@ public class SupplierController(IMediator mediator) : ApiControllerBase
         await mediator.Send(new GetAllSupliiersQuery());
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Result<SupplierDto>>> GetSupplierById(int id)
+    public async Task<ActionResult<Result<SupplierDto>>> GetSupplierById(Guid id)
     {
         if(ModelState.IsValid)
             return BadRequest();
         return await mediator.Send(new GetSupplierByIdQuery(id));
     }
+    private Guid GetUserIdFromClaims()
+    {
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        return Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
+    }
+
 }

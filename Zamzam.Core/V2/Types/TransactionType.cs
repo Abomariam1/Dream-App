@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Types;
+﻿namespace Dream.Domain.V2.Types;
 /// <summary>
 /// Specifies the type of financial operation to be performed.
 /// </summary>

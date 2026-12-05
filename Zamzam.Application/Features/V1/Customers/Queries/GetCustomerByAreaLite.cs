@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Customers.Queries;
+namespace Dream.Application.Features.V1.Customers.Queries;
 
-public record GetCustomerByAreaLite(int AreaId) : IRequest<Result<List<CustomerLiteDto>>>;
+public record GetCustomerByAreaLite(Guid AreaId) : IRequest<Result<List<CustomerLiteDto>>>;
 
 internal class GetCustomerByAreaLiteHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetCustomerByAreaLite, Result<List<CustomerLiteDto>>>
 {

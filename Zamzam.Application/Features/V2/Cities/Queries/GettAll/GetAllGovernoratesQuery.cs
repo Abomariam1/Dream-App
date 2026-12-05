@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V2.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.Cities.Queries.GettAll;
+namespace Dream.Application.Features.V2.Cities.Queries.GettAll;
 
 public record GetAllGovernoratesQuery : IRequest<Result<List<GovernorateDto>>>;
 

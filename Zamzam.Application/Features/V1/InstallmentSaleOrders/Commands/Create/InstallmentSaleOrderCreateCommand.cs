@@ -1,16 +1,16 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Features.V1.Customers.Commands.Create;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Features.V1.Customers.Commands.Create;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
+namespace Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
 
 public record InstallmentSaleOrderCreateCommand : IRequest<Result<int>>
 {
-    public int CustomerId { get; set; } = 0;
+    public Guid CustomerId { get; set; } = Guid.Empty;
     public string CustomerName { get; set; } = "عميل افتراضي";
     public string? Phone1 { get; set; } = string.Empty;
     public string? Phone2 { get; set; } = string.Empty;
@@ -18,7 +18,7 @@ public record InstallmentSaleOrderCreateCommand : IRequest<Result<int>>
     public string? Address2 { get; set; } = string.Empty;
     public long NationalCardId { get; set; } = 0;
     public string? Notes { get; set; } = string.Empty;
-    public int VillageId { get; set; } = 0;
+    public Guid VillageId { get; set; } = Guid.Empty;
     public DateTime OrderDate { get; set; } = DateTime.Now.Date;
     public decimal TotalPrice { get; set; }
     public decimal TotalDiscount { get; set; }
@@ -26,9 +26,9 @@ public record InstallmentSaleOrderCreateCommand : IRequest<Result<int>>
     public decimal Remain { get; set; }
     public decimal InstallmentValue { get; set; }
     public int InstallmentPeriodInMonths { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public ICollection<OrderDetailsDto>? OrderDetails { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 }
 
 internal class InstallmentSaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<InstallmentSaleOrderCreateCommand, Result<int>>
@@ -43,7 +43,7 @@ internal class InstallmentSaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
             {
                 var newCust = new Customer()
                 {
-                    EntityId = Guid.CreateVersion7(),
+                    Id = Guid.CreateVersion7(),
                     Name = request.CustomerName,
                     Phone1 = request.Phone1,
                     Phone2 = request.Phone2,
@@ -52,7 +52,6 @@ internal class InstallmentSaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
                     NationalCardId = request.NationalCardId,
                     Notes = request.Notes,
                     VillageId = request.VillageId,
-                    VillageGuid = village.EntityId,
                     CreatedBy = request.CreatedBy,
                 };
                 cust = await unitOfWork.Repository<Customer>().AddAsync(newCust);
@@ -65,11 +64,9 @@ internal class InstallmentSaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
             {
                 OrderDetail detail = new()
                 {
-                    EntityId = Guid.CreateVersion7(),
+                    Id = Guid.CreateVersion7(),
                     OrderId = order.OrderId,
-                    OrderGuid = order.OrderGuid,
-                    ItemId = order.ItemId,
-                    ItemGuid = order.ItemGuid,
+                    ProductId = order.ProductId,
                     Quantity = order.Quantity,
                     Price = order.Price,
                     CreatedBy = order.CreatedBy,
@@ -78,21 +75,19 @@ internal class InstallmentSaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
             }
             InstallmentedSaleOrder instlmentSaleOrder = new()
             {
-                EntityId = Guid.CreateVersion7(),
+                Id = Guid.CreateVersion7(),
                 OrderDate = request.OrderDate,
                 TotalPrice = request.TotalPrice,
                 TotalDiscount = request.TotalDiscount,
                 OrderType = OrderType.Sell,
                 InvoiceType = InvoiceType.Installment,
                 EmployeeId = emp.Id,
-                EmployeeGuid = emp.EntityId,
                 TotalPayed = request.Payed,
                 TotalRemaining = request.Remain,
                 InstallmentValue = request.InstallmentValue,
                 InstallmentPeriodInMonths = request.InstallmentPeriodInMonths,
                 OrderDetails = ordt,
                 CustomerId = cust.Id,
-                CustomerGuid = cust.EntityId,
                 CreatedBy = request.CreatedBy,
             };
 

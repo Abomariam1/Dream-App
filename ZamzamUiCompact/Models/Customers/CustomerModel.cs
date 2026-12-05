@@ -2,7 +2,7 @@
 
 public class CustomerModel : Model
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
     public string? Phone1 { get; set; } = string.Empty;
     public string? Phone2 { get; set; } = string.Empty;
@@ -12,15 +12,15 @@ public class CustomerModel : Model
     public string? Notes { get; set; } = string.Empty;
     public bool? IsProplem { get; set; } = false;
     public bool? IsBlackList { get; set; } = false;
-    public int VillageId { get; set; }
+    public Guid VillageId { get; set; }
     public virtual VillageModel Village { get; set; } = new();
 
     public override bool Equals(object? obj)
     {
-        if (obj == null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj is not CustomerModel other) return false;
-        if (ReferenceEquals(this, other)) return true;
+        if(obj == null) return false;
+        if(ReferenceEquals(this, obj)) return true;
+        if(obj is not CustomerModel other) return false;
+        if(ReferenceEquals(this, other)) return true;
 
         return CustomerId == other.CustomerId
             && CustomerName == other.CustomerName

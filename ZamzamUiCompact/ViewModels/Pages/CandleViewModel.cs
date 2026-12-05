@@ -36,8 +36,8 @@ public partial class CandleViewModel(IUnitOfWork unitOfWork, ISnackbarService sn
     [ObservableProperty]
     CandleModle _candleToItem = new();
 
-    [ObservableProperty] ItemLite _item = new();
-    [ObservableProperty] ObservableCollection<ItemLite> _items = [];
+    [ObservableProperty] ProductLite _item = new();
+    [ObservableProperty] ObservableCollection<ProductLite> _items = [];
 
     [ObservableProperty]
     ObservableCollection<CandleModle> _ItemCandles = [];
@@ -84,7 +84,7 @@ public partial class CandleViewModel(IUnitOfWork unitOfWork, ISnackbarService sn
     public async Task UpdateCandle()
 
     {
-        if(Candle is null || Candle.CandleId == 0) return;
+        if(Candle is null || Candle.CandleId == Guid.Empty) return;
 
         if(LifeExpectancy == 0)
         {
@@ -123,7 +123,7 @@ public partial class CandleViewModel(IUnitOfWork unitOfWork, ISnackbarService sn
     public async Task DeleteCandle()
 
     {
-        if(Candle is null || Candle.CandleId <= 0)
+        if(Candle is null || Candle.CandleId == Guid.Empty)
         {
             return;
         }
@@ -163,24 +163,24 @@ public partial class CandleViewModel(IUnitOfWork unitOfWork, ISnackbarService sn
     {
         if(Item is null) return;
 
-        Result<List<ItemLite>>? result = await unitOfWork.Service<ItemLite>()
+        Result<List<ProductLite>>? result = await unitOfWork.Service<ProductLite>()
             .GetAllAsync($"{itemController}/LiteItems");
         if(!result.Succeeded)
         {
             Validate("فشل في جلب بيانات الاصناف", "Error", InfoBarSeverity.Error);
             return;
         }
-        Items = new ObservableCollection<ItemLite>(result.Data
-            .Where(x => x.ItemId < 5)
-            .OrderBy(x => x.ItemName));
+        Items = new ObservableCollection<ProductLite>(result.Data
+            .Where(x => x.ProductId == Item.ProductId)
+            .OrderBy(x => x.ProductName));
     }
 
     [RelayCommand]
     public async Task GetFilterCandels()
     {
-        if(Item == null || Item.ItemId == 0) return;
+        if(Item == null || Item.ProductId == Guid.Empty) return;
         Result<List<CandleModle>>? result = await unitOfWork.Service<CandleModle>()
-            .GetAllAsync($"{filterCandlesController}/GetByItemId/{Item.ItemId}");
+            .GetAllAsync($"{filterCandlesController}/GetByItemId/{Item.ProductId}");
         if(!result.Succeeded)
         {
             Validate("فشل في جلب بيانات الشموع", "Error", InfoBarSeverity.Error);
@@ -196,7 +196,7 @@ public partial class CandleViewModel(IUnitOfWork unitOfWork, ISnackbarService sn
     {
         if(Item is null || CandleToItem is null) return;
 
-        object itemCandle = new { FilterId = Item.ItemId, CandleToItem.CandleId };
+        object itemCandle = new { FilterId = Item.ProductId, CandleToItem.CandleId };
         Result<int>? result = await unitOfWork.Service<CandleModle>()
             .PostObject(filterCandlesController, itemCandle);
 

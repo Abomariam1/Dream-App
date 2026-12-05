@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Customers.Queries;
+namespace Dream.Application.Features.V1.Customers.Queries;
 
-public record GetCustomersByAreaQuery(int VillageId) : IRequest<Result<List<CustomerDto>>>;
+public record GetCustomersByAreaQuery(Guid VillageId) : IRequest<Result<List<CustomerDto>>>;
 internal class GetCustomersByAreaQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetCustomersByAreaQuery, Result<List<CustomerDto>>>
 {
     public async Task<Result<List<CustomerDto>>> Handle(GetCustomersByAreaQuery query, CancellationToken cancellationToken)

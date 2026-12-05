@@ -1,14 +1,12 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1;
+namespace Dream.Application.DTOs.V1;
 
 public class OrderDetailsDto : DtoBase
 {
-    public int OrderId { get; set; }
-    public Guid OrderGuid { get; set; }
-    public int ItemId { get; set; }
-    public Guid ItemGuid { get; set; }
-    public string? ItemName { get; set; }
+    public Guid OrderId { get; set; }
+    public Guid ProductId { get; set; }
+    public string? ProductName { get; set; }
     public int Quantity { get; set; }
     public decimal Price { get; set; }
     public decimal Discount { get; set; }
@@ -18,10 +16,8 @@ public class OrderDetailsDto : DtoBase
     public static implicit operator OrderDetailsDto(OrderDetail v) => v != null ? new()
     {
         OrderId = v.OrderId,
-        OrderGuid = v.OrderGuid,
-        ItemId = v.ItemId,
-        ItemGuid = v.ItemGuid,
-        ItemName = v.Item?.Name ?? "",
+        ProductId = v.ProductId,
+        ProductName = v.Product?.Name ?? "",
         Quantity = v.Quantity,
         Price = v.Price,
         Discount = v.Discount,

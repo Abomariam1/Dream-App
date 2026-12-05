@@ -1,8 +1,9 @@
-﻿namespace Zamzam.Application.DTOs.V1.Sales;
+﻿namespace Dream.Application.DTOs.V1.Sales;
+
 public class SalesRepresintativesItemsDto
 {
-    public int ItemId { get; set; }
-    public string ItemName { get; set; } = string.Empty;
-    public int ItemCount { get; set; }
+    public Guid ProductId { get; set; }
+    public string ProductName { get; set; } = string.Empty;
+    public int ProductCount { get; set; }
 }
 

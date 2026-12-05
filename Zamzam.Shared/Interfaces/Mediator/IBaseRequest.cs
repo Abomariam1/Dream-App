@@ -1,3 +1,3 @@
-﻿namespace Zamzam.Shared.Interfaces.Mediator;
+﻿namespace Dream.Shared.Interfaces.Mediator;
 
 public interface IBaseRequest { }

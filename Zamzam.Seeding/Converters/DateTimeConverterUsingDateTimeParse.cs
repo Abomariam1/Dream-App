@@ -2,7 +2,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Zamzam.Seeding.Converters;
+namespace Dream.Seeding.Converters;
 public class DateTimeConverterUsingDateTimeParse: JsonConverter<DateTime>
 {
     public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

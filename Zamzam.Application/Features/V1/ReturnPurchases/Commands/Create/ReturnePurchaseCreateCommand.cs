@@ -1,16 +1,16 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.ReturnPurchases.Commands.Create;
+namespace Dream.Application.Features.V1.ReturnPurchases.Commands.Create;
 
 public record ReturnePurchaseCreateCommand : IRequest<Result<ReturnePurchaseResponse>>
 {
-    public int PurchaseId { get; set; }
+    public Guid PurchaseId { get; set; }
     public int SuppInvID { get; set; }
     public DateTime OrderDate { get; set; }
     public decimal TotalPrice { get; set; }
@@ -19,10 +19,10 @@ public record ReturnePurchaseCreateCommand : IRequest<Result<ReturnePurchaseResp
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
     public int InvoiceType { get; set; }
     public string ResonForReturn { get; set; } = string.Empty;
-    public int EmployeeId { get; set; }
-    public int SupplierId { get; set; }
+    public Guid EmployeeId { get; set; }
+    public Guid SupplierId { get; set; }
     public List<OrderDetailsDto>? Details { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 
 }
 
@@ -45,7 +45,7 @@ internal class ReturnePurchaseCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
         var orderDetails = purchase.OrderDetails.Where(s => s.IsDeleted == false).ToList();
         foreach(var orderDetailsDto in orderDetails)
         {
-            var detail = request.Details?.FirstOrDefault(x => x.ItemId == orderDetailsDto.ItemId &&
+            var detail = request.Details?.FirstOrDefault(x => x.ProductId == orderDetailsDto.ProductId &&
             x.OrderId == orderDetailsDto.OrderId);
             if(detail == null)
             {
@@ -58,17 +58,17 @@ internal class ReturnePurchaseCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
 
         //---------------------------------------
         List<OrderDetail> details = [];
-        List<Item> items = [];
+        List<Product> items = [];
         Supplier? supp = await unitOfWork.Repository<Supplier>().GetByIdAsync(request.SupplierId);
         foreach(OrderDetailsDto requestDetails in request.Details!)
         {
-            Item? product = await unitOfWork.Repository<Item>().GetByIdAsync(requestDetails.ItemId);
+            Product? product = await unitOfWork.Repository<Product>().GetByIdAsync(requestDetails.ProductId);
             if(product == null)
                 return await Result<ReturnePurchaseResponse>.FailureAsync($"لم يتم العثور على صنف");
             OrderDetail? detail = new()
             {
-                EntityId = Guid.CreateVersion7(),
-                Item = product,
+                Id = Guid.CreateVersion7(),
+                Product = product,
                 Price = requestDetails.Price,
                 Quantity = requestDetails.Quantity,
                 Discount = requestDetails.Discount,
@@ -85,11 +85,9 @@ internal class ReturnePurchaseCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
         /*-------------------------تحميل فاتورة مرتجعات المشتريات-----------------------------------*/
         ReturnPurchaseOrder rePurchase = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             Purchase = purchase,
-            PurchaseGuid = purchase.EntityId,
             Supplier = supp,
-            SupplierGuid = supp != null ? supp.EntityId : Guid.Empty,
             InvoiceNumber = request.SuppInvID,
             ReasonForReturn = request.ResonForReturn,
             OrderDate = request.OrderDate,
@@ -106,7 +104,7 @@ internal class ReturnePurchaseCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
         /*---------------------حفظ عملية مرتجع مشتريات في جدول عمليات مرتجع مشتريات من مورد------------------------------------*/
         SupplierOperations? supOperatin = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             Order = purchase,
             Supplier = supp,
             OperationDate = DateTime.Now,
@@ -130,7 +128,7 @@ internal class ReturnePurchaseCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
         }
         /*---------------------------------------------------------------*/
         rePurchase.AddDomainEvent(new ReturnPurchasesCreatedEvent(rePurchase));
-        items.ForEach(x => unitOfWork.Repository<Item>().UpdateAsync(x));
+        items.ForEach(x => unitOfWork.Repository<Product>().UpdateAsync(x));
 
         int count = await unitOfWork.Save(cancellationToken);
 

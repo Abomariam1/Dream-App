@@ -1,16 +1,17 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Features.V1.CollectorVillages.Queries;
+using Dream.Application.Features.V1.Customers.Commands.Create;
+using Dream.Application.Features.V1.Customers.Commands.Delete;
+using Dream.Application.Features.V1.Customers.Commands.Update;
+using Dream.Application.Features.V1.Customers.Queries;
+using Dream.Application.Features.V1.Customers.Queries.GetAllCustomer;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Features.V1.CollectorVillages.Queries;
-using Zamzam.Application.Features.V1.Customers.Commands.Create;
-using Zamzam.Application.Features.V1.Customers.Commands.Delete;
-using Zamzam.Application.Features.V1.Customers.Commands.Update;
-using Zamzam.Application.Features.V1.Customers.Queries;
-using Zamzam.Application.Features.V1.Customers.Queries.GetAllCustomer;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class CustomerController(IMediator mediator) : ApiControllerBase
@@ -31,11 +32,11 @@ public class CustomerController(IMediator mediator) : ApiControllerBase
 
     [HttpGet]
     [Route("getbyAreaLite/{areaId}")]
-    public async Task<Result<List<CustomerLiteDto>>> GetByAreaLite(int areaId) =>
+    public async Task<Result<List<CustomerLiteDto>>> GetByAreaLite(Guid areaId) =>
     await mediator.Send(new GetCustomerByAreaLite(areaId));
 
     [HttpGet("{areaId}")]
-    public async Task<Result<List<CustomerDto>>> GetByArea(int areaId) =>
+    public async Task<Result<List<CustomerDto>>> GetByArea(Guid areaId) =>
     await mediator.Send(new GetCustomersByAreaQuery(areaId));
 
     [HttpGet("GetByContains/{custName}")]
@@ -43,7 +44,7 @@ public class CustomerController(IMediator mediator) : ApiControllerBase
     await mediator.Send(new GetCustomersContainsNameQuery(custName));
 
     [HttpGet("CollectorCustomers/{collectorId}")]
-    public async Task<Result<IEnumerable<CollectorCustomerDto>>> GetCollectorCustomers(int collectorId) =>
+    public async Task<Result<IEnumerable<CollectorCustomerDto>>> GetCollectorCustomers(Guid collectorId) =>
         await mediator.Send(new CollectorCustomersQuery(collectorId));
 
     [HttpPost]
@@ -53,7 +54,9 @@ public class CustomerController(IMediator mediator) : ApiControllerBase
         {
             return Result<CustomerDto>.Failure("خطاء");
         }
-        command.CreatedBy = HttpContext.User.Identity!.Name;
+
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.CreatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
     }
 
@@ -64,17 +67,19 @@ public class CustomerController(IMediator mediator) : ApiControllerBase
         {
             return Result<CustomerDto>.Failure("خطاء");
         }
-        command.UpdatedBy = HttpContext.User.Identity!.Name!;
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.UpdatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
     }
 
     [HttpDelete]
-    public async Task<Result<int>> Delete(DeleteCustomerCommand command)
+    public async Task<Result<Guid>> Delete(DeleteCustomerCommand command)
     {
         if(!ModelState.IsValid)
         {
-            return Result<int>.Failure(0, "خطاء");
+            return Result<Guid>.Failure(Guid.Empty, "خطاء");
         }
+
         return await mediator.Send(command);
     }
 }

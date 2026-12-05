@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Cities.Queries;
+namespace Dream.Application.Features.V1.Cities.Queries;
 
-public record GetAllCitiesByGovernorateId(int GovernorateId) : IRequest<Result<List<CityDto>>>;
+public record GetAllCitiesByGovernorateId(Guid GovernorateId) : IRequest<Result<List<CityDto>>>;
 
 internal class GetAllCitiesByGovernorateIdHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetAllCitiesByGovernorateId, Result<List<CityDto>>>
 {

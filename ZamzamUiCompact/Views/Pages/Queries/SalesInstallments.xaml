@@ -125,10 +125,10 @@
                 <DataGridTextColumn Header="العنوان" MaxWidth="200"
                                        Binding="{Binding Address}"/>
                 <DataGridTextColumn Header="عدد الاجهزة" MaxWidth="200"
-                                       Binding="{Binding ItemsCount}"/>
+                                       Binding="{Binding ProductsCount}"/>
                 
                 <DataGridTextColumn Header="اسماء الاجهزة"
-                                       Binding="{Binding ItemNames}"/>
+                                       Binding="{Binding ProductName}"/>
                 <DataGridTextColumn Header="القرية" MaxWidth="200"
                                        Binding="{Binding VillageName}"/>
                 <DataGridTextColumn Header="تاريخ البيع" MaxWidth="200"

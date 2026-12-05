@@ -1,9 +1,10 @@
 ﻿namespace ZamzamUiCompact.Models.Lite;
-public class EmployeeLiteModel: Model
+
+public class EmployeeLiteModel : Model
 {
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; } = string.Empty;
-    public int DepartmentId { get; set; }
+    public Guid DepartmentId { get; set; }
 
     public override bool Equals(object? obj)
     {

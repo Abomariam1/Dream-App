@@ -17,14 +17,14 @@ public partial class ReturnSalesViewModel(IUnitOfWork unitOfWork, IContentDialog
     // Customer
     [ObservableProperty] ObservableCollection<CustomerLiteModel> _customers = [];
     [ObservableProperty] CustomerLiteModel _customer = new();
-    [ObservableProperty] int _customerId;
+    [ObservableProperty] Guid _customerId;
     [ObservableProperty] decimal _balance;
 
     [ObservableProperty] string _village = string.Empty;
     [ObservableProperty] string _city = string.Empty;
     [ObservableProperty] int _billsCount;
 
-    [ObservableProperty] int _contractId;
+    [ObservableProperty] Guid _contractId;
     [ObservableProperty] int _oldQuantity;
     [ObservableProperty] decimal _oldprice;
     [ObservableProperty] decimal _oldDiscount;
@@ -81,7 +81,7 @@ public partial class ReturnSalesViewModel(IUnitOfWork unitOfWork, IContentDialog
             Validate("لايجب ان يكون هناك باقي في فاتورة كاش...", "Error", InfoBarSeverity.Error);
             return;
         }
-        if(Employee == null || Employee.EmployeeId == 0)
+        if(Employee == null || Employee.EmployeeId == Guid.Empty)
         {
             Validate("يجب اختيار المستلم اولا!!!", "Error", InfoBarSeverity.Error);
             return;
@@ -104,6 +104,7 @@ public partial class ReturnSalesViewModel(IUnitOfWork unitOfWork, IContentDialog
 
             ReturnSaleModel? reSaleOrder = new()
             {
+                OrderId = SearchedOrder.OrderId,
                 CustomerId = Customer.CustomerId,
                 OrderDate = OrderDate,
                 TotalPrice = TotalPrice,
@@ -140,7 +141,7 @@ public partial class ReturnSalesViewModel(IUnitOfWork unitOfWork, IContentDialog
     [RelayCommand]
     public async Task GetOrdersByCustomer()
     {
-        if(Customer == null || Customer.CustomerId == 0)
+        if(Customer == null || Customer.CustomerId == Guid.Empty)
         {
             Validate("يجب اختيار عميل للبحث", "بحث عن مبيعات عميل", InfoBarSeverity.Error);
             return;
@@ -168,7 +169,7 @@ public partial class ReturnSalesViewModel(IUnitOfWork unitOfWork, IContentDialog
     [RelayCommand]
     public void FillOrder()
     {
-        if(SearchedOrder is null || SearchedOrder.OrderId == 0) return;
+        if(SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty) return;
         ContractId = SearchedOrder.OrderId;
         TotalPrice = SearchedOrder.TotalPrice;
         TotalDiscount = SearchedOrder.TotalDiscount;
@@ -177,11 +178,14 @@ public partial class ReturnSalesViewModel(IUnitOfWork unitOfWork, IContentDialog
         OrderDetails.Clear();
         foreach(var dt in SearchedOrder.OrderDetails)
         {
-            Item = new ItemLite { ItemId = dt.ItemId, ItemName = dt.ItemName };
+            Product = new ProductLite { ProductId = dt.ProductId, ProductName = dt.ProductName };
             Quantity = dt.Quantity;
             Price = dt.Price;
             Discount = dt.Discount;
-            Items.Add(Item);
+            Products.Add(Product);
+            Oldprice = dt.Price;
+            OldQuantity = dt.Quantity;
+            OldDiscount = dt.Discount;
             AddOrderDetails();
         }
         ;

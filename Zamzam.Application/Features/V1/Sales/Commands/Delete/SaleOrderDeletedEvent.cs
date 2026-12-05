@@ -1,14 +1,9 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Delete
+namespace Dream.Application.Features.V1.Sales.Commands.Delete;
+
+public class SaleOrderDeletedEvent(SaleOrder saleOrder) : BaseEvent
 {
-    public class SaleOrderDeletedEvent : BaseEvent
-    {
-        public SaleOrder SaleOrder { get; set; }
-        public SaleOrderDeletedEvent(SaleOrder saleOrder)
-        {
-            SaleOrder = saleOrder;
-        }
-    }
+    public SaleOrder SaleOrder => saleOrder;
 }

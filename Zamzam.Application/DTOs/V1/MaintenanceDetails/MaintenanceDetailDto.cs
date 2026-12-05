@@ -1,20 +1,19 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1.MaintenanceDetails;
+namespace Dream.Application.DTOs.V1.MaintenanceDetails;
+
 public class MaintenanceDetailDto
 {
-    public Guid EntityId { get; set; }
-    public int MaintenanceId { get; set; }
-    public int CustomerId { get; set; }
-    public int CandleId { get; set; }
+    public Guid MaintenanceId { get; set; }
+    public Guid CustomerId { get; set; }
+    public Guid CandleId { get; set; }
     public int Quantity { get; set; }
     public decimal Price { get; set; }
     public DateTime MaintenanceDate { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
 
     public static explicit operator MaintenanceDetailDto(MaintenanceDetail v) => new()
     {
-        EntityId = v.EntityId,
         MaintenanceId = v.MaintenanceId,
         CustomerId = v.CustomerId,
         CandleId = v.CandleId,

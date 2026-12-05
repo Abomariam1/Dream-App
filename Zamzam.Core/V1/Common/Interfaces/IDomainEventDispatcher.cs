@@ -1,6 +1,4 @@
-﻿using Zamzam.Domain.V1.Common;
-
-namespace Zamzam.Domain.V1.Common.Interfaces;
+﻿namespace Dream.Domain.V1.Common.Interfaces;
 
 public interface IDomainEventDispatcher
 {

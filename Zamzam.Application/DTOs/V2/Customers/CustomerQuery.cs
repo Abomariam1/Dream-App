@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V2.Customers;
+﻿namespace Dream.Application.DTOs.V2.Customers;
 
 public class CustomerQuery
 {

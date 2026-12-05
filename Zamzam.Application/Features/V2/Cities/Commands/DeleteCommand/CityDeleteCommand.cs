@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.Cities.Commands.DeleteCommand;
+namespace Dream.Application.Features.V2.Cities.Commands.DeleteCommand;
 
 public record CityDeleteCommand(Guid Id) : IRequest<Result<int>>;
 

@@ -1,14 +1,15 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Features.V1.Departments.Commands.Create;
+using Dream.Application.Features.V1.Departments.Commands.Delete;
+using Dream.Application.Features.V1.Departments.Commands.Update;
+using Dream.Application.Features.V1.Departments.Queries;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Features.V1.Departments.Commands.Create;
-using Zamzam.Application.Features.V1.Departments.Commands.Delete;
-using Zamzam.Application.Features.V1.Departments.Commands.Update;
-using Zamzam.Application.Features.V1.Departments.Queries;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class DepartmentController(IMediator mediator) : ApiControllerBase
@@ -20,7 +21,8 @@ public class DepartmentController(IMediator mediator) : ApiControllerBase
         {
             return await Result<DepartmentDTO>.FailureAsync("Fail to create Department...");
         }
-        command.CreatedBy = HttpContext.User.Identity!.Name;
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.CreatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         var res = await mediator.Send(command);
         return res;
     }
@@ -30,21 +32,22 @@ public class DepartmentController(IMediator mediator) : ApiControllerBase
     {
         if(ModelState.IsValid)
         {
-            command.UpdatedBy = HttpContext.User.Identity!.Name;
+            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            command.UpdatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
             return await mediator.Send(command);
         }
         return await Result<DepartmentDTO>.FailureAsync("Fail to update Department...");
     }
     [HttpDelete("{id}")]
-    public async Task<Result<int>> Delete(int id)
+    public async Task<Result<Guid>> Delete(Guid id)
     {
         if(ModelState.IsValid)
         {
-            var command = new DepartmentDeleteCommand { Id = id };
-            Result<int>? result = await mediator.Send(command);
+            var command = new DepartmentDeleteCommand(id);
+            Result<Guid>? result = await mediator.Send(command);
             return result;
         }
-        return await Result<int>.FailureAsync(0, "Fail to Delete Department...");
+        return await Result<Guid>.FailureAsync(Guid.Empty, "Fail to Delete Department...");
     }
 
     [HttpGet]

@@ -1,8 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models;
 
-public class DepartmentModel: Model
+public class DepartmentModel : Model
 {
-    public int DepartmentId { get; set; }
+    public Guid DepartmentId { get; set; }
     public string DepartmentName { get; set; } = string.Empty;
     public List<EmployeeModel> Employees { get; set; } = [];
 

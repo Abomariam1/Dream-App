@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.Installments;
+﻿namespace Dream.Application.DTOs.V1.Installments;
 public class InstallmentCombiendDto
 {
     public string CollectorName { get; set; } = string.Empty;

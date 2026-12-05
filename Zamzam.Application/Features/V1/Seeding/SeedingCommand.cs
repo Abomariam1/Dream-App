@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Seeding;
+namespace Dream.Application.Features.V1.Seeding;
 
 public record SeedingCommand() : IRequest<int>
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 }
 internal class SeedingCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SeedingCommand, int>
 {

@@ -1,8 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models.Customers
 {
-    public class CustomerProplemModel: Model
+    public class CustomerProplemModel : Model
     {
-        public int CustomerId { get; set; }
+        public Guid CustomerId { get; set; }
         public string? CustomerName { get; set; }
         public string? ProplemDescription { get; set; }
         public DateTime CreatedDate { get; set; }

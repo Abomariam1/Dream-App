@@ -21,7 +21,7 @@ public partial class SalesAgregationsViewModel(IUnitOfWork unitOfWork) : BaseVal
         var piv = pivot.GroupBy(x => x.RepresintativeItem)
             .ToDictionary(g => g.Key,
                 g => g.ToDictionary(
-                    x => x.ItemName,
+                    x => x.ProductName,
                     x => x.GrandQuantity
                     ));
 

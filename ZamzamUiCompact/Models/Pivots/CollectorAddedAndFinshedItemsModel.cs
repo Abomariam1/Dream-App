@@ -3,9 +3,9 @@
 public class CollectorAddedAndFinshedItemsModel : Model
 {
     public string EmployeeName { get; set; } = string.Empty;
-    public int? EmployeeId { get; set; }
-    public int AddedItemsCount { get; set; }
-    public decimal AddedItemsInstallmentValue { get; set; }
-    public decimal FinishedItemsInstallmentValue { get; set; }
+    public Guid? EmployeeId { get; set; }
+    public int AddedProductsCount { get; set; }
+    public decimal AddedProductsInstallmentValue { get; set; }
+    public decimal FinishedProductsInstallmentValue { get; set; }
 
 }

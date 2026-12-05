@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Zamzam.Application.Security;
-using Zamzam.Shared;
+using Dream.Application.Security;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Members.Commands.Create;
+namespace Dream.Application.Features.V1.Members.Commands.Create;
 public record RegisterUserRolesCommand(string UserName, List<string> Roles): IRequest<Result<string>>;
 
 public class RegisterUserRolesCommandHandler(UserManager<ApplicationUser> _userManager, RoleManager<IdentityRole> roleManager)

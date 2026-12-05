@@ -1,9 +1,9 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
+namespace Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
 
-public class InstalmentOrderCreatedEvent(InstallmentedSaleOrder installmented): BaseEvent
+public class InstalmentOrderCreatedEvent(InstallmentedSaleOrder installmented) : BaseEvent
 {
-    public InstallmentedSaleOrder installmented { get; } = installmented;
+    public InstallmentedSaleOrder Installmented => installmented;
 }

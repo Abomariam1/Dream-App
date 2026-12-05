@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CustomerInstallments.Queries;
+namespace Dream.Application.Features.V1.CustomerInstallments.Queries;
 
 public record CustomerInstallmentByPhoneQuery(string Phone) : IRequest<Result<List<CustomerInstallmentDto>>>;
 
@@ -14,10 +14,12 @@ internal class CustomerInstallmentByPhoneQueryHandler(IUnitOfWork unitOfWork) : 
     public async Task<Result<List<CustomerInstallmentDto>>> Handle(CustomerInstallmentByPhoneQuery request, CancellationToken cancellationToken)
     {
         var list = await unitOfWork.Repository<CustomerInstallment>().Entities
-        .Include(x => x.Customer)
-        .ThenInclude(x => x!.Village)
-        .Include(i => i.Installments)!
-        .ThenInclude(e => e.Employee)
+        .Include(x => x.Customer!)
+        .ThenInclude(x => x.Village!)
+        .Include(i => i.ProductInstallments!)
+        .ThenInclude(e => e.Product!)
+        .Include(i => i.ProductInstallments!)
+        .ThenInclude(e => e.Installments)
         .Where(x => (x.Customer!.Phone1 == request.Phone || x.Customer!.Phone2 == request.Phone)
         && !x.IsDeleted)
         .Select(x => (CustomerInstallmentDto)x).ToListAsync(cancellationToken);

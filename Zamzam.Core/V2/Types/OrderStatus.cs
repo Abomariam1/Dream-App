@@ -1,6 +1,6 @@
-﻿using Zamzam.Domain.V2.Entites;
+﻿using Dream.Domain.V2.Entites;
 
-namespace Zamzam.Domain.V2.Types;
+namespace Dream.Domain.V2.Types;
 
 /// <summary>
 /// Specifies the possible states of an order in the order processing workflow.

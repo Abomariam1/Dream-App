@@ -1,5 +1,6 @@
 ﻿global using CommunityToolkit.Mvvm.ComponentModel;
 global using CommunityToolkit.Mvvm.Input;
+global using Dream.Shared;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Hosting;
@@ -28,7 +29,6 @@ global using Wpf.Ui.Abstractions.Controls;
 global using Wpf.Ui.Appearance;
 global using Wpf.Ui.Controls;
 global using Wpf.Ui.Extensions;
-global using Zamzam.Shared;
 global using ZamzamUiCompact.Configuration;
 global using ZamzamUiCompact.Extensions;
 global using ZamzamUiCompact.Helpers;

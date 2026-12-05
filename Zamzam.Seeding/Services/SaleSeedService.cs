@@ -1,159 +1,156 @@
-﻿using MediatR;
-using OfficeOpenXml;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Features.V1.Sales.Commands.Create;
+using Dream.Application.Features.V1.Sales.Queries;
+using Dream.Shared;
+using MediatR;
 using System.Data;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.DTOs.V1.Lite;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Features.V1.Sales.Commands.Create;
-using Zamzam.Application.Features.V1.Sales.Queries;
-using Zamzam.Shared;
 
-namespace Zamzam.Seeding.Services;
+namespace Dream.Seeding.Services;
 
 public class SaleSeedService(IMediator mediator, Common common)
 {
     readonly string Faileded = @"C:\temp\failded.txt";
 
-    public bool IsSeeded(string filePath)
-    {
-        bool succeeded = false;
-        object thisLock = new();
-        List<VillageDto>? villages = common.GetAllVillages();
-        List<SalesModelSeading>? data = ConvertJsonToList(filePath);
-        List<EmployeeLiteDto>? employees = common.GetEmployees();
-        List<ItemDTO>? items = common.GetItems();
-        int[] newTeam = [];
-        List<OrderDetailsDto>? newitems = [];
-        if(!File.Exists(Faileded))
-            File.WriteAllText(Faileded, "بسم الله الرحمن الرحيم\n");
-        try
-        {
-            foreach(var model in data)
-            {
-                newTeam = Array.Empty<int>();
-                newitems.Clear();
-                string[]? team = model.Sellers.Length != 0 ? model.Sellers.Split('-') : [];
+    //public bool IsSeeded(string filePath)
+    //{
+    //    bool succeeded = false;
+    //    object thisLock = new();
+    //    List<VillageDto>? villages = common.GetAllVillages();
+    //    List<SalesModelSeading>? data = ConvertJsonToList(filePath);
+    //    List<EmployeeLiteDto>? employees = common.GetEmployees();
+    //    List<ProductDTO>? items = common.GetItems();
+    //    int[] newTeam = [];
+    //    List<OrderDetailsDto>? newitems = [];
+    //    if(!File.Exists(Faileded))
+    //        File.WriteAllText(Faileded, "بسم الله الرحمن الرحيم\n");
+    //    try
+    //    {
+    //        foreach(var model in data)
+    //        {
+    //            newTeam = Array.Empty<int>();
+    //            newitems.Clear();
+    //            string[]? team = model.Sellers.Length != 0 ? model.Sellers.Split('-') : [];
 
-                if(team.Length > 0)
-                {
-                    int empcount = team.Length;
-                    foreach(string empName in team)
-                    {
-                        EmployeeLiteDto? emp = employees.FirstOrDefault(x => x.EmployeeName == empName.Trim());
-                        if(emp != null)
-                            newTeam[empcount - 1] = emp.EmployeeId;
-                        else
-                        {
-                            lock(thisLock)
-                            {
-                                File.AppendAllText(Faileded, $"{DateTime.Now}: Faild to find employee => {empName}" +
-                                    $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
-                            }
-                        }
-                        empcount--;
-                    }
-                }
+    //            if(team.Length > 0)
+    //            {
+    //                int empcount = team.Length;
+    //                foreach(string empName in team)
+    //                {
+    //                    EmployeeLiteDto? emp = employees.FirstOrDefault(x => x.RecipientName == empName.Trim());
+    //                    if(emp != null)
+    //                        newTeam[empcount - 1] = emp.RecipientId;
+    //                    else
+    //                    {
+    //                        lock(thisLock)
+    //                        {
+    //                            File.AppendAllText(Faileded, $"{DateTime.Now}: Faild to find employee => {empName}" +
+    //                                $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
+    //                        }
+    //                    }
+    //                    empcount--;
+    //                }
+    //            }
 
-                string[]? phone = model.Phone.Split('-');
-                string phone1 = "", phone2 = "";
-                if(phone.Length > 0 && phone.Length == 1)
-                    phone1 = phone[0];
-                else if(phone.Length > 1)
-                    phone2 = phone[1];
+    //            string[]? phone = model.Phone.Split('-');
+    //            string phone1 = "", phone2 = "";
+    //            if(phone.Length > 0 && phone.Length == 1)
+    //                phone1 = phone[0];
+    //            else if(phone.Length > 1)
+    //                phone2 = phone[1];
 
-                VillageDto? village = villages.FirstOrDefault(x => x.ArabicName.Contains(model.Village.Trim()));
-                if(village == null)
-                {
-                    lock(thisLock)
-                    {
-                        File.AppendAllText(Faileded, $"{DateTime.Now}: Faild to find villag => {model.Village}" +
-                                    $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
-                        continue;
-                    }
-                }
+    //            VillageDto? village = villages.FirstOrDefault(x => x.ArabicName.Contains(model.Village.Trim()));
+    //            if(village == null)
+    //            {
+    //                lock(thisLock)
+    //                {
+    //                    File.AppendAllText(Faileded, $"{DateTime.Now}: Faild to find villag => {model.Village}" +
+    //                                $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
+    //                    continue;
+    //                }
+    //            }
 
-                EmployeeLiteDto? employee = employees.FirstOrDefault(x => x.EmployeeName == model.SellsLeader.Trim());
-                if(employee == null)
-                {
-                    lock(thisLock)
-                    {
-                        File.AppendAllText(Faileded, $"{DateTime.Now}: Faild Team leader => {model.SellsLeader}" +
-                                    $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
-                        continue;
-                    }
-                }
+    //            EmployeeLiteDto? employee = employees.FirstOrDefault(x => x.RecipientName == model.SellsLeader.Trim());
+    //            if(employee == null)
+    //            {
+    //                lock(thisLock)
+    //                {
+    //                    File.AppendAllText(Faileded, $"{DateTime.Now}: Faild Team leader => {model.SellsLeader}" +
+    //                                $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
+    //                    continue;
+    //                }
+    //            }
 
-                ItemDTO? item = items.FirstOrDefault(x => x.ItemName == model.ItemName);
-                if(item != null)
-                {
-                    OrderDetailsDto? odetal = new()
-                    {
-                        ItemId = item.ItemId,
-                        Price = model.Total,
-                        Quantity = model.Amount,
-                        Total = model.Total
-                    };
+    //            ProductDTO? item = items.FirstOrDefault(x => x.ProductName == model.ProductName);
+    //            if(item != null)
+    //            {
+    //                OrderDetailsDto? odetal = new()
+    //                {
+    //                    ProductId = item.ProductId,
+    //                    Price = model.Total,
+    //                    Quantity = model.Amount,
+    //                    Total = model.Total
+    //                };
 
-                    newitems.Add(odetal);
-                } else
-                {
-                    lock(thisLock)
-                    {
-                        File.AppendAllText(Faileded, $"{DateTime.Now}: Faild item => {model.ItemName}" +
-                                    $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
-                        continue;
-                    }
-                }
+    //                newitems.Add(odetal);
+    //            } else
+    //            {
+    //                lock(thisLock)
+    //                {
+    //                    File.AppendAllText(Faileded, $"{DateTime.Now}: Faild item => {model.ProductName}" +
+    //                                $"  with customer => {model.CustomerName} with order date => {model.SellDate}\n");
+    //                    continue;
+    //                }
+    //            }
 
-                CustomerDto customer = new()
-                {
-                    CustomerName = model.CustomerName,
-                    Phone1 = phone1,
-                    Phone2 = phone2,
-                    Address1 = model.Address,
-                    NationalCardId = model.NationalId,
-                    Notes = model.Notes,
-                    VillageId = village?.VillageId ?? 0,
-                    VillageDto = village,
-                };
+    //            CustomerDto customer = new()
+    //            {
+    //                CustomerName = model.CustomerName,
+    //                Phone1 = phone1,
+    //                Phone2 = phone2,
+    //                Address1 = model.Address,
+    //                NationalCardId = model.NationalId,
+    //                Notes = model.Notes,
+    //                VillageId = village?.VillageId ?? 0,
+    //                VillageDto = village,
+    //            };
 
-                var command = new SaleCreateCommand()
-                {
-                    Customer = customer,
-                    EmployeeId = employee?.EmployeeId > 0 ? employee.EmployeeId : 19,
-                    OrderDate = model.SellDate,
-                    TotalPrice = model.Total,
-                    TotalDiscount = 0,
-                    TotalPayed = model.Payed,
-                    TotalRemaining = model.Remaining,
-                    InvoiceType = model.InvoiceType == "كاش" ? 0 : 1,
-                    InstallmentValue = model.ItemName == "موتور وخزان" ? 350 : 150,
-                    InstallmentPeriodInMonths = 10,
-                    EndOfInstallmentDate = DateTime.Now.AddMonths(10),
-                    OrderDetails = newitems,
-                    SalesTeam = newTeam,
-                    CreatedBy = "Mostafa",
-                };
-                succeeded = AddOrder(command);
-                if(!succeeded)
-                    lock(thisLock)
-                    {
-                        File.AppendAllText(Faileded, $"{DateTime.Now}: Faild order => Customer => {model.CustomerName} - City => {model.City} - Village => {model.Village}\n");
-                    }
-            }
-            return succeeded;
-        } catch(Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            lock(thisLock)
-            {
-                File.AppendAllText(Faileded, $"Faild order => Error => {ex.Message}\n");
-            }
-            return succeeded;
-        }
+    //            var command = new SaleCreateCommand()
+    //            {
+    //                Customer = customer,
+    //                RecipientId = employee?.RecipientId > 0 ? employee.RecipientId : 19,
+    //                OrderDate = model.SellDate,
+    //                TotalPrice = model.Total,
+    //                TotalDiscount = 0,
+    //                TotalPayed = model.Payed,
+    //                TotalRemaining = model.Remaining,
+    //                InvoiceType = model.InvoiceType == "كاش" ? 0 : 1,
+    //                InstallmentValue = model.ProductName == "موتور وخزان" ? 350 : 150,
+    //                InstallmentPeriodInMonths = 10,
+    //                EndOfInstallmentDate = DateTime.Now.AddMonths(10),
+    //                OrderDetails = newitems,
+    //                SalesTeam = newTeam,
+    //                CreatedBy = "Mostafa",
+    //            };
+    //            succeeded = AddOrder(command);
+    //            if(!succeeded)
+    //                lock(thisLock)
+    //                {
+    //                    File.AppendAllText(Faileded, $"{DateTime.Now}: Faild order => Customer => {model.CustomerName} - City => {model.City} - Village => {model.Village}\n");
+    //                }
+    //        }
+    //        return succeeded;
+    //    } catch(Exception ex)
+    //    {
+    //        Console.WriteLine(ex.Message);
+    //        lock(thisLock)
+    //        {
+    //            File.AppendAllText(Faileded, $"Faild order => Error => {ex.Message}\n");
+    //        }
+    //        return succeeded;
+    //    }
 
-    }
+    //}
     public List<SalesModelSeading> ConvertJsonToList(string path)
     {
         string? content = File.ReadAllText(path);
@@ -186,7 +183,7 @@ public class SaleSeedService(IMediator mediator, Common common)
 
     public async Task Print(List<SalesInstallmentsBetweenDatesDto> data)
     {
-        ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+        //ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
         FileInfo file = new("سواقط sales.xlsx");
 
         await SaveExcelFile(data, file);
@@ -199,7 +196,7 @@ public class SaleSeedService(IMediator mediator, Common common)
 
         //var command = new ProductInstallmentAddCommand()
         //{
-        //    CustomerInstallmentId = customerInstallmentId,
+        //    ProductInstallmentId = customerInstallmentId,
         //    Balance = balance,
         //    PayedOn = payedOn,
         //    OrderId = orderId,
@@ -230,8 +227,8 @@ public class SaleSeedService(IMediator mediator, Common common)
                 item.CustomerName,
                 item.Phone,
                 item.Address,
-                item.ItemsCount,
-                item.ItemNames,
+                item.ProductsCount,
+                item.ProductName,
                 item.VillageName,
                 item.SalesDate.ToShortDateString(),
                 item.LastPayment.ToShortDateString(),
@@ -261,6 +258,12 @@ public class SaleSeedService(IMediator mediator, Common common)
         //    tbl.TableStyle = OfficeOpenXml.Table.TableStyles.Medium6;
         //    await package.SaveAsync();
         //}
+    }
+
+
+    public async Task AddSellOrder(SaleCreateCommand command)
+    {
+        Result<SaleResponse>? result = await mediator.Send(command);
     }
 }
 

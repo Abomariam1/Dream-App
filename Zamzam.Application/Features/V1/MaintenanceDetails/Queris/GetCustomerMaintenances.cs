@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.MaintenanceDetails;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.MaintenanceDetails;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.MaintenanceDetails.Queris;
+namespace Dream.Application.Features.V1.MaintenanceDetails.Queris;
 
-public record GetCustomerMaintenances(int CustomerId) : IRequest<Result<List<MaintenanceFullDetailsDto>>>;
+public record GetCustomerMaintenances(Guid CustomerId) : IRequest<Result<List<MaintenanceFullDetailsDto>>>;
 
 internal class GetCustomerMaintenancesHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetCustomerMaintenances, Result<List<MaintenanceFullDetailsDto>>>
 {
@@ -15,7 +15,7 @@ internal class GetCustomerMaintenancesHandler(IUnitOfWork unitOfWork) : IRequest
     {
         var result = unitOfWork.Repository<Maintenance>().Entities
             .Include(x => x.Customer)
-            .Include(it => it.Item)
+            .Include(it => it.Product)
             .Where(x => x.CustomerId == request.CustomerId)
             .Join(unitOfWork.Repository<MaintenanceDetail>().Entities
             .Include(x => x.Candle)
@@ -27,8 +27,8 @@ internal class GetCustomerMaintenancesHandler(IUnitOfWork unitOfWork) : IRequest
                 MaintenanceId = m.Id,
                 CustomerId = m.CustomerId,
                 CustomerName = m.Customer != null ? m.Customer.Name : "",
-                ItemId = m.ItemId,
-                ItemName = m.Item != null ? m.Item.Name : "",
+                ProductId = m.ProductId,
+                ProductName = m.Product != null ? m.Product.Name : "",
                 CandleId = d.CandleId,
                 CandleName = d.Candle != null ? d.Candle.CandleName : "",
                 EmployeeId = d.EmployeeId,

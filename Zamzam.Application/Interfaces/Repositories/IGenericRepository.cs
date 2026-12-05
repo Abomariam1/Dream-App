@@ -1,35 +1,37 @@
-﻿using System.Linq.Expressions;
-using Zamzam.Domain.V1.Common.Interfaces;
+﻿using Dream.Domain.V1.Common.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
-namespace Zamzam.Application.Interfaces.Repositories;
+namespace Dream.Application.Interfaces.Repositories;
 
 public interface IGenericRepository<T> where T : class, IAuditableEntity
 {
     IQueryable<T> Entities { get; }
+    public DbSet<T> Context { get; }
 
     #region Async methods
     Task<List<T>> GetAllAsync();
-    Task<T> GetByIdAsync(int id);
+    Task<T> GetByIdAsync(Guid id);
     Task<T> GetByNameAsync(Expression<Func<T, bool>> criteria);
     Task<List<T>> GetListByCriteriaAsync(Expression<Func<T, bool>> criteria);
     Task<T> AddAsync(T entity);
     Task<T> UpdateAsync(T entity);
     Task<int> UpdateRangAsync(T[] entity);
-    Task<T> SoftDeleteAsync(int id);
-    Task<T> HardDeleteAsync(int id);
+    Task<T> SoftDeleteAsync(Guid id);
+    Task<T> HardDeleteAsync(Guid id);
     Task AddRangAsync(List<T> values);
     #endregion
 
     #region Sync methods
     T Add(T entity);
     T? Update(T entity);
-    T? SoftDelete(int id);
-    T? HardDelete(int id);
+    T? SoftDelete(Guid id);
+    T? HardDelete(Guid id);
     void AddRang(List<T> values);
     int UpdateRang(T[] entity);
     List<T> GetAll();
     List<T>? GetListByCriteria(Expression<Func<T, bool>> criteria);
-    T? GetById(int id);
+    T? GetById(Guid id);
     T? GetByName(Expression<Func<T, bool>> criteria);
     T? HardDelete(T entity);
     #endregion

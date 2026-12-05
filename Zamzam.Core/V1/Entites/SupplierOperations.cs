@@ -1,13 +1,13 @@
-﻿using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Types;
 
-namespace Zamzam.Domain.V1.Entites;
+namespace Dream.Domain.V1.Entites;
 
 public class SupplierOperations : BaseAuditableEntity
 {
     public DateTime OperationDate { get; set; }
-    public int SupplierId { get; set; }
-    public int OrderId { get; set; }
+    public Guid SupplierId { get; set; }
+    public Guid OrderId { get; set; }
     public decimal OldBalance { get; set; } = decimal.Zero;
     public OperationType OperationType { get; set; }
     public decimal Value { get; set; }

@@ -1,8 +1,8 @@
 ﻿using System.Net.Mail;
-using Zamzam.Application.DTOs.V1.Email;
-using Zamzam.Application.Interfaces;
+using Dream.Application.DTOs.V1.Email;
+using Dream.Application.Interfaces;
 
-namespace Zamzam.Infrastructure.Services;
+namespace Dream.Infrastructure.Services;
 
 public class EmailService : IEmailService
 {

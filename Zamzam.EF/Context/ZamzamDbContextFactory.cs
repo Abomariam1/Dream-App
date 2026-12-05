@@ -2,9 +2,9 @@
 //using Microsoft.EntityFrameworkCore.Design;
 //using Microsoft.EntityFrameworkCore.Migrations;
 //using Microsoft.Extensions.Configuration;
-//using Zamzam.Domain.V2.Common.Interfaces;
+//using Dream.Domain.V2.Common.Interfaces;
 
-//namespace Zamzam.EF.Context;
+//namespace Dream.EF.Context;
 
 //public class ZamzamDbContextFactory(IDomainEventDispatcher dispatcher) : IDesignTimeDbContextFactory<ZamzamDbContext>
 //{

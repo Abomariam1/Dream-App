@@ -1,8 +1,8 @@
-﻿using Zamzam.Domain.V1.Common;
+﻿using Dream.Domain.V1.Common;
 
-namespace Zamzam.Domain.V1.Entites;
+namespace Dream.Domain.V1.Entites;
 
-public class Customer: BaseAuditableEntity
+public class Customer : BaseAuditableEntity
 {
     public string Name { get; set; } = string.Empty;
     public string? Phone1 { get; set; } = string.Empty;
@@ -13,8 +13,7 @@ public class Customer: BaseAuditableEntity
     public string? Notes { get; set; } = string.Empty;
     public bool IsProplem { get; set; } = false;
     public bool IsBlackList { get; set; } = false;
-    public int VillageId { get; set; }
-    public Guid VillageGuid { get; set; }
+    public Guid VillageId { get; set; }
     public virtual Village? Village { get; set; }
     public virtual ICollection<SaleOrder>? SaleOrders { get; set; }
     public virtual ICollection<ReturnSaleOrder>? ReturnSales { get; set; }

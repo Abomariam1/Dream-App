@@ -1,9 +1,9 @@
 ﻿using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.Seeding;
+namespace Dream.Application.Features.V1.Seeding;
 
 public record UpdateSalesTotalPrice : IRequest<Result<int>>;
 

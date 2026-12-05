@@ -1,10 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Governorates.Commands.Create;
+namespace Dream.Application.Features.V1.Governorates.Commands.Create;
 
 public record GovernorateCreateCommand : IRequest<Result<GovernorateDto>>
 {
@@ -14,7 +14,7 @@ public record GovernorateCreateCommand : IRequest<Result<GovernorateDto>>
     public decimal Area { get; set; }
     public string Capital { get; set; } = "";
     public string Location { get; set; } = "";
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 }
 internal class GovernorateCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<GovernorateCreateCommand, Result<GovernorateDto>>
 {
@@ -24,7 +24,7 @@ internal class GovernorateCreateCommandHandler(IUnitOfWork unitOfWork) : IReques
         if(exist != null) return await Result<GovernorateDto>.FailureAsync("تم تسجيل المحافظة من قبل");
         Governorate governorate = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             ArabicName = request.ArabicName,
             EnglishName = request.EnglishName,
             Population = request.Population,

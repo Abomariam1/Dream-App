@@ -1,8 +1,8 @@
-﻿namespace Zamzam.Application.DTOs.V1.Customers;
+﻿namespace Dream.Application.DTOs.V1.Customers;
 
 public class CollectorCustomerDistributionDto
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
     public string CustomerAddress { get; set; } = string.Empty;
     public string CustomerPhone { get; set; } = string.Empty;

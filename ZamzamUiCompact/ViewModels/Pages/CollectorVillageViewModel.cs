@@ -79,7 +79,7 @@ public partial class CollectorVillageViewModel(IUnitOfWork unitOfWork) : BaseVal
     [RelayCommand]
     public async Task GetVillagesByCollector()
     {
-        if(Collector == null || Collector.EmployeeId <= 0)
+        if(Collector == null || Collector.EmployeeId == Guid.Empty)
         {
             Validate("يجب اختيار محصل", "خطاء", InfoBarSeverity.Error);
             return;
@@ -99,7 +99,7 @@ public partial class CollectorVillageViewModel(IUnitOfWork unitOfWork) : BaseVal
                     VillageName = x.VillageName,
                 });
             });
-            if(Collector == null || Collector.EmployeeId == 64)
+            if(Collector == null || Collector.EmployeeName == "المحصل الافتراضي")
                 ButtonRemoveEnabled = false;
             else
                 ButtonRemoveEnabled = true;
@@ -111,12 +111,12 @@ public partial class CollectorVillageViewModel(IUnitOfWork unitOfWork) : BaseVal
     [RelayCommand]
     public async Task AddTOCOllectorVillageList()
     {
-        if(SearchVillage.VillageId <= 0)
+        if(SearchVillage.VillageId == Guid.Empty)
         {
             Validate("يجب اختيار مدينة او قرية", "خطاء", InfoBarSeverity.Error);
             return;
         }
-        if(Collector.EmployeeId <= 0)
+        if(Collector.EmployeeId == Guid.Empty)
         {
             Validate("يجب اختيار محصل", "خطاء", InfoBarSeverity.Error);
             return;
@@ -150,7 +150,7 @@ public partial class CollectorVillageViewModel(IUnitOfWork unitOfWork) : BaseVal
     [RelayCommand]
     public async Task RemoveFromCOllectorVillageList()
     {
-        if(CollectorVillage == null || CollectorVillage.VillageId == 0)
+        if(CollectorVillage == null || CollectorVillage.VillageId == Guid.Empty)
         {
             Validate("برجاء اختيار المدينة للحذف", "خطاء", InfoBarSeverity.Error);
             return;
@@ -176,7 +176,7 @@ public partial class CollectorVillageViewModel(IUnitOfWork unitOfWork) : BaseVal
     public async Task SetDefaultToSearched()
     {
         SearchVillage = DefaultVillage;
-        if(SearchVillage == null || SearchVillage.VillageId == 0)
+        if(SearchVillage == null || SearchVillage.VillageId == Guid.Empty)
             return;
         Result<List<EmployeeLiteModel>>? collectors = await unitOfWork.Service<EmployeeLiteModel>()
             .GetAllAsync($"{collectorVillageController}/GetCollectorsByVIllage/{SearchVillage.VillageId}");
@@ -189,19 +189,19 @@ public partial class CollectorVillageViewModel(IUnitOfWork unitOfWork) : BaseVal
     [RelayCommand]
     public async Task FillSearchedVillage()
     {
-        if(SearchVillage is null || SearchVillage.VillageId < 0) return;
+        if(SearchVillage is null || SearchVillage.VillageId == Guid.Empty) return;
 
         var result = await unitOfWork.Service<CollectorVillageResponseModel>()
             .GetByIdAsync($"{collectorVillageController}/GetCollectorByVIllage/{SearchVillage.VillageId}");
 
-        if(result.Succeeded && result.Data.CollectorId > 0)
+        if(result.Succeeded && result.Data.CollectorId == Guid.Empty)
         {
             Collector = Collectors.FirstOrDefault(x => x.EmployeeId == result.Data.CollectorId)!;
             CollectorVillage = SearchVillage;
 
         } else
         {
-            Collector = Collectors.FirstOrDefault(x => x.EmployeeId == 64)!;
+            Collector = Collectors.FirstOrDefault(x => x.EmployeeName == "المحصل الافتراضي")!;
             CollectorVillage = SearchVillage;
             await RemoveFromCOllectorVillageList();
         }

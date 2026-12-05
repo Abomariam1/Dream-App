@@ -1,11 +1,11 @@
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Domain.V1.Entites;
+using Dream.Application.DTOs.V1;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.ReturnSales.Commands.Create;
+namespace Dream.Application.Features.V1.ReturnSales.Commands.Create;
 
 public class ReturnSaleRespons
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public DateTime OrderDate { get; set; }
     public decimal TotalPrice { get; set; }
     public decimal TotalDiscount { get; set; }
@@ -13,10 +13,10 @@ public class ReturnSaleRespons
     public decimal TotalRemaining { get; set; } // اجمالي المتبقي
     public int InvoiceType { get; set; } // Cash || Installment
     public string ResonForReturn { get; set; } = string.Empty;
-    public int ContractId { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid ContractId { get; set; }
+    public Guid EmployeeId { get; set; }
     public List<OrderDetailsDto>? OrderDetails { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 
     public static explicit operator ReturnSaleRespons(ReturnSaleOrder v)
     {

@@ -14,7 +14,7 @@
       ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
       ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-      FontSize="16"
+      FontSize="14"
       x:Name="sale">
 
     <i:Interaction.Triggers>
@@ -32,10 +32,10 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="3*"/>
                 <RowDefinition Height="3*"/>
-                <RowDefinition Height="2*"/>
                 <RowDefinition Height="3*"/>
-                <RowDefinition Height="2*"/>
+                <RowDefinition Height="3*"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
             <Border Grid.Row="0" BorderBrush="AliceBlue" BorderThickness="1"
@@ -51,7 +51,7 @@
                                 VerticalAlignment="Center" HorizontalAlignment="Stretch"
                                 Margin="10 0" >
                         <CheckBox x:Name="chkCust" Content="عميل جديد"
-                                  FontSize="20" IsChecked="{Binding ViewModel.IsNewCustomer,FallbackValue=true}">
+                                  FontSize="16" IsChecked="{Binding ViewModel.IsNewCustomer,FallbackValue=true}">
                         </CheckBox>
                     </StackPanel>
 
@@ -71,16 +71,16 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0" >
-                                <TextBlock Text="اسم العميل" Margin="5" FontSize="16"/>
+                                <TextBlock Text="اسم العميل" Margin="5"/>
                                 <ui:TextBox Text="{Binding ViewModel.CustomerName}"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
-                                <TextBlock Text="رقم التليفون 1" Margin="5" FontSize="16"/>
+                                <TextBlock Text="رقم التليفون 1" Margin="5" />
                                 <ui:TextBox Text="{Binding ViewModel.PhoneNumber1}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
-                                <TextBlock Text=" رقم التليفون 2" Margin="5" FontSize="16"/>
+                                <TextBlock Text=" رقم التليفون 2" Margin="5" />
                                 <ui:TextBox Text="{Binding ViewModel.PhoneNumber2}"/>
                             </StackPanel>
 
@@ -108,8 +108,8 @@
                             </StackPanel>
                             <StackPanel Grid.Column="2" Grid.ColumnSpan="2"
                                 VerticalAlignment="Center" Margin="10 0">
-                                <TextBlock Text="ملاحظات" Margin="5" FontSize="16"/>
-                                <ui:TextBox FontSize="16" Text="{Binding ViewModel.Notes}"/>
+                                <TextBlock Text="ملاحظات" Margin="5"/>
+                                <ui:TextBox Text="{Binding ViewModel.Notes}"/>
                             </StackPanel>
 
                         </Grid>
@@ -121,7 +121,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel  Grid.Column="0" 
                                 VerticalAlignment="Center" Margin="10 0">
-                                <TextBlock Text="المحافظة" Margin="5" FontSize="16"/>
+                                <TextBlock Text="المحافظة" Margin="5" />
                                 <ComboBox x:Name="govCBo" ItemsSource="{Binding ViewModel.GovernorateList}"
                                   DisplayMemberPath="ArabicName"
                                   SelectedItem="{Binding ViewModel.Governorate}"
@@ -135,7 +135,7 @@
                                 </ComboBox>
                             </StackPanel>
                             <StackPanel  Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
-                                <TextBlock Text="المركز" Margin="5" FontSize="16"/>
+                                <TextBlock Text="المركز" Margin="5" />
                                 <ComboBox x:Name="cityCBo"
                                           ItemsSource="{Binding ViewModel.CityList}"
                                           DisplayMemberPath="ArabicName"
@@ -151,7 +151,7 @@
                             </StackPanel>
                             <StackPanel Grid.Column="2"
                                 VerticalAlignment="Center" Margin="10 0">
-                                <TextBlock Text="المدينة / القرية" Margin="5" FontSize="16"/>
+                                <TextBlock Text="المدينة / القرية" Margin="5"/>
                                 <ui:AutoSuggestBox x:Name="villageBox"
                                                    OriginalItemsSource="{Binding ViewModel.VillageList}"
                                                    DisplayMemberPath="ArabicName"
@@ -182,7 +182,7 @@
                         </Grid.Style>
 
                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0" >
-                            <TextBlock Text="اسم العميل" Margin="5" FontSize="16" />
+                            <TextBlock Text="اسم العميل" Margin="5" />
                             <ui:AutoSuggestBox x:Name="oldCustomerBox" OriginalItemsSource="{Binding ViewModel.SearchCustomerList}"
                                                DisplayMemberPath="CustomerName"
                                                IsTextSearchCaseSensitive="False"
@@ -216,16 +216,16 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="التاريخ" Margin="5" FontSize="16"/>
-                        <DatePicker Name="salDateDP" FontSize="16"
+                        <TextBlock Text="التاريخ" Margin="5" />
+                        <DatePicker Name="salDateDP"
                                     DisplayDate="{x:Static sys:DateTime.Today}"
                                     SelectedDate="{Binding ViewModel.OrderDate}"
                                     TabIndex="11"
                                     />
                     </StackPanel>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="نوع العملية" Margin="5" FontSize="16"/>
-                        <ComboBox Name="invoiceTypeCB" SelectedIndex="{Binding ViewModel.InvoceType,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" FontSize="16">
+                        <TextBlock Text="نوع العملية" Margin="5" />
+                        <ComboBox Name="invoiceTypeCB" SelectedIndex="{Binding ViewModel.InvoceType,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" >
                             <ComboBoxItem Content="كاش" />
                             <ComboBoxItem Content="اجل"/>
                             <i:Interaction.Triggers>
@@ -237,7 +237,7 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="مسؤول المبيعات" Margin="5" FontSize="16"/>
+                        <TextBlock Text="مسؤول المبيعات" Margin="5"/>
                         <ComboBox ItemsSource="{Binding ViewModel.Employees,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                   DisplayMemberPath="EmployeeName"
                                   SelectedItem="{Binding ViewModel.Employee,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
@@ -270,15 +270,14 @@
                         </ui:ListView>
                     </StackPanel>
                     <StackPanel Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="قيمة القسط" Margin="5" FontSize="16"/>
+                        <TextBlock Text="قيمة القسط" Margin="5" />
                         <ui:NumberBox x:Name="installmentValue"
                                       Text="{Binding ViewModel.InstallmentValue}"
                                       Value="{Binding ViewModel.InstallmentValue}"
-                                      IsEnabled="False"
                                       LostFocus="installmentValue_LostFocus"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Grid.Row="1" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="عدد الاقساط بالشهر" Margin="5" FontSize="16"/>
+                        <TextBlock Text="عدد الاقساط بالشهر" Margin="5" />
                         <ui:NumberBox x:Name="InstallCountBox"
                                       Text="{Binding ViewModel.NumOfInstallmentByMonths}"
                                       Value="{Binding ViewModel.NumOfInstallmentByMonths}"
@@ -287,7 +286,7 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" Grid.Row="1" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="تاريخ انتهاء الاقساط" Margin="5" FontSize="16"/>
+                        <TextBlock Text="تاريخ انتهاء الاقساط" Margin="5" />
                         <DatePicker x:Name="InstallEndDP" DisplayDate="{x:Static sys:DateTime.Today}"
                                     SelectedDate="{Binding ViewModel.EndOfInstallmentDate}"/>
                     </StackPanel>
@@ -296,7 +295,6 @@
                         <TextBlock x:Name="retuned"
                                    Text="مرتجع"
                                    Margin="5"
-                                   FontSize="16"
                                    Foreground="OrangeRed"
                                    Visibility="{Binding ViewModel.IsReturned,Converter={StaticResource BooleanToVisibilityConverter}}"/>
                     </StackPanel>
@@ -320,15 +318,15 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="10 0" >
-                        <TextBlock Text="اسم الصنف" Margin="5" FontSize="14"/>
-                        <ComboBox ItemsSource="{Binding ViewModel.Items,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
-                                  DisplayMemberPath="ItemName"
+                        <TextBlock Text="اسم الصنف" Margin="5" />
+                        <ComboBox ItemsSource="{Binding ViewModel.Products,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                  DisplayMemberPath="ProductName"
                                   MinWidth="170"
-                                  SelectedItem="{Binding ViewModel.Item,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                                  SelectedItem="{Binding ViewModel.Product,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="الكمية" Margin="5" FontSize="16"/>
+                        <TextBlock Text="الكمية" Margin="5"/>
                         <ui:NumberBox FontSize="14" 
                                       Value="{Binding ViewModel.Quantity,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                       Text="{Binding ViewModel.Quantity}"
@@ -339,14 +337,14 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="السعر" Margin="5" FontSize="16"/>
+                        <TextBlock Text="السعر" Margin="5" />
                         <ui:NumberBox FontSize="14"
                                       Text="{Binding ViewModel.Price}"
                                       PlaceholderText="ادخل السعر"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="خصم" Margin="5" FontSize="16"/>
+                        <TextBlock Text="خصم" Margin="5"/>
                         <ui:NumberBox FontSize="14"
                                       Text="{Binding ViewModel.Discount}"
                                       Value="{Binding ViewModel.Discount}"
@@ -354,15 +352,15 @@
                     </StackPanel>
                     
                     <StackPanel Grid.Column="4" VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="مقدم" Margin="5" FontSize="16"/>
+                        <TextBlock Text="مقدم" Margin="5" />
                         <ui:NumberBox FontSize="14"
                                       Text="{Binding ViewModel.Payed}"
                                       Value="{Binding ViewModel.Payed}"
                                       />
                     </StackPanel>
                     <StackPanel Grid.Column="5" VerticalAlignment="Center" Margin="10 0 0 0">
-                        <TextBlock Text="اجمالي" Margin="5" FontSize="16"/>
-                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.Total,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}"
+                        <TextBlock Text="اجمالي" Margin="5" />
+                        <ui:TextBlock  Text="{Binding ViewModel.Total,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}"
                                               IsEnabled="False"/>
                     </StackPanel>
 
@@ -392,7 +390,7 @@
                                  
                                  >
                         <ui:DataGrid.Columns>
-                            <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ItemName}"
+                            <DataGridTextColumn Header="اسم الصنف" Binding="{Binding ProductName}"
                                             Width="1.5*" />
                             <DataGridTextColumn Header="الكمية" Binding="{Binding Quantity}"
                                             Width="*" />
@@ -437,14 +435,13 @@
                 <DockPanel HorizontalAlignment="Stretch" VerticalAlignment="Center">
 
                     <StackPanel VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="اجمالى المبلغ" Margin="5" FontSize="16"/>
-                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.TotalPrice,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="اجمالى المبلغ" Margin="5" />
+                        <ui:TextBlock  Text="{Binding ViewModel.TotalPrice,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
                     </StackPanel>
 
                     <StackPanel VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="اجمالى الخصم" Margin="5" FontSize="16"/>
-                        <ui:NumberBox FontSize="16"
-                                      Value="{Binding ViewModel.TotalDiscount}"
+                        <TextBlock Text="اجمالى الخصم" Margin="5" />
+                        <ui:NumberBox Value="{Binding ViewModel.TotalDiscount}"
                                       IsEnabled="True" 
                                       x:Name="totalDiscount"
                                       Text="{Binding ViewModel.TotalDiscount,StringFormat={}{0:0.00}}">
@@ -457,28 +454,11 @@
                     </StackPanel>
 
                     <StackPanel VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="صافى المبلغ" Margin="5" FontSize="16"/>
-                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.NetPrice,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="صافى المبلغ" Margin="5"/>
+                        <ui:TextBlock Text="{Binding ViewModel.NetPrice,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
                     </StackPanel>
 
-                    <!--<StackPanel VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="المدفوع" Margin="5" FontSize="16"/>
-                        <ui:NumberBox x:Name="totalPayed" FontSize="16"
-                                      Text="{Binding ViewModel.TotalPayed,StringFormat={}{0:0.00}}"
-                                      Value="{Binding ViewModel.TotalPayed}"
-                                      IsEnabled="True">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="TextChanged" SourceName="totalPayed">
-                                    <i:InvokeCommandAction Command="{Binding ViewModel.TotalPayedChangedCommand}"/>
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </ui:NumberBox>
-                    </StackPanel>-->
 
-                    <!--<StackPanel VerticalAlignment="Center" Margin="10 0">
-                        <TextBlock Text="الباقي" Margin="5" FontSize="16"/>
-                        <ui:TextBlock FontSize="16" Text="{Binding ViewModel.TotalRemaining,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
-                    </StackPanel>-->
                     <StackPanel Orientation="Horizontal"
                                 DockPanel.Dock="Right" 
                                 HorizontalAlignment="Right">
@@ -573,8 +553,7 @@
                         BorderBrush="Bisque"
                         BorderThickness="1"
                         CornerRadius="10">
-                    <TextBlock Margin="5 10" 
-                               FontSize="16">
+                    <TextBlock Margin="5 10" >
                     
                         <Run Text=": القرية او المدينة " />
                         

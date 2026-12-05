@@ -1,40 +1,37 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CustomerInstallments.Queries;
+namespace Dream.Application.Features.V1.CustomerInstallments.Queries;
 
-public record InstallmentCollectorDelayedQuery(int CollectorId) : IRequest<Result<List<InstallmentCollectorDelayQuery>>>;
+public record InstallmentCollectorDelayedQuery(Guid CollectorId) : IRequest<Result<List<InstallmentCollectorDelayQuery>>>;
 
 internal class InstallmentCollectorDelayedQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<InstallmentCollectorDelayedQuery, Result<List<InstallmentCollectorDelayQuery>>>
 {
     public async Task<Result<List<InstallmentCollectorDelayQuery>>> Handle(InstallmentCollectorDelayedQuery request, CancellationToken cancellationToken)
     {
         var curent = DateTime.Today;
-        var delayedDate = new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 23);
 
-        var collectorVillages = unitOfWork.Repository<CollectorVillage>().Entities
-            .Where(x => x.CollectorId == request.CollectorId);
-
-        var firstOfMonth = new DateTime(curent.Year, curent.Month, 1);
+        var delayedDate = curent.Day switch
+        {
+            <= 17 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 10),
+            _ => new DateTime(curent.Year, curent.Month, 10)
+        };
 
         var delayed = await (unitOfWork.Repository<CustomerInstallment>().Entities
             .AsNoTracking()
-            .Include(x => x.Installments)
+            .Include(x => x.ProductInstallments)
             .Include(c => c.Customer)
-            .Join(collectorVillages,
+            .Where(x => x.Balance > 0m)
+            .Where(x => x.LastPayment < delayedDate)
+            .Join(unitOfWork.Repository<CollectorVillage>().Entities
+            .Where(x => x.CollectorId == request.CollectorId),
                   inst => inst.Customer!.VillageId,
                   cv => cv.VillageId,
                   (inst, cv) => new { inst, cv }))
-            .Where(x => x.inst.Balance > 0m)
-            .Where(x => (int)x.inst.InstalmentValue > (int)x.inst.Installments!.Where(x => x.PayedOn >= firstOfMonth)
-            .Sum(x => x.Value) ||
-            x.inst.LastPayment < delayedDate)
-
-
             .Select(x => new InstallmentCollectorDelayQuery
             {
                 CustomerInstallmentsId = x.inst.Id,
@@ -44,9 +41,9 @@ internal class InstallmentCollectorDelayedQueryHandler(IUnitOfWork unitOfWork) :
                 Address = $"{x.inst.Customer.Address1}",
                 Balance = x.inst.Balance,
                 InstalmentValue = x.inst.InstalmentValue,
-                Payed = x.inst.Installments == null
+                Payed = x.inst.ProductInstallments == null
                     ? 0m
-                    : x.inst.Installments.Where(p => p.PayedOn >= firstOfMonth).Sum(p => p.Value),
+                    : x.inst.ProductInstallments.Where(p => p.PayedOn < delayedDate).Sum(p => p.Installments.Sum(i => i.Value)),
                 LastPayment = x.inst.LastPayment,
                 VillageId = x.cv.VillageId,
                 VillageName = x.cv.Village!.ArabicName,

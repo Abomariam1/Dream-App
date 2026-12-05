@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.Pivots;
+﻿namespace Dream.Application.DTOs.V1.Pivots;
 public class RepreItem
 {
     public string Represintative { get; set; } = string.Empty;

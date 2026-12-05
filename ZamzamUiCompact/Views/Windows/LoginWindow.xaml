@@ -56,7 +56,7 @@
         </ui:TitleBar>
 
         <ui:Image Grid.Column="1" Grid.Row="1"
-                  Source="/Assets/zamzamlogo.png"/>
+                  Source="/Assets/dreamLogo.png"/>
         
         <StackPanel Grid.Column="1" Grid.Row="2" Margin="0 30">
             

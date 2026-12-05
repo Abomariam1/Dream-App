@@ -1,13 +1,13 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Dream.Application.Security;
+using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Common.Interfaces;
+using Dream.Domain.V1.Entites;
+using Dream.EF.Configurations.Common;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-using Zamzam.Application.Security;
-using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Common.Interfaces;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Context;
+namespace Dream.EF.Context;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options,
     IDomainEventDispatcher dispatcher) : IdentityDbContext<ApplicationUser>(options)
@@ -20,7 +20,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<Department> Departments => Set<Department>();
     public DbSet<Employee> Employees => Set<Employee>();
-    public DbSet<Item> Items => Set<Item>();
+    public DbSet<Product> Products => Set<Product>();
     public DbSet<Installment> Installments => Set<Installment>();
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<Order> Orders => Set<Order>();
@@ -36,7 +36,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Candle> Candles => Set<Candle>();
     public DbSet<CustomerMaintenance> CustomerMaintenances => Set<CustomerMaintenance>();
     public DbSet<MaintenanceDetail> MaintenanceDetails => Set<MaintenanceDetail>();
-    public DbSet<ItemCategory> ItemCategories => Set<ItemCategory>();
+    public DbSet<ProductCategory> ProductCategories => Set<ProductCategory>();
     public DbSet<FilterCandle> FilterCandels => Set<FilterCandle>();
     public DbSet<SalesTeam> SalesTeams => Set<SalesTeam>();
     public DbSet<CustomerProplem> CustomerProplems => Set<CustomerProplem>();

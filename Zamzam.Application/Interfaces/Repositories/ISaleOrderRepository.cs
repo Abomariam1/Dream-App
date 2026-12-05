@@ -1,6 +1,6 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Interfaces.Repositories;
+namespace Dream.Application.Interfaces.Repositories;
 
 public interface ISaleOrderRepository : IGenericRepository<SaleOrder>
 {

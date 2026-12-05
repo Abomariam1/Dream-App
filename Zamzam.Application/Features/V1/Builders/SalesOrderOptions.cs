@@ -1,8 +1,9 @@
-﻿using Zamzam.Application.DTOs.V1;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
 
-namespace Zamzam.Application.Features.V1.Builders;
+namespace Dream.Application.Features.V1.Builders;
+
 public class SalesOrderOptions
 {
     public Customer Customer { get; set; } = new();
@@ -15,10 +16,10 @@ public class SalesOrderOptions
     public decimal InstallmentValue { get; set; }
     public int InstallmentPeriodInMonths { get; set; }
     public DateTime EndOfInstallmentDate { get; set; }
-    public int[]? SalesTeam { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid[]? SalesTeam { get; set; }
+    public Guid EmployeeId { get; set; }
     public ICollection<OrderDetailsDto>? OrderDetails { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
     public DateTime? CreatedDate { get; set; }
 
 }

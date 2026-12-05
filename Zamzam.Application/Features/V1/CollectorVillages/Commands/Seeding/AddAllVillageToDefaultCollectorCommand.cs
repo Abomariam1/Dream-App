@@ -1,18 +1,18 @@
-﻿using MediatR;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Commands.Seeding;
+namespace Dream.Application.Features.V1.CollectorVillages.Commands.Seeding;
 
-public record AddAllVillageToDefaultCollectorCommand : IRequest<Result<int>>;
+public record AddAllVillageToDefaultCollectorCommand(Guid CreatedBy) : IRequest<Result<int>>;
 
 internal class AddAllVillageToDefaultCollectorCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<AddAllVillageToDefaultCollectorCommand, Result<int>>
 {
     public async Task<Result<int>> Handle(AddAllVillageToDefaultCollectorCommand request, CancellationToken cancellationToken)
     {
-        List<int>? villages = await unitOfWork.Repository<Village>().Entities
+        List<Guid>? villages = await unitOfWork.Repository<Village>().Entities
             .Where(x => !x.IsDeleted)
             .Select(e => e.Id).ToListAsync(cancellationToken: cancellationToken);
         if(villages.Count != 0)
@@ -21,9 +21,9 @@ internal class AddAllVillageToDefaultCollectorCommandHandler(IUnitOfWork unitOfW
             {
                 CollectorVillage collectorVillage = new()
                 {
-                    CollectorId = 64,
+                    CollectorId = Guid.Parse("64"),
                     VillageId = village,
-                    CreatedBy = "Mostafa"
+                    CreatedBy = request.CreatedBy
                 };
                 var added = await unitOfWork.Repository<CollectorVillage>().AddAsync(collectorVillage);
             }

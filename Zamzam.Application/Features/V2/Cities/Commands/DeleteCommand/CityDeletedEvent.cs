@@ -1,7 +1,7 @@
-﻿using Zamzam.Domain.V2.Common;
-using Zamzam.Domain.V2.Entites;
+﻿using Dream.Domain.V2.Common;
+using Dream.Domain.V2.Entites;
 
-namespace Zamzam.Application.Features.V2.Cities.Commands.DeleteCommand;
+namespace Dream.Application.Features.V2.Cities.Commands.DeleteCommand;
 
 public class CityDeletedEvent(City city) : BaseEvent
 {

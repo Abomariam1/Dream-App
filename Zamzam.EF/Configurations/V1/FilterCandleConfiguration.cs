@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.EF.Configurations.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class FilterCandleConfiguration : IEntityTypeConfiguration<FilterCandle>, IV1Configuration
 {
@@ -16,7 +16,7 @@ public class FilterCandleConfiguration : IEntityTypeConfiguration<FilterCandle>,
 
         builder.Property(x => x.FilterType)
             .HasConversion(x => x.ToString(),
-            x => (FilterType)Enum.Parse(typeof(FilterType), x))
+            x => Enum.Parse<FilterType>(x))
             .HasMaxLength(12);
 
         builder.HasOne(x => x.Filter)

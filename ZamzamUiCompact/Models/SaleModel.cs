@@ -1,9 +1,10 @@
 ﻿using ZamzamUiCompact.Models.Customers;
 
 namespace ZamzamUiCompact.Models;
-public class SaleModel: Model
+
+public class SaleModel : Model
 {
-    public int? OrderId { get; set; }
+    public Guid? OrderId { get; set; }
     public CustomerModel? Customer { get; set; }
     public required DateTime OrderDate { get; set; } = DateTime.Now;
     public required decimal TotalPrice { get; set; }
@@ -14,9 +15,9 @@ public class SaleModel: Model
     public decimal InstallmentValue { get; set; } = decimal.Zero;
     public int InstallmentPeriodInMonths { get; set; }
     public DateTime? EndOfInstallmentDate { get; set; } = DateTime.Now.AddMonths(10);
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public List<OrderDetailsModel>? OrderDetails { get; set; }
-    public int[] SalesTeam { get; set; } = [];
-    public string? CreatedBy { get; set; }
+    public Guid[] SalesTeam { get; set; } = [];
+    public Guid? CreatedBy { get; set; }
 
 }

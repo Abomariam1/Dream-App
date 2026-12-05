@@ -1,19 +1,20 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Common;
+using Dream.EF.Context;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.Linq.Expressions;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Common;
-using Zamzam.EF.Context;
 
-namespace Zamzam.EF.Repositories;
+namespace Dream.EF.Repositories;
 
 public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepository<T> where T : BaseAuditableEntity, new()
 {
     public IQueryable<T> Entities => dbContext.Set<T>();
-
+    public DbSet<T> Context => dbContext.Set<T>();
     public async Task<T> AddAsync(T entity)
     {
         EntityEntry<T>? result = await dbContext.Set<T>().AddAsync(entity);
+        var context = dbContext.Set<T>();
         return result.Entity;
     }
 
@@ -26,7 +27,7 @@ public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepo
         return updated;
     }
 
-    public async Task<T> SoftDeleteAsync(int id)
+    public async Task<T> SoftDeleteAsync(Guid id)
     {
         T? exist = await dbContext.Set<T>().FindAsync(id) ?? throw new NullReferenceException("The entity not found");
         exist.IsDeleted = true;
@@ -34,7 +35,7 @@ public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepo
         return updated.Entity;
     }
 
-    public async Task<T> HardDeleteAsync(int id)
+    public async Task<T> HardDeleteAsync(Guid id)
     {
         T? exist = await dbContext.Set<T>().FindAsync(id) ?? throw new NullReferenceException("The entity not found");
         EntityEntry<T>? deleted = dbContext.Set<T>().Remove(exist);
@@ -57,7 +58,7 @@ public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepo
 
     public async Task<List<T>> GetAllAsync() => await Entities.ToListAsync();
 
-    public async Task<T>? GetByIdAsync(int id) => await Entities.FirstOrDefaultAsync(x => x.Id == id);
+    public async Task<T>? GetByIdAsync(Guid id) => await Entities.FirstOrDefaultAsync(x => x.Id == id);
 
     public async Task<T> GetByNameAsync(Expression<Func<T, bool>> criteria)
     {
@@ -96,7 +97,7 @@ public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepo
         return updated;
     }
 
-    public T SoftDelete(int id)
+    public T SoftDelete(Guid id)
     {
         T? exist = dbContext.Set<T>().Find(id) ?? throw new NullReferenceException($"The entity {nameof(T)} not found");
         exist.IsDeleted = true;
@@ -104,7 +105,7 @@ public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepo
         return updated.Entity;
     }
 
-    public T? HardDelete(int id)
+    public T? HardDelete(Guid id)
     {
         T? exist = dbContext.Set<T>().Find(id) ?? throw new NullReferenceException("The entity not found");
         EntityEntry<T>? deleted = dbContext.Set<T>().Remove(exist);
@@ -132,7 +133,7 @@ public class GenericRepository<T>(ApplicationDbContext dbContext) : IGenericRepo
 
     }
 
-    public T? GetById(int id) => Entities.SingleOrDefault(x => x.Id == id);
+    public T? GetById(Guid id) => Entities.SingleOrDefault(x => x.Id == id);
 
     public T? GetByName(Expression<Func<T, bool>> criteria)
     {

@@ -1,14 +1,14 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Customers.Commands.Update;
+namespace Dream.Application.Features.V1.Customers.Commands.Update;
 
 public record UpdateCustomerCommand : IRequest<Result<CustomerDto>>
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
     public string? Phone1 { get; set; } = string.Empty;
     public string? Phone2 { get; set; } = string.Empty;
@@ -18,8 +18,8 @@ public record UpdateCustomerCommand : IRequest<Result<CustomerDto>>
     public string? Notes { get; set; } = string.Empty;
     public bool IsProplem { get; set; } = false;
     public bool IsBlackList { get; set; } = false;
-    public int VillageId { get; set; }
-    public string? UpdatedBy { get; set; } = string.Empty;
+    public Guid VillageId { get; set; }
+    public Guid? UpdatedBy { get; set; } = Guid.Empty;
 }
 internal class UpdateCustomerCommanHandler(IUnitOfWork unitOfWork) : IRequestHandler<UpdateCustomerCommand, Result<CustomerDto>>
 {

@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace Zamzam.Application.Common.Exceptions
+namespace Dream.Application.Common.Exceptions
 {
     public class ApplicationException : Exception
     {

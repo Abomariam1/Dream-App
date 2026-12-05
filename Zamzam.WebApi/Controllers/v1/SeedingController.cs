@@ -1,8 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.Features.V1.Seeding;
+using Dream.Application.Features.V1.Seeding;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 public class SeedingController(IMediator mediator) : ApiControllerBase
 {

@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Pivots;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
-using Zamzam.Application.DTOs.V1.Pivots;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Queries;
+namespace Dream.Application.Features.V1.Sales.Queries;
 
 public record GetSalesRepresintativeItemsPivot(DateTime Date)
     : IRequest<Result<List<SalesRepreItemsObject>>>;
@@ -23,12 +23,12 @@ internal class GetSalesRepresintativeItemsPivotHandlera(IUnitOfWork unitOfWork)
             .Include(e => e.Employee)
             .Where(x => x.OrderDate >=  request.Date.Date && x.OrderType == OrderType.Sell )
             .SelectMany(O => O.OrderDetails,
-            (o,od) => new {od.Item,o.Employee,od.Quantity})
-            .GroupBy(x => new {ItemName= x.Item.Name,EmployeeName = x.Employee.Name })
+            (o,od) => new {od.Product,o.Employee,od.Quantity})
+            .GroupBy(x => new {ItemName= x.Product.Name,EmployeeName = x.Employee.Name })
             .Select(g => new SalesRepreItemsObject
             {
                 RepresintativeItem = g.Key.EmployeeName,
-                ItemName = g.Key.ItemName,
+                ProductName = g.Key.ItemName,
                 GrandQuantity = g.Sum(X => X.Quantity)
             })];
 

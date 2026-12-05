@@ -1,7 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models.Lite;
+
 public class CityLiteModel
 {
-    public int CityId { get; set; }
+    public Guid CityId { get; set; }
     public string CityName { get; set; } = string.Empty;
 
 }

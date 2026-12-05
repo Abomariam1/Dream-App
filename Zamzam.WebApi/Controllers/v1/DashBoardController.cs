@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1.DashBoard;
-using Zamzam.Application.Features.V1.DashBoard;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1.DashBoard;
+using Dream.Application.Features.V1.DashBoard;
+using Dream.Shared;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 public class DashBoardController(ILogger<DashBoardController> logger, IMediator mediator) : ApiControllerBase
 {

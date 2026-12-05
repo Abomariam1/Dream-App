@@ -1,19 +1,19 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.MaintenanceDetails;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.MaintenanceDetails;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.MaintenanceDetails.Commands.Create;
+namespace Dream.Application.Features.V1.MaintenanceDetails.Commands.Create;
 
 public record MaintenanceDetailsCreateCommand : IRequest<Result<MaintenanceDetailDto>>
 {
-    public int MaintenanceId { get; set; }
-    public int CandleId { get; set; }
+    public Guid MaintenanceId { get; set; }
+    public Guid CandleId { get; set; }
     public int Quantity { get; set; }
     public decimal Price { get; set; }
     public DateTime MaintenanceDate { get; set; } = DateTime.Now;
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string? Notes { get; set; }
 
 }
@@ -28,16 +28,12 @@ internal class MaintenanceDetailsCreateCommandHandler(IUnitOfWork unitOfWork) : 
 
         var maintenanceDetail = new MaintenanceDetail
         {
-            EntityId = Guid.CreateVersion7(),
             MaintenanceId = request.MaintenanceId,
-            MaintenanceGuid = maintenance.EntityId,
             CandleId = request.CandleId,
-            CandleGuid = candle.EntityId,
             Quantity = request.Quantity,
             Price = request.Price,
             MaintenanceDate = request.MaintenanceDate,
             EmployeeId = request.EmployeeId,
-            EmployeeGuid = employee.EntityId,
             Notes = request.Notes,
         };
         var result = await unitOfWork.Repository<MaintenanceDetail>().AddAsync(maintenanceDetail);

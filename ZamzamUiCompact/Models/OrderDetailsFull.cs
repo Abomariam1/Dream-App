@@ -1,6 +1,6 @@
 ﻿namespace ZamzamUiCompact.Models;
 public class OrderDetailsFull
 {
-    public ItemModel Item { get; set; } = new();
+    public ProductModel Item { get; set; } = new();
 
 }

@@ -1,19 +1,19 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Suppliers.Commands.Update;
+namespace Dream.Application.Features.V1.Suppliers.Commands.Update;
 
 public record SupplierUpdateCommand : IRequest<Result<SupplierDto>>
 {
-    public int SupplierId { get; set; }
+    public Guid SupplierId { get; set; }
     public string SupplierName { get; set; } = string.Empty;
     public string Phone { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
-    public string UpdatedBy { get; set; } = string.Empty;
+    public Guid UpdatedBy { get; set; } = Guid.Empty;
     public DateTime UpdatedOn { get; set; }
 }
 internal class SupplierUpdateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SupplierUpdateCommand, Result<SupplierDto>>

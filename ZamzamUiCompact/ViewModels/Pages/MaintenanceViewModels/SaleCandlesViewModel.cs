@@ -4,7 +4,8 @@ using ZamzamUiCompact.Models.Lite;
 using ZamzamUiCompact.Models.Maintenances;
 
 namespace ZamzamUiCompact.ViewModels.Pages.MaintenanceViewModels;
-public partial class SaleCandlesViewModel(IUnitOfWork unitOfWork): BaseValidator
+
+public partial class SaleCandlesViewModel(IUnitOfWork unitOfWork) : BaseValidator
 {
     private readonly string candleController = "Candle";
     private readonly string maintenanceController = "Maintenance";
@@ -50,7 +51,7 @@ public partial class SaleCandlesViewModel(IUnitOfWork unitOfWork): BaseValidator
     [RelayCommand]
     public async Task GetCustomers()
     {
-        if(Village is null || Village.VillageId == 0) return;
+        if(Village is null || Village.VillageId == Guid.Empty) return;
         var result = await unitOfWork.Service<CustomerLiteModel>()
             .GetAllAsync($"{maintenanceController}/custmers/{Village.VillageId}");
         if(result.Succeeded)
@@ -60,7 +61,7 @@ public partial class SaleCandlesViewModel(IUnitOfWork unitOfWork): BaseValidator
     [RelayCommand]
     public async Task GetItems()
     {
-        if(Customer is null || Customer.CustomerId == 0) return;
+        if(Customer is null || Customer.CustomerId == Guid.Empty) return;
 
         var result = await unitOfWork.Service<MaintenanceItemModel>()
             .GetAllAsync($"{maintenanceController}/items/{Customer.CustomerId}");

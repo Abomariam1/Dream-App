@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage;
 using System.Data;
-using Zamzam.Domain.V1.Common;
+using Dream.Domain.V1.Common;
 
-namespace Zamzam.Application.Interfaces.Repositories;
+namespace Dream.Application.Interfaces.Repositories;
 
 public interface IUnitOfWork
 {

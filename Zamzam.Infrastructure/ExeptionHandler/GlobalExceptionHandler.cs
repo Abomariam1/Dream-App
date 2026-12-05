@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System.Net;
 using System.Text.Json;
-using Zamzam.Shared;
+using Dream.Shared;
 
-namespace Zamzam.Infrastructure.ExeptionHandler;
+namespace Dream.Infrastructure.ExeptionHandler;
 
 public class GlobalExceptionHandler: IExceptionHandler
 {

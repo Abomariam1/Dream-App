@@ -1,15 +1,16 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Lite;
+using Dream.Application.Features.V1.Employees.Commands.Create;
+using Dream.Application.Features.V1.Employees.Commands.Delete;
+using Dream.Application.Features.V1.Employees.Commands.Update;
+using Dream.Application.Features.V1.Employees.Queries;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Lite;
-using Zamzam.Application.Features.V1.Employees.Commands.Create;
-using Zamzam.Application.Features.V1.Employees.Commands.Delete;
-using Zamzam.Application.Features.V1.Employees.Commands.Update;
-using Zamzam.Application.Features.V1.Employees.Queries;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class EmployeeController(IMediator mediator) : ApiControllerBase
@@ -21,7 +22,8 @@ public class EmployeeController(IMediator mediator) : ApiControllerBase
         {
             return await Result<EmployeeDTO>.FailureAsync("Not valid command");
         }
-        command.CreatedBy = HttpContext.User.Identity!.Name;
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.CreatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
     }
 
@@ -32,16 +34,17 @@ public class EmployeeController(IMediator mediator) : ApiControllerBase
         {
             return await Result<EmployeeDTO>.FailureAsync(new EmployeeDTO(), "Not valid command");
         }
-        command.UpdatedBy = HttpContext.User.Identity!.Name;
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.UpdatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
     }
 
     [HttpDelete("{id}")]
-    public async Task<Result<int>> Delete(int id)
+    public async Task<Result<Guid>> Delete(Guid id)
     {
         if(!ModelState.IsValid)
         {
-            return await Result<int>.FailureAsync(0, "Not valid command");
+            return await Result<Guid>.FailureAsync(Guid.Empty, "Not valid command");
         }
         var command = new EmployeeDeleteCommand(id);
         return await mediator.Send(command);

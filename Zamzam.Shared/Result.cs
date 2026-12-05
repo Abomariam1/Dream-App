@@ -1,6 +1,6 @@
-﻿using Zamzam.Shared.Interfaces;
+﻿using Dream.Shared.Interfaces;
 
-namespace Zamzam.Shared;
+namespace Dream.Shared;
 
 public class Result<T> : IResult<T>
 {

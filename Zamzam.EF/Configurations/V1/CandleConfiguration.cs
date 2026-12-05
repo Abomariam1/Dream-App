@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.EF.Configurations.Common;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1;
+namespace Dream.EF.Configurations.V1;
 
 public class CandleConfiguration : IEntityTypeConfiguration<Candle>, IV1Configuration
 {

@@ -1,12 +1,11 @@
-﻿using Microsoft.Win32;
-using OfficeOpenXml;
-using OfficeOpenXml.Style;
+﻿using OfficeOpenXml;
 using System.Data;
 using ZamzamUiCompact.Models.Lite;
 using ZamzamUiCompact.Models.Pivots;
 
 namespace ZamzamUiCompact.ViewModels.Pages.Queries;
-public partial class CollectorItemsPivotViewModel(IUnitOfWork unitOfWork): BaseValidator
+
+public partial class CollectorItemsPivotViewModel(IUnitOfWork unitOfWork) : BaseValidator
 {
     private const string collectorController = "CollectorVillage";
     const string employeeController = "Employee";
@@ -41,13 +40,13 @@ public partial class CollectorItemsPivotViewModel(IUnitOfWork unitOfWork): BaseV
     [RelayCommand]
     public async Task CollectorStatistics()
     {
-        if(Collector is null || Collector.EmployeeId == 0) return;
+        if(Collector is null || Collector.EmployeeId == Guid.Empty) return;
         var result = await unitOfWork.Service<CollectorStatisticModel>().GetPivot($"{collectorController}/GetCollectorStatistics/{Collector.EmployeeId}");
         if(result.Succeeded)
         {
-            CollectorStatistic = new ObservableCollection<CollectorStatisticModel>(result.Data.OrderByDescending(x => x.ItemsCount));
+            CollectorStatistic = new ObservableCollection<CollectorStatisticModel>(result.Data.OrderByDescending(x => x.ProductsCount));
             TotalCollected = CollectorStatistic.Sum(x => x.Collected);
-            ItemsCount = CollectorStatistic.Sum(x => x.ItemsCount);
+            ItemsCount = CollectorStatistic.Sum(x => x.ProductsCount);
         }
     }
 
@@ -73,7 +72,7 @@ public partial class CollectorItemsPivotViewModel(IUnitOfWork unitOfWork): BaseV
             dt.Rows.Add
                 (
                 item.VillageName,
-                item.ItemsCount,
+                item.ProductsCount,
                 (int)item.ToBeCollecting,
                 (int)item.Collected
                 );
@@ -109,7 +108,7 @@ public partial class CollectorItemsPivotViewModel(IUnitOfWork unitOfWork): BaseV
             dt.Rows.Add
                 (
                 item.CollectorName,
-                item.ItemCount,
+                item.ProductsCount,
                 (int)item.TotalValue,
                 (int)item.TotalPayed
                 );

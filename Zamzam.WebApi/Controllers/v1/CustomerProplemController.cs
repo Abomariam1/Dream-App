@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1.Proplems;
-using Zamzam.Application.Features.V1.CustomerProplems.Command.Create;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1.Proplems;
+using Dream.Application.Features.V1.CustomerProplems.Command.Create;
+using Dream.Shared;
 
-namespace Zamzam.WebApi.Controllers.v1
+namespace Dream.WebApi.Controllers.v1
 {
 
     [Authorize]

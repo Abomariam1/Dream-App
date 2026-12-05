@@ -1,13 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.EF.Configurations.Common;
+using Dream.Domain.V1.Entites;
+using Dream.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V1
+namespace Dream.EF.Configurations.V1
 {
-    public class ItemEntityConfiguration : IEntityTypeConfiguration<Item>, IV1Configuration
+    public class ItemEntityConfiguration : IEntityTypeConfiguration<Product>, IV1Configuration
     {
-        public void Configure(EntityTypeBuilder<Item> builder)
+        public void Configure(EntityTypeBuilder<Product> builder)
         {
             builder.HasKey(x => x.Id);
 
@@ -33,7 +33,7 @@ namespace Zamzam.EF.Configurations.V1
             builder.Property(b => b.Balance)
                 .HasDefaultValue(0);
 
-            builder.HasOne(x => x.ItemCategory)
+            builder.HasOne(x => x.ProductCategory)
                 .WithMany(x => x.Items)
                 .HasPrincipalKey(x => x.Id)
                 .OnDelete(DeleteBehavior.Restrict);

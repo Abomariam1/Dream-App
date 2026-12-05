@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Queries;
+namespace Dream.Application.Features.V1.CollectorVillages.Queries;
 
-public record CollectorCustomersDistributionQuert(int CollectorId) : IRequest<Result<List<CollectorCustomerDistributionDto>>>;
+public record CollectorCustomersDistributionQuert(Guid CollectorId) : IRequest<Result<List<CollectorCustomerDistributionDto>>>;
 
 public class CollectorCustomersDistributionQuertHandler(IUnitOfWork unitOfWork) : IRequestHandler<CollectorCustomersDistributionQuert, Result<List<CollectorCustomerDistributionDto>>>
 {

@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Zamzam.Application.Common.Mappings;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Application.Security;
-using Zamzam.Shared;
+using Dream.Application.Common.Mappings;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Application.Security;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.LogIn.Commands;
+namespace Dream.Application.Features.V1.LogIn.Commands;
 
 public record LogInMemberCommand : IRequest<Result<AuthResult>>, IMapFrom<IdentityUser>
 {

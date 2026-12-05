@@ -8,7 +8,7 @@ public partial class StartUpWindowViewModel(
     IOptionsMonitor<ClientUser> user,
     IContentDialogService dialogService,
     IServiceProvider provider,
-    ILogger<StartUpWindowViewModel> logger): ObservableObject, IWindowEvent
+    ILogger<StartUpWindowViewModel> logger) : ObservableObject, IWindowEvent
 {
     private const string account = "Account/getuser";
     private DispatcherTimer _timer = new()
@@ -41,8 +41,7 @@ public partial class StartUpWindowViewModel(
                         CloseWindow();
                         logger.LogInformation("the user {user} Is active", user.CurrentValue.UserName);
                         return;
-                    }
-                    else
+                    } else
                     {
                         ContentDialogResult dialog = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
                         {
@@ -55,30 +54,31 @@ public partial class StartUpWindowViewModel(
                         Application.Current.Shutdown();
                     }
                 }
-            }
-            catch(Exception e)
+            } catch(Exception e)
             {
                 logger.LogError("Error in start up => {err}", e.Message);
             }
-        }
-        LoginWindow? window = provider.GetRequiredService<LoginWindow>();
-        if(window != null)
+        } else
         {
-            window.Show();
-            CloseWindow();
-        }
-        else
-        {
-            ContentDialogResult dialog = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
+            LoginWindow? window = provider.GetRequiredService<LoginWindow>();
+            if(window != null)
             {
-                Content = "هناك خطاء ما برجاء الاتصال بالمبروج",
-                Title = "خطاء",
-                CloseButtonText = "اغلاق",
-            });
-            logger.LogError("An error with Activation LogIn window with the user {user} Is active", user.CurrentValue.UserName);
+                window.Show();
+                CloseWindow();
+            } else
+            {
+                ContentDialogResult dialog = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
+                {
+                    Content = "هناك خطاء ما، برجاء الاتصال بالمبرمج",
+                    Title = "خطاء",
+                    CloseButtonText = "اغلاق",
+                });
+                logger.LogError("An error with Activation LogIn window with the user {user} Is active", user.CurrentValue.UserName);
 
-            Application.Current.Shutdown();
+                Application.Current.Shutdown();
+            }
         }
+
     }
 
     private void Timer_Tick(object? sender, EventArgs e)

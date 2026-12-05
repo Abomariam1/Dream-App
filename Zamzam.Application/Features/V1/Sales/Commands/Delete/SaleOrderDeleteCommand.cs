@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Delete
+namespace Dream.Application.Features.V1.Sales.Commands.Delete
 {
-    public record SaleOrderDeleteCommand(int OrderId) : IRequest<Result<int>>;
+    public record SaleOrderDeleteCommand(Guid OrderId) : IRequest<Result<int>>;
     internal class SaleOrderDeleteCommandhandler(IUnitOfWork unitOfWork) : IRequestHandler<SaleOrderDeleteCommand, Result<int>>
     {
         public async Task<Result<int>> Handle(SaleOrderDeleteCommand request, CancellationToken cancellationToken)
@@ -41,7 +41,7 @@ namespace Zamzam.Application.Features.V1.Sales.Commands.Delete
         {
             foreach(OrderDetail saleOrder in order.OrderDetails)
             {
-                Item? item = await unitOfWork.Repository<Item>().GetByIdAsync(saleOrder.ItemId);
+                Product? item = await unitOfWork.Repository<Product>().GetByIdAsync(saleOrder.ProductId);
                 item.Balance += saleOrder.Quantity;
                 saleOrder.IsDeleted = true;
             }

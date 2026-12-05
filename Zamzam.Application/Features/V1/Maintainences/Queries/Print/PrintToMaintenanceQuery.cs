@@ -1,14 +1,14 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Maintenances;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Maintenances;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Maintainences.Queries.Print;
+namespace Dream.Application.Features.V1.Maintainences.Queries.Print;
 
-public record PrintToMaintenanceQuery(List<int> Villages) : IRequest<Result<List<PrintMaintenanceDto>>>;
+public record PrintToMaintenanceQuery(List<Guid> Villages) : IRequest<Result<List<PrintMaintenanceDto>>>;
 
 internal class PrintToMaintenanceQueryHandler(IUnitOfWork unitOfWork) :
     IRequestHandler<PrintToMaintenanceQuery, Result<List<PrintMaintenanceDto>>>
@@ -52,16 +52,16 @@ internal class PrintToMaintenanceQueryHandler(IUnitOfWork unitOfWork) :
            })];
         } else
         {
-            foreach(int vilage in request.Villages)
+            foreach(Guid vilage in request.Villages)
             {
                 List<PrintMaintenanceDto>? result2 = [.. unitOfWork.Repository<Maintenance>().Entities
                .Include(x => x.Customer)
                .ThenInclude(x => x!.Village)
                .Include(x => x.CustomerMaintenances)
-               .Where(x => x !.Customer !.VillageId == vilage)
+               .Where(x => x.Customer != null && x.Customer.VillageId == vilage)
                .OrderBy(x => x.CustomerId)
-               .SelectMany(x => x !.CustomerMaintenances !.Where(c => c.NextDate.Date <= DateTime.Now.Date)
-               , (main, cust) => new
+               .SelectMany(x => x.CustomerMaintenances != null ? x.CustomerMaintenances.Where(c => c.NextDate.Date <= DateTime.Now.Date) : Enumerable.Empty<CustomerMaintenance>(),
+               (main, cust) => new
                {
                    main.CustomerId,
                    CustomerName = main.Customer != null ? main.Customer.Name : string.Empty,

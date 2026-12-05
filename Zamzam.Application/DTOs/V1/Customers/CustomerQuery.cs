@@ -1,7 +1,8 @@
-﻿namespace Zamzam.Application.DTOs.V1.Customers;
+﻿namespace Dream.Application.DTOs.V1.Customers;
+
 public class CustomerQuery
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public string CustomerName { get; set; } = "عميل افتراضي";
     public string Phone { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
@@ -9,7 +10,7 @@ public class CustomerQuery
     public string Notes { get; set; } = string.Empty;
     public bool? IsProplem { get; set; } = false;
     public bool? IsBlackList { get; set; } = false;
-    public int VillageId { get; set; }
+    public Guid VillageId { get; set; }
     public string VillageName { get; set; } = string.Empty;
 }
 

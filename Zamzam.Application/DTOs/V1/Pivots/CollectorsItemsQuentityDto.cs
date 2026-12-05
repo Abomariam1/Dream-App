@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.Pivots;
+﻿namespace Dream.Application.DTOs.V1.Pivots;
 public class CollectorsItemsQuentityDto
 {
     //public string roductName { get; set; } = string.Empty;

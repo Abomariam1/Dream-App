@@ -1,15 +1,15 @@
-﻿using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Application.DTOs.V1.Candles;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
 
-namespace Zamzam.Application.DTOs.V1.FilterCandleF;
-public class FilterCandleDto: DtoBase
+namespace Dream.Application.DTOs.V1.FilterCandleF;
+
+public class FilterCandleDto : DtoBase
 {
-    public int FilterId { get; set; }
-    public int CandleId { get; set; }
+    public Guid FilterId { get; set; }
+    public Guid CandleId { get; set; }
     public FilterType FilterType { get; set; }
-    public ItemDTO? Filter { get; set; }
+    public ProductDTO? Filter { get; set; }
     public CandleDto? Candle { get; set; }
 
     public static explicit operator FilterCandleDto(FilterCandle v) => v != null ? new FilterCandleDto
@@ -18,7 +18,7 @@ public class FilterCandleDto: DtoBase
         FilterType = v.FilterType,
         FilterId = v.FilterId,
         Candle = v.Candle != null ? (CandleDto)v.Candle : new CandleDto(),
-        Filter = v.Filter != null ? (ItemDTO)v.Filter : new ItemDTO(),
+        Filter = v.Filter != null ? (ProductDTO)v.Filter : new ProductDTO(),
     } :
         new FilterCandleDto();
 }

@@ -52,7 +52,7 @@ public partial class CityViewModel(IUnitOfWork unitOfWork, IContentDialogService
     public async Task GetCities()
     {
 
-        if(Governorate == null || Governorate.GovernorateId == 0) return;
+        if(Governorate == null || Governorate.GovernorateId == Guid.Empty) return;
 
         var cities = await unitOfWork.Service<CityModel>().GetAllAsync($"{cityController}/GetAllByGovernoreteId/{Governorate.GovernorateId}");
         if(cities.Succeeded)
@@ -122,12 +122,12 @@ public partial class CityViewModel(IUnitOfWork unitOfWork, IContentDialogService
             return;
         }
 
-        if(City is null || City.CityId == 0)
+        if(City is null || City.CityId == Guid.Empty)
         {
             Message = "يجب اختيار منطقة للتعديل";
             return;
         }
-        if(City == null || City.CityId == 0) return;
+        if(City == null || City.CityId == Guid.Empty) return;
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
         {
@@ -175,7 +175,7 @@ public partial class CityViewModel(IUnitOfWork unitOfWork, IContentDialogService
             Validate(Message, "Error", InfoBarSeverity.Error);
             return;
         }
-        if(City is null || City.CityId == 0) return;
+        if(City is null || City.CityId == Guid.Empty) return;
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
         {

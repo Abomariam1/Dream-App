@@ -45,9 +45,9 @@
                              >
                     <ui:DataGrid.Columns>
                         <DataGridTextColumn Header="المحصل" Binding="{Binding EmployeeName}"/>
-                        <DataGridTextColumn Header="عدد الاجهزة المضافة" Binding="{Binding AddedItemsCount}"/>
-                        <DataGridTextColumn Header="قيمة الاجهزة المضافة" Binding="{Binding AddedItemsInstallmentValue}"/>
-                        <DataGridTextColumn Header="قيمة الاجهزة المنتهية" Binding="{Binding FinishedItemsInstallmentValue}"/>
+                        <DataGridTextColumn Header="عدد الاجهزة المضافة" Binding="{Binding AddedProductsCount}"/>
+                        <DataGridTextColumn Header="قيمة الاجهزة المضافة" Binding="{Binding AddedProductsInstallmentValue}"/>
+                        <DataGridTextColumn Header="قيمة الاجهزة المنتهية" Binding="{Binding FinishedProductsInstallmentValue}"/>
                     </ui:DataGrid.Columns>
                 </ui:DataGrid>
 

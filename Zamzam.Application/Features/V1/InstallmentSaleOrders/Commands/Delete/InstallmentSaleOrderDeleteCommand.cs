@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Delete;
+namespace Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Delete;
 
-public record InstallmentSaleOrderDeleteCommand(int Id) : IRequest<Result<int>>;
+public record InstallmentSaleOrderDeleteCommand(Guid Id) : IRequest<Result<int>>;
 
 internal class InstallmentSaleOrderDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<InstallmentSaleOrderDeleteCommand, Result<int>>
 {
@@ -24,7 +24,7 @@ internal class InstallmentSaleOrderDeleteCommandHandler(IUnitOfWork unitOfWork) 
             OrderDetail detail = new()
             {
                 OrderId = order.OrderId!,
-                ItemId = order.ItemId,
+                ProductId = order.ProductId,
                 Quantity = order.Quantity,
                 Price = order.Price,
                 CreatedBy = order.CreatedBy,

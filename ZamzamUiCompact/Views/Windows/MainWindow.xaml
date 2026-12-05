@@ -45,9 +45,9 @@
             Grid.Row="0"
             CloseWindowByDoubleClickOnIcon="True">
             
-            <ui:TitleBar.Icon>
-                <ui:ImageIcon Source="pack://application:,,,/Assets/zamzamlogo.png" />
-            </ui:TitleBar.Icon>
+            <!--<ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/dreamLogo.png" />
+            </ui:TitleBar.Icon>-->
             
             <ui:TitleBar.Header >
                 <DockPanel>

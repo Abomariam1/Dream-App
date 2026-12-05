@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1.Email;
+﻿namespace Dream.Application.DTOs.V1.Email;
 
 public class EmailRequestDto
 {

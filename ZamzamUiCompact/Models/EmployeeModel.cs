@@ -1,8 +1,8 @@
 ﻿namespace ZamzamUiCompact.Models;
 
-public class EmployeeModel: Model
+public class EmployeeModel : Model
 {
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; } = string.Empty;
     public string Phone1 { get; set; } = string.Empty;
     public string Phone2 { get; set; } = string.Empty;
@@ -16,9 +16,9 @@ public class EmployeeModel: Model
     public string? Qualification { get; set; } = string.Empty;
     public string? Photo { get; set; }
     public bool IsActive { get; set; }
-    public int DepartmentId { get; set; }
-    public int VillageId { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid DepartmentId { get; set; }
+    public Guid VillageId { get; set; }
+    public Guid CreatedBy { get; set; } = Guid.Empty;
     public DepartmentModel? Department { get; set; }
 
     public override int GetHashCode()

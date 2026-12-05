@@ -1,11 +1,12 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Features.V1.Purchases.Commands.Create;
+using Dream.Application.Features.V1.Purchases.Queries;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Features.V1.Purchases.Commands.Create;
-using Zamzam.Application.Features.V1.Purchases.Queries;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 public class PurchaseController(IMediator mediator) : ApiControllerBase
 {
@@ -16,7 +17,10 @@ public class PurchaseController(IMediator mediator) : ApiControllerBase
         {
             return await Result<PurchaseDto>.FailureAsync("يجب ادخال كافة البيانات المطلوبة");
         }
-        command.CreatedBy = HttpContext.User.Identity?.Name;
+        //{http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier: 8f896ac6-ea2b-46e6-b095-e74d47ea54dc}
+        //"8f896ac6-ea2b-46e6-b095-e74d47ea54dc"
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        command.CreatedBy = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
         return await mediator.Send(command);
     }
     [HttpGet("GetSuppInvIdList")]
@@ -26,7 +30,5 @@ public class PurchaseController(IMediator mediator) : ApiControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<Result<PurchaseDto>>> GetById(int id) =>
         await mediator.Send(new GetPurchaseByIdQuery(id));
-
-
 
 }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Zamzam.Application.Security;
+namespace Dream.Application.Security;
 
 public class ApplicationUser : IdentityUser
 {

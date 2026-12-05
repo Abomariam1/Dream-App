@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Seeding.Models;
+﻿namespace Dream.Seeding.Models;
 public class InstallmentMappingJson
 {
     public int InstallmentId { get; set; }

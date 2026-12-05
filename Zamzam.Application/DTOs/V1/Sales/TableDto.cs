@@ -1,6 +1,6 @@
 ﻿using System.Data;
 
-namespace Zamzam.Application.DTOs.V1.Sales;
+namespace Dream.Application.DTOs.V1.Sales;
 public class TableDto
 {
     //[JsonProperty("root")]

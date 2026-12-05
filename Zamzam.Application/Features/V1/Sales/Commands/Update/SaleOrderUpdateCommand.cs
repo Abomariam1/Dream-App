@@ -1,25 +1,25 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Sales.Commands.Update
+namespace Dream.Application.Features.V1.Sales.Commands.Update
 {
     public record SaleOrderUpdateCommand : IRequest<Result<SaleResponse>>
     {
-        public int OrderId { get; set; }
+        public Guid OrderId { get; set; }
         public DateTime OrderDate { get; set; } = DateTime.Now.Date;
         public decimal TotalPrice { get; set; }
         public decimal TotalDiscount { get; set; }
         public decimal TotalPayed { get; set; } // اجمالي المدفوع
         public decimal TotalRemaining { get; set; } // اجمالي المتبقي
         public ICollection<OrderDetailsDto>? OrderDetails { get; set; }
-        public int[] SalesTeam { get; set; } = [];
-        public int EmployeeId { get; set; }
-        public string? UpdatedBy { get; set; }
+        public Guid[] SalesTeam { get; set; } = [];
+        public Guid EmployeeId { get; set; }
+        public Guid? UpdatedBy { get; set; }
     }
     internal class SaleOrderUpdateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SaleOrderUpdateCommand, Result<SaleResponse>>
     {
@@ -37,7 +37,7 @@ namespace Zamzam.Application.Features.V1.Sales.Commands.Update
                 OrderDetail detail = new()
                 {
                     OrderId = request.OrderId,
-                    ItemId = rq.ItemId,
+                    ProductId = rq.ProductId,
                     Price = rq.Price,
                     Quantity = rq.Quantity,
                     Discount = rq.Discount,

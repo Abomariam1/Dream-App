@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.Common.Exceptions
+﻿namespace Dream.Application.Common.Exceptions
 {
     public class BadRequestException : Exception
     {

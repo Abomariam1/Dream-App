@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.DTOs.V1;
+﻿namespace Dream.Application.DTOs.V1;
 public class UserDto
 {
     public string Token { get; set; } = string.Empty;

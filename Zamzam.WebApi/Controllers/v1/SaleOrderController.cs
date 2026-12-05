@@ -1,18 +1,19 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.DTOs.V1.Pivots;
+using Dream.Application.DTOs.V1.Sales;
+using Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
+using Dream.Application.Features.V1.InstallmentSaleOrders.Commands.Update;
+using Dream.Application.Features.V1.Sales.Commands.Create;
+using Dream.Application.Features.V1.Sales.Commands.Update;
+using Dream.Application.Features.V1.Sales.Queries;
+using Dream.Shared;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.DTOs.V1.Pivots;
-using Zamzam.Application.DTOs.V1.Sales;
-using Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Create;
-using Zamzam.Application.Features.V1.InstallmentSaleOrders.Commands.Update;
-using Zamzam.Application.Features.V1.Sales.Commands.Create;
-using Zamzam.Application.Features.V1.Sales.Commands.Update;
-using Zamzam.Application.Features.V1.Sales.Queries;
-using Zamzam.Shared;
+using System.Security.Claims;
 
-namespace Zamzam.WebApi.Controllers.v1;
+namespace Dream.WebApi.Controllers.v1;
 
 [Authorize]
 public class SaleOrderController(IMediator mediator) : ApiControllerBase
@@ -24,7 +25,8 @@ public class SaleOrderController(IMediator mediator) : ApiControllerBase
         {
             return await Result<SaleResponse>.FailureAsync("Not valid command");
         }
-        command.CreatedBy = HttpContext.User.Identity?.Name;
+
+        command.CreatedBy = GetUserIdFromClaims();
         var result = await mediator.Send(command);
         return result;
     }
@@ -36,9 +38,9 @@ public class SaleOrderController(IMediator mediator) : ApiControllerBase
         {
             return await Result<int>.FailureAsync(0, "Not valid command");
         }
-        command.CreatedBy = HttpContext.User.Identity!.Name;
+        command.CreatedBy = GetUserIdFromClaims();
         foreach(OrderDetailsDto o in command.OrderDetails!)
-            o.CreatedBy = HttpContext.User.Identity.Name;
+            o.CreatedBy = GetUserIdFromClaims();
         return await mediator.Send(command);
     }
 
@@ -47,10 +49,10 @@ public class SaleOrderController(IMediator mediator) : ApiControllerBase
     {
         if(!ModelState.IsValid)
             return await Result<SaleResponse>.FailureAsync("يجب ادخال الحقول كاملة");
-        command.UpdatedBy = HttpContext.User.Identity!.Name;
+        command.UpdatedBy = GetUserIdFromClaims();
 
         foreach(OrderDetailsDto o in command.OrderDetails!)
-            o.UpdatedBy = HttpContext.User.Identity.Name;
+            o.UpdatedBy = GetUserIdFromClaims();
         return await mediator.Send(command);
     }
 
@@ -61,14 +63,14 @@ public class SaleOrderController(IMediator mediator) : ApiControllerBase
         {
             return await Result<SaleResponse>.FailureAsync("Not valid command");
         }
-        command.UpdatedBy = HttpContext.User.Identity!.Name;
+        command.UpdatedBy = GetUserIdFromClaims();
         foreach(OrderDetailsDto o in command.OrderDetails!)
-            o.UpdatedBy = HttpContext.User.Identity.Name;
+            o.UpdatedBy = GetUserIdFromClaims();
         return await mediator.Send(command);
     }
 
     [HttpGet("{custid}")]
-    public async Task<Result<List<SaleResponse>>> GetOrdersByCustomers(int custid) =>
+    public async Task<Result<List<SaleResponse>>> GetOrdersByCustomers(Guid custid) =>
         await mediator.Send(new GetOrdersByCustomerQuery(custid));
 
     [HttpGet("salesRepresintativeQuery")]
@@ -76,7 +78,7 @@ public class SaleOrderController(IMediator mediator) : ApiControllerBase
         await mediator.Send(query);
 
     [HttpGet("GetSalesByCustomer/{customerId}")]
-    public async Task<Result<List<SaleResponse>>> GetSalesByCustomer(int customerId) =>
+    public async Task<Result<List<SaleResponse>>> GetSalesByCustomer(Guid customerId) =>
         await mediator.Send(new GetSalesOrdersByCustomersQuery(customerId));
 
     [HttpGet("salesRepresentativesItemsQuery")]
@@ -94,5 +96,12 @@ public class SaleOrderController(IMediator mediator) : ApiControllerBase
     [HttpGet("getSalesInstallmentsBetweenDates")]
     public async Task<Result<List<SalesInstallmentsBetweenDatesDto>>> GetSalesInstallmentsBetweenDates(GetInstallmentsSalesWithDatesQuery query) =>
         await mediator.Send(query);
+
+    private Guid GetUserIdFromClaims()
+    {
+        var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var userIdClaim = Guid.Parse(userId ?? throw new InvalidOperationException("User ID claim not found."));
+        return userIdClaim;
+    }
 }
 //1735

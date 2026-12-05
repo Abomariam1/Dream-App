@@ -297,6 +297,12 @@ namespace ZamzamUiCompact.Reports.DataSets {
             
             private global::System.Data.DataColumn columnPhone;
             
+            private global::System.Data.DataColumn columnProductName;
+            
+            private global::System.Data.DataColumn columnPayed;
+            
+            private global::System.Data.DataColumn columnCount;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public CustomersInstallmentsTableDataTable() {
@@ -398,6 +404,30 @@ namespace ZamzamUiCompact.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn ProductNameColumn {
+                get {
+                    return this.columnProductName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn PayedColumn {
+                get {
+                    return this.columnPayed;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn CountColumn {
+                get {
+                    return this.columnCount;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -433,7 +463,7 @@ namespace ZamzamUiCompact.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public CustomersInstallmentsTableRow AddCustomersInstallmentsTableRow(string CustomerName, string Date, string Value, string CustomerId, string Items, string Address, string Remain, string Phone) {
+            public CustomersInstallmentsTableRow AddCustomersInstallmentsTableRow(string CustomerName, string Date, string Value, string CustomerId, string Items, string Address, string Remain, string Phone, string ProductName, string Payed, string Count) {
                 CustomersInstallmentsTableRow rowCustomersInstallmentsTableRow = ((CustomersInstallmentsTableRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         CustomerName,
@@ -443,7 +473,10 @@ namespace ZamzamUiCompact.Reports.DataSets {
                         Items,
                         Address,
                         Remain,
-                        Phone};
+                        Phone,
+                        ProductName,
+                        Payed,
+                        Count};
                 rowCustomersInstallmentsTableRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowCustomersInstallmentsTableRow);
                 return rowCustomersInstallmentsTableRow;
@@ -474,6 +507,9 @@ namespace ZamzamUiCompact.Reports.DataSets {
                 this.columnAddress = base.Columns["Address"];
                 this.columnRemain = base.Columns["Remain"];
                 this.columnPhone = base.Columns["Phone"];
+                this.columnProductName = base.Columns["ProductName"];
+                this.columnPayed = base.Columns["Payed"];
+                this.columnCount = base.Columns["Count"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -495,6 +531,12 @@ namespace ZamzamUiCompact.Reports.DataSets {
                 base.Columns.Add(this.columnRemain);
                 this.columnPhone = new global::System.Data.DataColumn("Phone", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPhone);
+                this.columnProductName = new global::System.Data.DataColumn("ProductName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnProductName);
+                this.columnPayed = new global::System.Data.DataColumn("Payed", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPayed);
+                this.columnCount = new global::System.Data.DataColumn("Count", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCount);
                 this.columnCustomerName.AllowDBNull = false;
                 this.columnDate.AllowDBNull = false;
                 this.columnValue.AllowDBNull = false;
@@ -746,6 +788,55 @@ namespace ZamzamUiCompact.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public string ProductName {
+                get {
+                    try {
+                        return ((string)(this[this.tableCustomersInstallmentsTable.ProductNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ProductName\' in table \'CustomersInstallmentsTable\' is DBNul" +
+                                "l.", e);
+                    }
+                }
+                set {
+                    this[this.tableCustomersInstallmentsTable.ProductNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public string Payed {
+                get {
+                    try {
+                        return ((string)(this[this.tableCustomersInstallmentsTable.PayedColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Payed\' in table \'CustomersInstallmentsTable\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCustomersInstallmentsTable.PayedColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public string Count {
+                get {
+                    try {
+                        return ((string)(this[this.tableCustomersInstallmentsTable.CountColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Count\' in table \'CustomersInstallmentsTable\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCustomersInstallmentsTable.CountColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public bool IsCustomerIdNull() {
                 return this.IsNull(this.tableCustomersInstallmentsTable.CustomerIdColumn);
             }
@@ -778,6 +869,42 @@ namespace ZamzamUiCompact.Reports.DataSets {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public void SetPhoneNull() {
                 this[this.tableCustomersInstallmentsTable.PhoneColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsProductNameNull() {
+                return this.IsNull(this.tableCustomersInstallmentsTable.ProductNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetProductNameNull() {
+                this[this.tableCustomersInstallmentsTable.ProductNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsPayedNull() {
+                return this.IsNull(this.tableCustomersInstallmentsTable.PayedColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetPayedNull() {
+                this[this.tableCustomersInstallmentsTable.PayedColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsCountNull() {
+                return this.IsNull(this.tableCustomersInstallmentsTable.CountColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetCountNull() {
+                this[this.tableCustomersInstallmentsTable.CountColumn] = global::System.Convert.DBNull;
             }
         }
         

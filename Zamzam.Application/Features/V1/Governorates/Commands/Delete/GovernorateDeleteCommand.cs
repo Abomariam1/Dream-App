@@ -1,13 +1,13 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Governorates.Commands.Delete;
+namespace Dream.Application.Features.V1.Governorates.Commands.Delete;
 
-public record GovernorateDeleteCommand(int Id) : IRequest<Result<GovernorateDto>>;
+public record GovernorateDeleteCommand(Guid Id) : IRequest<Result<GovernorateDto>>;
 
 internal class GovernorateDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<GovernorateDeleteCommand, Result<GovernorateDto>>
 {

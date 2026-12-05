@@ -10,4 +10,8 @@ public class InstallmentReceiptModel : Model
     public string Value { get; set; } = string.Empty;
     public string Items { get; set; } = string.Empty;
     public string Remain { get; set; } = string.Empty;
+    public string ProductName { get; set; } = string.Empty;
+    public string Payed { get; set; } = string.Empty;
+    public string Count { get; set; } = string.Empty;
+
 }

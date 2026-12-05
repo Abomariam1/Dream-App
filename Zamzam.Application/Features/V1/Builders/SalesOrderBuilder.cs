@@ -1,12 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Common.Interfaces;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Common.Interfaces;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Microsoft.EntityFrameworkCore;
 
-namespace Zamzam.Application.Features.V1.Builders;
+namespace Dream.Application.Features.V1.Builders;
 
 public class SalesOrderBuilder
 {
@@ -34,7 +34,7 @@ public class SalesOrderBuilder
     public async Task<SalesOrderBuilder> ForCustomer(CustomerDto customer)
     {
         var cust = await _unitOfWork.Repository<Customer>().GetByIdAsync(customer.CustomerId);
-        if(cust == null || cust.Id == 0)
+        if(cust == null || cust.Id == Guid.Empty)
         {
             cust = new Customer()
             {
@@ -58,15 +58,15 @@ public class SalesOrderBuilder
     {
         _salesOrder.OrderDetails = [];
         ICollection<OrderDetail> orderDetailsList = []; // Corrected initialization
-        foreach(var orderDetail in orderDetails)
+        foreach(OrderDetailsDto orderDetail in orderDetails)
         {
-            var item = await _unitOfWork.Repository<Item>().Entities
-                .Include(x => x.ItemCategory)
-                .FirstOrDefaultAsync(x => x.Id == orderDetail.ItemId)
-                       ?? throw new InvalidOperationException($"Item with ID {orderDetail.ItemId} not found.");
+            var item = await _unitOfWork.Repository<Product>().Entities
+                .Include(x => x.ProductCategory)
+                .FirstOrDefaultAsync(x => x.Id == orderDetail.ProductId)
+                       ?? throw new InvalidOperationException($"Product with ID {orderDetail.ProductId} not found.");
             var orderDetailEntity = new OrderDetail
             {
-                Item = item,
+                Product = item,
                 Quantity = orderDetail.Quantity,
                 Price = orderDetail.Price,
                 Discount = orderDetail.Discount,

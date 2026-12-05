@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Zamzam.Domain.V2.Entites;
+using Dream.Domain.V2.Entites;
 
-namespace Zamzam.Application.Interfaces.Repositories;
+namespace Dream.Application.Interfaces.Repositories;
 
 public interface IZamzamDb
 {

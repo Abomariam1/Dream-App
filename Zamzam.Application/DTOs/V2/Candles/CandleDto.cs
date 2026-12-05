@@ -1,7 +1,7 @@
-﻿using Zamzam.Domain.V2.Entites;
-using Zamzam.Domain.V2.Types;
+﻿using Dream.Domain.V2.Entites;
+using Dream.Domain.V2.Types;
 
-namespace Zamzam.Application.DTOs.V2.Candles;
+namespace Dream.Application.DTOs.V2.Candles;
 
 public class CandleDto : DtoBase
 {

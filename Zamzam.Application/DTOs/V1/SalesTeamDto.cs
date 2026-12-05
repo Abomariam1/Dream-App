@@ -1,8 +1,9 @@
-﻿namespace Zamzam.Application.DTOs.V1;
+﻿namespace Dream.Application.DTOs.V1;
+
 public class SalesTeamDto
 {
-    public int OrderId { get; set; }
-    public int EmployeeId { get; set; }
+    public Guid OrderId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string? SaleName { get; set; }
 }
 

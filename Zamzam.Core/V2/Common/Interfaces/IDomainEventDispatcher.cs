@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Common.Interfaces;
+﻿namespace Dream.Domain.V2.Common.Interfaces;
 /// <summary>
 /// Defines a contract for dispatching domain events and clearing them from the specified entities.
 /// </summary>

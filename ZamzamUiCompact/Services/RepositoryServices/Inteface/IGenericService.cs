@@ -1,4 +1,5 @@
-﻿using ZamzamUiCompact.Models.InterFaces;
+﻿using Dream.Shared;
+using ZamzamUiCompact.Models.InterFaces;
 
 namespace ZamzamUiCompact.Services.RepositoryServices.Inteface;
 

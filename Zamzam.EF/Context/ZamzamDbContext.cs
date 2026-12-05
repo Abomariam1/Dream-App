@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V2.Common;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.EF.Configurations.Common;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V2.Common;
+using Dream.Domain.V2.Entites;
+using Dream.EF.Configurations.Common;
 
-namespace Zamzam.EF.Context;
+namespace Dream.EF.Context;
 
 public class ZamzamDbContext(DbContextOptions<ZamzamDbContext> options) : IdentityDbContext<ZamzamUser>(options), IZamzamDb
 {

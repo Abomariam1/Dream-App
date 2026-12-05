@@ -1,25 +1,25 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Proplems;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Proplems;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.CustomerProplems.Command.Create;
+namespace Dream.Application.Features.V1.CustomerProplems.Command.Create;
 
 public record CustomerProplemCreateCommand : IRequest<Result<CustomerProplemDto>>
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public string Description { get; set; } = string.Empty;
     public ProplemType ProplemType { get; set; }
-    public string? CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 }
 
 internal class CustomerProplemCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<CustomerProplemCreateCommand, Result<CustomerProplemDto>>
 {
     public async Task<Result<CustomerProplemDto>> Handle(CustomerProplemCreateCommand request, CancellationToken cancellationToken)
     {
-        if(request.CustomerId == 0)
+        if(request.CustomerId == Guid.Empty)
             return await Result<CustomerProplemDto>.FailureAsync("يجب ادخال العميل لتسجيل مشكلة");
         if(string.IsNullOrEmpty(request.Description))
             return await Result<CustomerProplemDto>.FailureAsync("يجب ادخال وصف المشكلة");
@@ -27,9 +27,8 @@ internal class CustomerProplemCreateCommandHandler(IUnitOfWork unitOfWork) : IRe
         var customer = await unitOfWork.Repository<Customer>().GetByIdAsync(request.CustomerId);
         var proplem = new CustomerProplem()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             CustomerId = request.CustomerId,
-            CustomerGuid = customer.EntityId,
             Description = request.Description,
             ProplemType = request.ProplemType,
             CreatedBy = request.CreatedBy

@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Entites;
+﻿namespace Dream.Domain.V2.Entites;
 
 public class PurchaseOrder : Order
 {

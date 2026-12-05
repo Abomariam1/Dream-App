@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 
-namespace Zamzam.Application.Common.Mappings
+namespace Dream.Application.Common.Mappings
 {
     public interface IMapFrom<T>
     {

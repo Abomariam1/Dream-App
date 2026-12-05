@@ -1,16 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.EF.Configurations.Common;
+using Dream.Domain.V2.Entites;
+using Dream.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V2;
+namespace Dream.EF.Configurations.V2;
 
 public class OrderDetailConfiguration : IEntityTypeConfiguration<OrderDetail>, IV2Configuration
 {
     public void Configure(EntityTypeBuilder<OrderDetail> builder)
     {
         builder.HasKey(x => x.Id);
-        //builder.HasKey(x => new { x.OrderId, x.ItemId });
+        //builder.HasKey(x => new { x.OrderId, x.ProductId });
 
         builder.Property(p => p.Price).HasPrecision(9, 2);
         builder.Property(p => p.Price).HasPrecision(9, 2);

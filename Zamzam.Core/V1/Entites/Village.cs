@@ -1,7 +1,8 @@
-﻿using Zamzam.Domain.V1.Common;
+﻿using Dream.Domain.V1.Common;
 
-namespace Zamzam.Domain.V1.Entites;
-public class Village: BaseAuditableEntity
+namespace Dream.Domain.V1.Entites;
+
+public class Village : BaseAuditableEntity
 {
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
@@ -9,8 +10,7 @@ public class Village: BaseAuditableEntity
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
     public int PostalCode { get; set; }
-    public int CityId { get; set; }
-    public Guid CityGuid { get; set; }
+    public Guid CityId { get; set; }
     public virtual City? City { get; set; }
     public virtual ICollection<CollectorVillage>? CollectorVillages { get; set; }
     public virtual ICollection<Customer>? Customers { get; set; }

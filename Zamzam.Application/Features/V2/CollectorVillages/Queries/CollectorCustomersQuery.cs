@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V2.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V2.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V2.CollectorVillages.Queries;
+namespace Dream.Application.Features.V2.CollectorVillages.Queries;
 
 public record CollectorCustomersQuery(Guid CollectorId) : IRequest<Result<IEnumerable<CollectorCustomerDto>>>;
 internal class CollectorCustomersQueryHandler(IZamzamDb context) : IRequestHandler<CollectorCustomersQuery, Result<IEnumerable<CollectorCustomerDto>>>

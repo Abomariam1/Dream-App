@@ -8,7 +8,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
 {
     //private variables
     const string employeeController = "Employee";
-    const string itemController = "Item";
+    const string ProductController = "Product";
     const string villagController = "Village";
     const string cityController = "City";
     const string customerController = "Customer";
@@ -19,7 +19,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [ObservableProperty] bool _isNewCustomer = true;
     [ObservableProperty] ObservableCollection<CustomerModel> _customers = [];
     [ObservableProperty] CustomerModel _customer = new();
-    [ObservableProperty] int _customerId;
+    [ObservableProperty] Guid _customerId;
 
     [ObservableProperty]
     [MaxLength(100)]
@@ -102,7 +102,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     public async Task GetAll()
     {
 
-        Items = await GetItemModelsAsync();
+        Products = await GetProductsModelsAsync();
         GovernorateList = await GetGovernorateAsync();
         Employees = await GetEmployeeModelsAsync();
         Customers = await GetCustomersAsync();
@@ -112,7 +112,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void AddEmployeeTeam()
     {
-        if(SelectedTeamEmployee == null || SelectedTeamEmployee.EmployeeId == 0)
+        if(SelectedTeamEmployee == null || SelectedTeamEmployee.EmployeeId == Guid.Empty)
             return;
         if(TeamEmployees.Contains(SelectedTeamEmployee))
         {
@@ -137,10 +137,10 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     {
         IsNewCustomer = true;
         Customer = new();
-        CustomerId = 0;
+        CustomerId = Guid.Empty;
         CustomerName = PhoneNumber1 = PhoneNumber2 = Address1 = Address2 = Notes = "";
         NationalId = 0;
-        Item = new();
+        Product = new();
         OrderDetails = [];
         OrderDate = DateTime.Now;
         InvoceType = 1;
@@ -157,13 +157,13 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     public override void AddOrderDetails()
     {
         base.AddOrderDetails();
-        InstallmentValue += (Item.InstallmentValue * Quantity);
+        InstallmentValue += (Product.InstallmentValue * Quantity);
     }
 
     public override void RemoveOrderDetail(OrderDetailsModel detail)
     {
         base.RemoveOrderDetail(detail);
-        InstallmentValue -= (Item.InstallmentValue * detail.Quantity);
+        InstallmentValue -= (Product.InstallmentValue * detail.Quantity);
         if(OrderDetails.Count == 0)
             InstallmentValue = 0;
         var dt = OrderDetail;
@@ -191,7 +191,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             return;
         }
 
-        if(Employee is null || Employee.EmployeeId == 0)
+        if(Employee is null || Employee.EmployeeId == Guid.Empty)
         {
             Validate("برجاء تحديد مسؤول المبيعات", "اضافة فاتورة بيع", InfoBarSeverity.Error);
             return;
@@ -213,7 +213,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
                     Validate("برجاء ادخال اسم العميل", "اضافة فاتورة بيع", InfoBarSeverity.Error);
                     return;
                 }
-                if(Village is null || Village.VillageId == 0)
+                if(Village is null || Village.VillageId == Guid.Empty)
                 {
                     Validate("يجب اختيار القرية او المدينة للعميل", "اضافة فاتورة بيع", InfoBarSeverity.Error);
                     return;
@@ -234,9 +234,9 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
                 Customer = customer;
             } else
             {
-                if(Customer is null || Customer.CustomerId == 0)
+                if(Customer is null || Customer.CustomerId == Guid.Empty)
                 {
-                    if(SearchCustomer is null || SearchCustomer.CustomerId == 0)
+                    if(SearchCustomer is null || SearchCustomer.CustomerId == Guid.Empty)
                     {
                         Validate("يجب اختيار عميل", "اضافة فاتورة بيع", InfoBarSeverity.Error);
                         return;
@@ -287,7 +287,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             return;
         }
 
-        if(SearchedOrder is null || SearchedOrder.OrderId == 0)
+        if(SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty)
         {
             Validate("يجب اختيار فاتورة للتعديل!!!", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
@@ -299,7 +299,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             return;
         }
 
-        if(IsNewCustomer && (Village is null || Village.VillageId == 0))
+        if(IsNewCustomer && (Village is null || Village.VillageId == Guid.Empty))
         {
             Validate("يجب اضافة القرية او المدينة للعميل", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
@@ -312,7 +312,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             return;
         }
 
-        if(Customer is null || Customer.CustomerId == 0)
+        if(Customer is null || Customer.CustomerId == Guid.Empty)
         {
             Validate("يجب اختيار عميل اولا", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
@@ -346,7 +346,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
                 EmployeeId = Employee.EmployeeId,
                 InvoiceType = InvoceType,
             };
-            List<int> listTeam = [];
+            List<Guid> listTeam = [];
             if(TeamEmployees.Count > 0)
             {
                 foreach(var employee in TeamEmployees)
@@ -447,15 +447,15 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
         return new ObservableCollection<EmployeeLiteModel>(result.Data.OrderBy(x => x.EmployeeName));
     }
 
-    private async Task<ObservableCollection<ItemLite>> GetItemModelsAsync()
+    private async Task<ObservableCollection<ProductLite>> GetProductsModelsAsync()
     {
-        var result = await unitOfWork.Service<ItemLite>().GetAllAsync($"{itemController}/LiteItems");
+        var result = await unitOfWork.Service<ProductLite>().GetAllAsync($"{ProductController}/LiteProducts");
         if(!result.Succeeded)
         {
             Validate("فشل في جلب بيانات الاصناف", "Error", InfoBarSeverity.Error);
             return [];
         }
-        return new ObservableCollection<ItemLite>(result.Data.OrderBy(x => x.ItemName));
+        return new ObservableCollection<ProductLite>(result.Data.OrderBy(x => x.ProductName));
     }
 
     [RelayCommand]
@@ -480,7 +480,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     public void GetCities()
     {
         if(Governorate is null) return;
-        if(Governorate.GovernorateId > 0)
+        if(Governorate.GovernorateId > Guid.Empty)
         {
             IEnumerable<CityModel>? cities = AllCities
                 .Where(x => x.GovernorateId == Governorate.GovernorateId)
@@ -493,7 +493,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     public void GetVIllages()
     {
         if(City is null) return;
-        if(City.CityId > 0)
+        if(City.CityId > Guid.Empty)
         {
             var villages = AllVillages
             .Where(x => x.CityId == City.CityId)
@@ -505,7 +505,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public async Task GetOrders()
     {
-        if(SearchCustomer is null || SearchCustomer.CustomerId == 0)
+        if(SearchCustomer is null || SearchCustomer.CustomerId == Guid.Empty)
         {
             Validate("يجب اختيار عميل للبحث", "بحث عن مبيعات عميل", InfoBarSeverity.Error);
             return;
@@ -533,7 +533,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void FillOrder()
     {
-        if(SearchedOrder is null || SearchedOrder.OrderId == 0) return;
+        if(SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty) return;
 
         IsNewCustomer = false;
         Customer = Customers.FirstOrDefault(x => x.CustomerId == SearchedOrder.CustomerLite.CustomerId);
@@ -559,11 +559,12 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
         TeamEmployees = new ObservableCollection<EmployeeLiteModel>(team);
         //OrderDetails = new ObservableCollection<OrderDetailsModel>(SearchedOrder.OrderDetails ?? []);
         OrderDetails.Clear();
+        OrderDetail = new();
         SearchedOrder.OrderDetails.ToList().ForEach(e =>
         {
-            Item = Items.Single(x => x.ItemId == e.ItemId);
-            Item.ItemId = e.ItemId;
-            Item.ItemName = e.ItemName;
+            Product = Products.Single(x => x.ProductId == e.ProductId);
+            Product.ProductId = e.ProductId;
+            Product.ProductName = e.ProductName;
             Quantity = e.Quantity;
             Price = e.Price;
             Discount = e.Discount;

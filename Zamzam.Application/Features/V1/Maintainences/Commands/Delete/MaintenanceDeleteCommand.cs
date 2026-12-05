@@ -1,14 +1,14 @@
-﻿using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Maintainences.Commands.Delete;
+namespace Dream.Application.Features.V1.Maintainences.Commands.Delete;
 
-public record MaintenanceDeleteCommand(int MaintenanceId) : IRequest<int>;
+public record MaintenanceDeleteCommand(Guid MaintenanceId) : IRequest<Guid>;
 
-internal class MaintenanceDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<MaintenanceDeleteCommand, int>
+internal class MaintenanceDeleteCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<MaintenanceDeleteCommand, Guid>
 {
-    public async Task<int> Handle(MaintenanceDeleteCommand request, CancellationToken cancellationToken)
+    public async Task<Guid> Handle(MaintenanceDeleteCommand request, CancellationToken cancellationToken)
     {
         var result = await unitOfWork.Repository<Maintenance>().SoftDeleteAsync(request.MaintenanceId);
         if(result != null)
@@ -16,6 +16,6 @@ internal class MaintenanceDeleteCommandHandler(IUnitOfWork unitOfWork) : IReques
             result.AddDomainEvent(new MaintenanceDeletedEvent(result));
             return result.Id;
         }
-        return 0;
+        return Guid.Empty;
     }
 }

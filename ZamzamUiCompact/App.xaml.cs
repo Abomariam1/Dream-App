@@ -27,12 +27,12 @@ public partial class App : Application
             }
             builder.AddJsonFile("appsettings.json", false, true);
 
-            string loggerDir = "C:\\Zamzam";
+            string loggerDir = "C:\\Dream";
             var isLoggerDireExisit = Directory.Exists(loggerDir);
             if(!isLoggerDireExisit) Directory.CreateDirectory(loggerDir);
 
             string userSettingsJson = JsonSerializer.Serialize(new UserSettingsOPtions(), options);
-            string userSettingsPath = "C:\\Zamzam\\UserSettings.json";
+            string userSettingsPath = "C:\\Dream\\UserSettings.json";
 
             if(!File.Exists(userSettingsPath))
             {

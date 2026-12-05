@@ -1,12 +1,12 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Master.Commands.Create;
+namespace Dream.Application.Features.V1.Master.Commands.Create;
 
-public record MasterCreateCommand(string MasterName) : IRequest<Result<MasterDto>>;
+public record MasterCreateCommand(string MasterName, Guid CreatedBy) : IRequest<Result<MasterDto>>;
 
 internal class MasterCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<MasterCreateCommand, Result<MasterDto>>
 {
@@ -14,9 +14,8 @@ internal class MasterCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHand
     {
         var master = new MasterTable
         {
-            EntityId = Guid.CreateVersion7(),
             Name = request.MasterName,
-            CreatedBy = "System",
+            CreatedBy = request.CreatedBy,
             CreatedDate = DateTime.UtcNow,
         };
         MasterTable? result = await unitOfWork.Repository<MasterTable>().AddAsync(master);

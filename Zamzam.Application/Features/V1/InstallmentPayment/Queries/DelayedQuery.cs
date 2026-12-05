@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.InstallmentPayment.Queries;
+namespace Dream.Application.Features.V1.InstallmentPayment.Queries;
 
 public record DelayedQuery : IRequest<Result<List<CustomerDelayed>>>;
 
@@ -18,12 +18,13 @@ internal class DelayedQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<Del
         var installments = unitOfWork.Repository<CustomerInstallment>().Entities
             .Include(cust => cust.Customer)
             .ThenInclude(cust => cust!.Village)
-            .Include(cust => cust.Installments)
+            .Include(cust => cust.ProductInstallments)
+            .ThenInclude(prod => prod.Installments)
             .Where(cust => cust.Balance > 0)
             .Where(cust => cust.LastPayment < lastPaymentDate);
         var sales = installments.Join(unitOfWork.Repository<InstallmentedSaleOrder>().Entities
             .Include(sale => sale.OrderDetails)
-            .ThenInclude(sale => sale.Item)
+            .ThenInclude(sale => sale.Product)
             .Include(sale => sale.Employee)
             .Where(x => x.OrderDate < lastPaymentDate)
 

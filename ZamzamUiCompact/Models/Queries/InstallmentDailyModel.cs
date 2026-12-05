@@ -1,9 +1,10 @@
 ﻿namespace ZamzamUiCompact.Models.Queries;
-public class InstallmentDailyModel: Model
+
+public class InstallmentDailyModel : Model
 {
-    public int CustomerId { get; set; }
+    public Guid CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; } = string.Empty;
     public DateTime PayedOn { get; set; }
     public decimal Value { get; set; }

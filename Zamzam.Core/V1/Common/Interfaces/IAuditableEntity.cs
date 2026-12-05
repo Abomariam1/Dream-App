@@ -1,9 +1,9 @@
-﻿namespace Zamzam.Domain.V1.Common.Interfaces;
+﻿namespace Dream.Domain.V1.Common.Interfaces;
 
 public interface IAuditableEntity
 {
-    string? CreatedBy { get; set; }
+    Guid? CreatedBy { get; set; }
     DateTime? CreatedDate { get; set; }
-    string? UpdatedBy { get; set; }
+    Guid? UpdatedBy { get; set; }
     DateTime? UpdatedDate { get; set; }
 }

@@ -1,8 +1,8 @@
 ﻿using MediatR;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.Features.V1.Maintainences.Commands.Create.Handler;
+namespace Dream.Application.Features.V1.Maintainences.Commands.Create.Handler;
 
 public class MaintenanceCreatedEventHandler(IUnitOfWork unitOfWork) : INotificationHandler<MaintenanceCreatedEvent>
 {

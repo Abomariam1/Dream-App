@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Common.Interfaces;
+﻿namespace Dream.Domain.V2.Common.Interfaces;
 /// <summary>
 /// Defines properties for tracking the creation and modification metadata of an entity, including user identifiers and
 /// timestamps.

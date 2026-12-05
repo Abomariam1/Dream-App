@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.Security;
+﻿namespace Dream.Application.Security;
 public class AuthResult
 {
     public string Token { get; set; } = string.Empty;

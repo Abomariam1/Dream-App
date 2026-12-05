@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Types;
+﻿namespace Dream.Domain.V2.Types;
 
 /// <summary>
 /// Specifies the available stages of a candle, typically used to represent sequential phases or levels in a process.

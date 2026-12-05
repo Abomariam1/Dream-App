@@ -1,15 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Wpf.Ui.Extensions;
-using ZamzamUiCompact.Services.RepositoryServices.Inteface;
+﻿namespace ZamzamUiCompact.ViewModels.Pages;
 
-namespace ZamzamUiCompact.ViewModels.Pages;
-
-public partial class SupplierViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService): BaseValidator
+public partial class SupplierViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService) : BaseValidator
 {
     const string supplierController = "Supplier";
 
     #region Public Properities
-    [ObservableProperty] int _supplierId;
+    [ObservableProperty] Guid _supplierId;
     [ObservableProperty]
     [Required]
     [MaxLength(100)]
@@ -82,7 +78,7 @@ public partial class SupplierViewModel(IUnitOfWork unitOfWork, IContentDialogSer
             if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
 
-            if(Supplier != null && Supplier?.SupplierId != 0)
+            if(Supplier != null && Supplier?.SupplierId != Guid.Empty)
             {
                 SupplierModel sup = new()
                 {
@@ -125,7 +121,7 @@ public partial class SupplierViewModel(IUnitOfWork unitOfWork, IContentDialogSer
         if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
 
-        if(Supplier != null || Supplier?.SupplierId != 0)
+        if(Supplier != null || Supplier?.SupplierId != Guid.Empty)
         {
             Result<int>? result = await unitOfWork.Service<SupplierModel>().DeleteAsync($"{supplierController}/{Supplier!.SupplierId}");
             if(result.Succeeded)
@@ -133,8 +129,7 @@ public partial class SupplierViewModel(IUnitOfWork unitOfWork, IContentDialogSer
                 await GetAllSuppiers();
                 Validate(result.Message, "Success", InfoBarSeverity.Success);
 
-            }
-            else
+            } else
             {
                 Validate(result.Message, "Error", InfoBarSeverity.Error);
             }

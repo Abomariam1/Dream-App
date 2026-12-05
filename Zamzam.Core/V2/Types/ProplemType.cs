@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Types;
+﻿namespace Dream.Domain.V2.Types;
 public enum ProplemType
 {
     Maintenance, // مشكلة صيانة

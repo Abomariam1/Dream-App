@@ -1,12 +1,11 @@
-﻿using Microsoft.Win32;
-using OfficeOpenXml;
+﻿using OfficeOpenXml;
 using System.Data;
 using ZamzamUiCompact.Models.Lite;
 using ZamzamUiCompact.Models.Maintenances;
 
 namespace ZamzamUiCompact.ViewModels.Pages.MaintenanceViewModels;
 
-public partial class PrintToMaintenanceViewModel(IUnitOfWork unitOfWork): BaseValidator
+public partial class PrintToMaintenanceViewModel(IUnitOfWork unitOfWork) : BaseValidator
 {
     private readonly string maintenanceController = "Maintenance";
 
@@ -43,7 +42,7 @@ public partial class PrintToMaintenanceViewModel(IUnitOfWork unitOfWork): BaseVa
     [RelayCommand]
     public async Task Show()
     {
-        List<int> list = VillagesToPrint.Select(x => x.VillageId).ToList();
+        List<Guid> list = VillagesToPrint.Select(x => x.VillageId).ToList();
         var result = await unitOfWork.Service<PrintCustomersToMaintenanceModel>()
             .GetListOfObject($"{maintenanceController}/print", list);
         if(result.Succeeded)

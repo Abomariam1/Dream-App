@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V1.Common;
+﻿namespace Dream.Domain.V1.Common;
 
 public abstract class ValueObject
 {

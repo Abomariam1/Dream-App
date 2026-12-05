@@ -1,6 +1,6 @@
-﻿using Zamzam.Shared;
+﻿using Dream.Shared;
 
-namespace Zamzam.Application.Extentions;
+namespace Dream.Application.Extentions;
 
 public static class QueryableExtensions
 {

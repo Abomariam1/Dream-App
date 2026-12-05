@@ -1,2 +1,3 @@
-﻿namespace Zamzam.Application.DTOs.V1.Customers;
-public record CustomerLiteDto(int CustomerId, string CustomerName);
+﻿namespace Dream.Application.DTOs.V1.Customers;
+
+public record CustomerLiteDto(Guid CustomerId, string CustomerName);

@@ -1,15 +1,15 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Employees.Commands.Update;
+namespace Dream.Application.Features.V1.Employees.Commands.Update;
 
 public record EmployeeUpdateCommand : IRequest<Result<EmployeeDTO>>
 {
-    public int EmployeeId { get; set; }
+    public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; } = string.Empty;
     public string Phone1 { get; set; } = string.Empty;
     public string Phone2 { get; set; } = string.Empty;
@@ -22,11 +22,11 @@ public record EmployeeUpdateCommand : IRequest<Result<EmployeeDTO>>
     public decimal Salary { get; set; }
     public string? Qualification { get; set; } = string.Empty;
     public string? Photo { get; set; }
-    public bool NotActive { get; set; }
-    public int DepartmentId { get; set; }
-    public int VillageId { get; set; }
+    public bool IsActive { get; set; }
+    public Guid DepartmentId { get; set; }
+    public Guid VillageId { get; set; }
     public DepartmentDTO? Department { get; set; }
-    public string? UpdatedBy { get; set; }
+    public Guid? UpdatedBy { get; set; }
 }
 
 internal class EmployeeUpdateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<EmployeeUpdateCommand, Result<EmployeeDTO>>
@@ -48,7 +48,7 @@ internal class EmployeeUpdateCommandHandler(IUnitOfWork unitOfWork) : IRequestHa
         employee.Salary = request.Salary;
         employee.Qualification = request.Qualification ?? "";
         employee.Photo = [];
-        employee.NotActive = request.NotActive;
+        employee.IsActive = request.IsActive;
         employee.DepartmentId = request.DepartmentId;
         employee.VillageId = request.VillageId;
         employee.UpdatedBy = request.UpdatedBy;

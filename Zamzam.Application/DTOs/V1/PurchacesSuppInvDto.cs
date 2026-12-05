@@ -1,10 +1,10 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1;
+namespace Dream.Application.DTOs.V1;
 
 public class PurchacesSuppInvDto
 {
-    public int PurchaseId { get; set; }
+    public Guid PurchaseId { get; set; }
     public int SuppInvID { get; set; } // رقم فاتورة المورد
 
     public static implicit operator PurchacesSuppInvDto(PurchaseOrder v) => new()

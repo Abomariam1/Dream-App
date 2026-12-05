@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Seeding.Models;
+﻿namespace Dream.Seeding.Models;
 public class SalesModelSeading
 {
     public string CustomerName { get; set; } = string.Empty;

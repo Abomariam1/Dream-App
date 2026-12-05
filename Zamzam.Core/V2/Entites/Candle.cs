@@ -1,8 +1,8 @@
-﻿using Zamzam.Domain.V2.Common;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.Domain.V2.Types;
+﻿using Dream.Domain.V2.Common;
+using Dream.Domain.V2.Entites;
+using Dream.Domain.V2.Types;
 
-namespace Zamzam.Domain.V2.Entites;
+namespace Dream.Domain.V2.Entites;
 public class Candle: BaseAuditableEntity
 {
     public string CandleName { get; set; } = string.Empty;

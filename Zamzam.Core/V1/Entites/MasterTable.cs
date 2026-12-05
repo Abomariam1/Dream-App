@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Zamzam.Domain.V1.Common;
+using Dream.Domain.V1.Common;
 
-namespace Zamzam.Domain.V1.Entites;
+namespace Dream.Domain.V1.Entites;
 
 public class MasterTable : BaseAuditableEntity
 {

@@ -1,10 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1.Lite;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1.Lite;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Employees.Queries;
+namespace Dream.Application.Features.V1.Employees.Queries;
 
 public record GetAllEmployeesLite : IRequest<Result<List<EmployeeLiteDto>>>;
 
@@ -13,7 +13,7 @@ internal class GetAllEmployeesLiteHandler(IUnitOfWork unitOfWork) : IRequestHand
     public async Task<Result<List<EmployeeLiteDto>>> Handle(GetAllEmployeesLite request, CancellationToken cancellationToken)
     {
         List<EmployeeLiteDto>? employees = [.. unitOfWork.Repository<Employee>().Entities
-            .Where(x => !x.IsDeleted && !x.NotActive)
+            .Where(x => !x.IsDeleted && x.IsActive)
             .Select(x => new EmployeeLiteDto
             {
                 DepartmentId = x.DepartmentId,

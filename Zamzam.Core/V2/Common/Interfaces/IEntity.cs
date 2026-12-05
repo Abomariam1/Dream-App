@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Domain.V2.Common.Interfaces;
+﻿namespace Dream.Domain.V2.Common.Interfaces;
 /// <summary>
 /// Defines the contract for an entity with a unique identifier and a logical deletion state.
 /// </summary>

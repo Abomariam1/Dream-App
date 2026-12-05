@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Customers;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Customers;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.Customers.Queries;
+namespace Dream.Application.Features.V1.Customers.Queries;
 
 public record GetCustomerLiteList : IRequest<Result<List<CustomerLiteDto>>>;
 
@@ -16,6 +16,7 @@ internal class GetCustomerLiteListHandler(IUnitOfWork unitOfWork) : IRequestHand
         List<CustomerLiteDto>? customers = [..
             unitOfWork.Repository<CustomerInstallment>().Entities
             .Include(x => x.Customer)
+            .Where(x => !(x.IsDeleted || x.IsFinished))
             .Select(x => new CustomerLiteDto(x.CustomerId, x.Customer!.Name))];
 
         return await Result<List<CustomerLiteDto>>.SuccessAsync(customers);

@@ -1,17 +1,17 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Suppliers.Commands.Create;
+namespace Dream.Application.Features.V1.Suppliers.Commands.Create;
 
 public record SupplierCreateCommand : IRequest<Result<SupplierDto>>
 {
     public string SupplierName { get; set; } = string.Empty;
     public string Phone { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
-    public string CreatedBy { get; set; } = string.Empty;
+    public Guid CreatedBy { get; set; } = Guid.Empty;
 }
 internal class SupplierCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<SupplierCreateCommand, Result<SupplierDto>>
 {
@@ -19,7 +19,7 @@ internal class SupplierCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHa
     {
         Supplier supplier = new()
         {
-            EntityId = Guid.CreateVersion7(),
+            Id = Guid.CreateVersion7(),
             Name = request.SupplierName,
             Phone = request.Phone,
             Address = request.Address,

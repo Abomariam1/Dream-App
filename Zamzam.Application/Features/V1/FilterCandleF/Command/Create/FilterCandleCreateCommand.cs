@@ -1,20 +1,20 @@
-﻿using MediatR;
+﻿using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.FilterCandleF.Command.Create;
+namespace Dream.Application.Features.V1.FilterCandleF.Command.Create;
 
 public record FilterCandleCreateCommand : IRequest<Result<int>>
 {
     [Required]
-    public int FilterId { get; set; }
+    public Guid FilterId { get; set; }
     [Required]
-    public int CandleId { get; set; }
+    public Guid CandleId { get; set; }
 
-    public string UserName { get; set; }
+    public Guid UserName { get; set; }
 }
 internal class FilterCandleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandler<FilterCandleCreateCommand, Result<int>>
 {
@@ -24,10 +24,10 @@ internal class FilterCandleCreateCommandHandler(IUnitOfWork unitOfWork) : IReque
             .GetByName(x => x.CandleId == request.CandleId && x.FilterId == request.FilterId);
 
 
-        if(chk == null || chk.CandleId == 0)
+        if(chk == null || chk.CandleId == Guid.Empty)
         {
-            var item = unitOfWork.Repository<Item>().Entities
-                .Include(x => x.ItemCategory)
+            var item = unitOfWork.Repository<Product>().Entities
+                .Include(x => x.ProductCategory)
                 .FirstOrDefault(x => x.Id == request.FilterId);
 
             var candle = unitOfWork.Repository<Candle>().GetById(request.CandleId);
@@ -35,12 +35,10 @@ internal class FilterCandleCreateCommandHandler(IUnitOfWork unitOfWork) : IReque
 
             FilterCandle? toadd = new()
             {
-                EntityId = Guid.CreateVersion7(),
+                Id = Guid.CreateVersion7(),
                 CandleId = request.CandleId,
-                CandleGuid = candle.EntityId,
-                FilterType = item!.ItemCategory!.FilterType,
+                FilterType = item!.ProductCategory!.FilterType,
                 FilterId = request.FilterId,
-                FilterGuid = item.EntityId,
                 CreatedBy = request.UserName,
                 CreatedDate = DateTime.UtcNow,
                 Candle = candle,
@@ -49,7 +47,7 @@ internal class FilterCandleCreateCommandHandler(IUnitOfWork unitOfWork) : IReque
 
             var added = await unitOfWork.Repository<FilterCandle>().AddAsync(toadd);
             toadd.AddDomainEvent(new FilterCandleCreatedEvent(toadd));
-        } else if(chk.Id > 0 && chk.IsDeleted)
+        } else if(chk.Id != Guid.Empty && chk.IsDeleted)
         {
             chk.IsDeleted = false;
             await unitOfWork.Repository<FilterCandle>().UpdateAsync(chk);

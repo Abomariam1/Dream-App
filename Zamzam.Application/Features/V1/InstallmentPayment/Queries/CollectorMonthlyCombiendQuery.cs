@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Installments;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1.Installments;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.InstallmentPayment.Queries;
+namespace Dream.Application.Features.V1.InstallmentPayment.Queries;
 
 public record CollectorMonthlyCombiendQuery : IRequest<Result<List<InstallmentCombiendDto>>>;
 public class CollectorMonthlyCombiendQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<CollectorMonthlyCombiendQuery, Result<List<InstallmentCombiendDto>>>

@@ -1,10 +1,10 @@
-﻿using MediatR;
-using Zamzam.Application.DTOs.V1;
-using Zamzam.Shared;
+﻿using Dream.Application.DTOs.V1;
+using Dream.Shared;
+using MediatR;
 
-namespace Zamzam.Application.Features.V1.Cities.Queries;
+namespace Dream.Application.Features.V1.Cities.Queries;
 
-public record GetCityByIdQuery(int CityId) : IRequest<Result<CityDto>>
+public record GetCityByIdQuery(Guid CityId) : IRequest<Result<CityDto>>
 {
 
 }

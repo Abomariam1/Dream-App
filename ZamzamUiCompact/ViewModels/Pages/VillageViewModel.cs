@@ -1,6 +1,6 @@
 ﻿namespace ZamzamUiCompact.ViewModels.Pages;
 
-public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService): BaseValidator
+public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogService dialogService) : BaseValidator
 {
     const string villagController = "Village";
     const string cityController = "City";
@@ -83,8 +83,7 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
             Village = response.Data;
             VillagesList.Add(Village);
             Validate(response.Message, "Succeeded", InfoBarSeverity.Success);
-        }
-        else
+        } else
             Validate(response.Message, "Error", InfoBarSeverity.Error);
     }
 
@@ -104,7 +103,7 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
             Message = "يجب اختيار منطقة للتعديل";
             return;
         }
-        if(City == null || City.CityId == 0) return;
+        if(City == null || City.CityId == Guid.Empty) return;
 
         ContentDialogResult cmd = await dialogService.ShowSimpleDialogAsync(new SimpleContentDialogCreateOptions
         {
@@ -136,8 +135,7 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
                 VillagesList[index] = Village;
             }
             Validate(response.Message, "Succeeded", InfoBarSeverity.Success);
-        }
-        else
+        } else
         {
             Validate(response.Message, "Error", InfoBarSeverity.Error);
         }
@@ -163,7 +161,7 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
         });
         if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
-        if(Village.VillageId > 0)
+        if(Village.VillageId != Guid.Empty)
         {
             Result<int>? response = await unitOfWork.Service<VillageModel>().DeleteAsync($"{villagController}/{Village.VillageId}");
             if(response.Succeeded)
@@ -171,11 +169,9 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
                 VillagesList.Remove(Village);
                 SearchVillageList.Remove(Village);
                 Validate(response.Message, "Succeeded", InfoBarSeverity.Success);
-            }
-            else
+            } else
                 Validate(response.Message, "Error", InfoBarSeverity.Error);
-        }
-        else
+        } else
             Validate("يجب اختيار المنطقة اولا", "Error", InfoBarSeverity.Error);
     }
 
@@ -206,10 +202,11 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
         GovernoratesList = new ObservableCollection<GovernorateModel>(governorates.Data);
     }
 
+
     [RelayCommand]
     public void GetCitiesByGoverorateId()
     {
-        if(Governorate is null || Governorate.GovernorateId <= 0) return;
+        if(Governorate is null || Governorate.GovernorateId == Guid.Empty) return;
 
         var cities = AllCities.Where(x => x.GovernorateId == Governorate.GovernorateId);
         CitesList = new ObservableCollection<CityModel>(cities);
@@ -219,7 +216,7 @@ public partial class VillageViewModel(IUnitOfWork unitOfWork, IContentDialogServ
     [RelayCommand]
     public void GetVIllagesByCityId()
     {
-        if(City is null || City.CityId <= 0) return;
+        if(City is null || City.CityId == Guid.Empty) return;
 
         IEnumerable<VillageModel>? villages = SearchVillageList.Where(x => x.CityId == City.CityId);
         VillagesList = new ObservableCollection<VillageModel>(villages);

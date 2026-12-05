@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using Dream.Application.DTOs.V1.Pivots;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Pivots;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
 
-namespace Zamzam.Application.Features.V1.ReturnSales.Queries;
+namespace Dream.Application.Features.V1.ReturnSales.Queries;
 
 public record ReturnSalesRepresintativeItemsPivot(DateTime FromDate) : IRequest<Result<List<SalesRepreItemsObject>>>;
 internal class ReturnSalesRepresintativeItemsPivotHandler(IUnitOfWork unitOfWork) : IRequestHandler<ReturnSalesRepresintativeItemsPivot, Result<List<SalesRepreItemsObject>>>
@@ -14,7 +14,7 @@ internal class ReturnSalesRepresintativeItemsPivotHandler(IUnitOfWork unitOfWork
     {
         List<SalesRepreItemsObject>? orders = [.. unitOfWork.Repository<ReturnSaleOrder>().Entities
             .Include(d => d.OrderDetails)
-            .ThenInclude(x => x.Item)
+            .ThenInclude(x => x.Product)
             .Where(x => x.OrderDate >= request.FromDate)
             .Join(unitOfWork.Repository<SaleOrder>().Entities
             .Include(x => x.Employee),
@@ -22,16 +22,16 @@ internal class ReturnSalesRepresintativeItemsPivotHandler(IUnitOfWork unitOfWork
             so => so.Id,
             (ro, so) => new { ro.OrderDetails, so.Employee })
             .SelectMany(O => O.OrderDetails,
-            (o, od) => new { od.Item, o.Employee, od.Quantity })
+            (o, od) => new { od.Product, o.Employee, od.Quantity })
             .GroupBy(x => new
             {
-                ItemName = x.Item.Name,
+                ItemName = x.Product.Name,
                 EmployeeName = x.Employee.Name
             })
             .Select(g => new SalesRepreItemsObject
             {
                 RepresintativeItem = g.Key.EmployeeName,
-                ItemName = g.Key.ItemName,
+                ProductName = g.Key.ItemName,
                 GrandQuantity = g.Sum(X => X.Quantity)
             })];
 
@@ -45,11 +45,11 @@ internal class ReturnSalesRepresintativeItemsPivotHandler(IUnitOfWork unitOfWork
         //    .GroupBy(x => new
         //    {
         //        roductName= x.Product.Name,
-        //        EmployeeName = x.Employee.Name
+        //        RecipientName = x.Employee.Name
         //    })
         //    .Select(g => new SalesRepreItemsObject
         //    {
-        //        RepresintativeItem = g.Key.EmployeeName,
+        //        RepresintativeItem = g.Key.RecipientName,
         //        roductName = g.Key.roductName,
         //        GrandQuantity = g.Sum(X => X.Quantity)
         //    })];

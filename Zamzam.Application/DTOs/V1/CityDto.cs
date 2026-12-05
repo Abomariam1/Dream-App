@@ -1,24 +1,22 @@
-﻿using Zamzam.Domain.V1.Entites;
+﻿using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1;
+namespace Dream.Application.DTOs.V1;
 
 public class CityDto : DtoBase
 {
-    public Guid EntityId { get; set; }
-    public int CityId { get; set; }
+    public Guid CityId { get; set; }
     public string ArabicName { get; set; } = "";
     public string EnglishName { get; set; } = "";
     public string Capital { get; set; } = "";
     public int Population { get; set; }
     public decimal Area { get; set; }
     public string Location { get; set; } = "";
-    public int GovernorateId { get; set; }
+    public Guid GovernorateId { get; set; }
     public virtual GovernorateDto Governorate { get; set; } = new();
     public virtual List<VillageDto>? Villages { get; set; } = [];
 
     public static explicit operator CityDto(City? v) => v != null ? new()
     {
-        EntityId = v.EntityId,
         CityId = v.Id,
         ArabicName = v.ArabicName,
         EnglishName = v.EnglishName,

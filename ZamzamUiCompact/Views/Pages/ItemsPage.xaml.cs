@@ -12,4 +12,5 @@ public partial class ItemsPage : INavigableView<ItemsViewModel>
         DataContext = this;
         InitializeComponent();
     }
+
 }

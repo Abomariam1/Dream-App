@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Zamzam.Application.DTOs.V1.Pivots;
-using Zamzam.Application.Interfaces.Repositories;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Shared;
+using Dream.Application.DTOs.V1.Pivots;
+using Dream.Application.Interfaces.Repositories;
+using Dream.Domain.V1.Entites;
+using Dream.Shared;
 
-namespace Zamzam.Application.Features.V1.CollectorVillages.Queries;
+namespace Dream.Application.Features.V1.CollectorVillages.Queries;
 
 public record CollectorsItemsPivotQuery : IRequest<Result<List<CollectorsItemsQuentityDto>>>;
 
@@ -26,7 +26,7 @@ public class CollectorsItemsPivotHandler(IUnitOfWork unitOfWork) : IRequestHandl
             })
             .Join(unitOfWork.Repository<InstallmentedSaleOrder>().Entities
             .Include(x => x.OrderDetails)
-            .ThenInclude(x => x.Item)
+            .ThenInclude(x => x.Product)
             .Include(x => x.Customer)
             .Where(x => !x.IsDeleted && !x.IsReturned)
             .SelectMany(od => od.OrderDetails,

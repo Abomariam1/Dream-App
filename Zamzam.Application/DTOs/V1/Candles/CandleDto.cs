@@ -1,12 +1,11 @@
-﻿using Zamzam.Application.DTOs.V1;
-using Zamzam.Domain.V1.Entites;
-using Zamzam.Domain.V1.Types;
+﻿using Dream.Domain.V1.Entites;
+using Dream.Domain.V1.Types;
 
-namespace Zamzam.Application.DTOs.V1.Candles;
-public class CandleDto: DtoBase
+namespace Dream.Application.DTOs.V1.Candles;
+
+public class CandleDto : DtoBase
 {
-    public Guid EntityId { get; set; }
-    public int CandleId { get; set; }
+    public Guid CandleId { get; set; }
     public CandleType CandelType { get; set; }
     public string CandleName { get; set; } = string.Empty;
     public int LifeExpectancy { get; set; }
@@ -16,7 +15,6 @@ public class CandleDto: DtoBase
     public static explicit operator CandleDto(Candle v) => v == null ? new CandleDto() : new CandleDto
     {
         CandleId = v.Id,
-        EntityId = v.EntityId,
         CandelType = v.CandelType,
         CandleName = v.CandleName,
         LifeExpectancy = v.LifeExpectancy,

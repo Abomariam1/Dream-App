@@ -1,13 +1,14 @@
-﻿using Zamzam.Application.DTOs.V1.Candles;
-using Zamzam.Domain.V1.Entites;
+﻿using Dream.Application.DTOs.V1.Candles;
+using Dream.Domain.V1.Entites;
 
-namespace Zamzam.Application.DTOs.V1.Maintenances;
+namespace Dream.Application.DTOs.V1.Maintenances;
+
 public class MaintenanceItemDto
 {
-    public int MaintenanceId { get; set; }
-    public int ItemId { get; set; }
+    public Guid MaintenanceId { get; set; }
+    public Guid ProductId { get; set; }
     public string ItemName { get; set; } = string.Empty;
-    public int CategoryId { get; set; }
+    public Guid CategoryId { get; set; }
     public string CategoryName { get; set; } = string.Empty;
     public List<CandleLiteDto> Candles { get; set; } = [];
 
@@ -16,11 +17,11 @@ public class MaintenanceItemDto
         new MaintenanceItemDto()
         {
             MaintenanceId = v.Id,
-            ItemId = v.ItemId,
-            ItemName = v.Item?.Name ?? string.Empty,
-            CategoryId = v.Item?.ItemCategoryId ?? 0,
-            CategoryName = v.Item?.ItemCategory != null ? v.Item.ItemCategory.CategoryName : "",
-            Candles = v.Item?.FilterCandels != null ? (List<CandleLiteDto>)v.Item.FilterCandels
+            ProductId = v.ProductId,
+            ItemName = v.Product?.Name ?? string.Empty,
+            CategoryId = v.Product?.ProductCategoryId ?? Guid.Empty,
+            CategoryName = v.Product?.ProductCategory != null ? v.Product.ProductCategory.CategoryName : "",
+            Candles = v.Product?.FilterCandels != null ? (List<CandleLiteDto>)v.Product.FilterCandels
             .Select(x => (x.Candle != null ? (CandleLiteDto)x.Candle : new CandleLiteDto()))
             : []
 

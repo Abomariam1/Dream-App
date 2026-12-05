@@ -1,7 +1,7 @@
 ﻿using MediatR;
-using Zamzam.Domain.V1.Common.Interfaces;
+using Dream.Domain.V1.Common.Interfaces;
 
-namespace Zamzam.Domain.V1.Common;
+namespace Dream.Domain.V1.Common;
 
 public class DomainEventDispatcher(IMediator mediator): IDomainEventDispatcher
 {

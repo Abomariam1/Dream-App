@@ -1,4 +1,4 @@
-﻿namespace Zamzam.Application.Features.V1.InstallmentPayment.Queries;
+﻿namespace Dream.Application.Features.V1.InstallmentPayment.Queries;
 public class DelayedItemsDetalis
 {
     public string ItemName { get; set; } = string.Empty;

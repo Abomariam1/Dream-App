@@ -1,12 +1,12 @@
 ﻿using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using Zamzam.Application.Interfaces;
-using Zamzam.Domain.V1.Common;
-using Zamzam.Domain.V1.Common.Interfaces;
-using Zamzam.Infrastructure.ExeptionHandler;
-using Zamzam.Infrastructure.Services;
+using Dream.Application.Interfaces;
+using Dream.Domain.V1.Common;
+using Dream.Domain.V1.Common.Interfaces;
+using Dream.Infrastructure.ExeptionHandler;
+using Dream.Infrastructure.Services;
 
-namespace Zamzam.Infrastructure.Extensions
+namespace Dream.Infrastructure.Extensions
 {
     public static class IServiceCollectionExtensions
     {

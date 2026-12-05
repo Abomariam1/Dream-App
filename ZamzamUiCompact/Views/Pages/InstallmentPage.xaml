@@ -6,6 +6,7 @@
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
       xmlns:models="clr-namespace:ZamzamUiCompact.Models"
+      xmlns:customer="clr-namespace:ZamzamUiCompact.Models.Customers"
       xmlns:helpers="clr-namespace:ZamzamUiCompact.Helpers"
       xmlns:sys="clr-namespace:System;assembly=mscorlib"
       xmlns:local="clr-namespace:ZamzamUiCompact.Views.Pages"
@@ -91,95 +92,6 @@
                             Command="{Binding ViewModel.DeleteInstallmentCommand}"/>
                 </StackPanel>
 
-                <Grid >
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="80"/>
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-
-                    <StackPanel>
-                        <TextBlock Text="CLipBoard"
-                                   Margin="10 0 10 10"
-                                   VerticalAlignment="Center"/>
-                        <StackPanel Orientation="Horizontal" 
-                                Grid.Row="0">
-
-                            <ui:Button Margin="5 0" Content="Copy"
-                                   Command="{Binding ViewModel.AddClipBoardCommand}">
-                                <ui:Button.Icon>
-                                    <ui:SymbolIcon  Margin="0"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Symbol="CopyAdd24">
-                                        <ui:SymbolIcon.Foreground>
-                                            <SolidColorBrush Color="{DynamicResource TextFillColorPrimary}" />
-                                        </ui:SymbolIcon.Foreground>
-
-                                    </ui:SymbolIcon>
-                                </ui:Button.Icon>
-                            </ui:Button>
-
-                            <ui:Button Margin="0 0 5 0"
-                                   Content="Past"
-                                   Command="{Binding ViewModel.PastFromClipBoardCommand}">
-                                <ui:Button.Icon>
-                                    <ui:SymbolIcon  Margin="0"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Symbol="ClipboardPaste24">
-                                        <ui:SymbolIcon.Foreground>
-                                            <SolidColorBrush Color="{DynamicResource TextFillColorPrimary}" />
-                                        </ui:SymbolIcon.Foreground>
-
-                                    </ui:SymbolIcon>
-                                </ui:Button.Icon>
-                            </ui:Button>
-
-                            <ui:Button Content="Delete"
-                                   Command="{Binding ViewModel.RemoveFromClipBoardCommand}">
-                                <ui:Button.Icon>
-                                    <ui:SymbolIcon  Margin="0"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Symbol="Delete24">
-                                        <ui:SymbolIcon.Foreground>
-                                            <SolidColorBrush Color="{DynamicResource TextFillColorPrimary}" />
-                                        </ui:SymbolIcon.Foreground>
-
-                                    </ui:SymbolIcon>
-                                </ui:Button.Icon>
-                            </ui:Button>
-
-                        </StackPanel>
-                    </StackPanel>
-
-                    <ui:ListView Grid.Row="1"
-                             ItemsSource="{Binding ViewModel.Clips}"
-                              SelectedItem="{Binding ViewModel.ClipBoard}"
-                              ScrollViewer.CanContentScroll="False">
-                        <ui:ListView.ItemTemplate>
-                            <DataTemplate DataType="{x:Type helpers:InstallmentClipBoard}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock >
-                                    <Run Text="{Binding Value}" Foreground="Lime" />
-                                    <Run Text="     "/>
-                                    <Run Text="{Binding PayedOn,StringFormat={}{0:dd/MM/yyyy}}"/>
-                                    <Run Text="     "/>
-                                        
-                                    <Run Text="{Binding Employee.EmployeeName}"/>
-                                    <Run Text="               "/>
-                                    </TextBlock>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ui:ListView.ItemTemplate>
-                    </ui:ListView>
-                </Grid>
 
             </StackPanel>
 
@@ -264,62 +176,50 @@
                                 </StackPanel>
                             </Grid>
                             <StackPanel>
-                                <ui:ListView x:Name="CustList"
+                                <ui:DataGrid x:Name="CustList" 
+                                             AutoGenerateColumns="False"
                                              ItemsSource="{Binding ViewModel.Customers,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                              SelectedItem="{Binding ViewModel.Customer,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                              SelectionMode="Single"
-                                             SelectionChanged="CustList_SelectionChanged"
                                              ScrollViewer.CanContentScroll ="True" 
+                                             CanUserAddRows="False"
                                              >
-                                    <ui:ListView.View>
-                                        <GridView AllowsColumnReorder="True" >
-
-                                            <GridView.Columns>
-                                                <ui:GridViewColumn Header="اسم العميل" 
-                                                                        Width="auto"
-                                                                   MinWidth="150"
-                                                                   >
-                                                    <ui:GridViewColumn.CellTemplate >
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding CustomerName}"
-                                                                       Foreground="LightGreen"
-                                                                       TextWrapping="Wrap"/>
-                                                        </DataTemplate>
-                                                    </ui:GridViewColumn.CellTemplate>
-
-                                                </ui:GridViewColumn>
+                                    <ui:DataGrid.Columns>
+                                        <DataGridTextColumn Header="اسم العميل" Binding="{Binding CustomerName}" Width="*"/>
+                                        <DataGridTextColumn Header="المنطقة" Binding="{Binding VillageName}" Width="*"/>
+                                        <DataGridTextColumn Header="الباقي" Binding="{Binding Balance}" Width="*"/>
+                                        <DataGridTextColumn Header="قيمة القسط" Binding="{Binding InstalmentValue}" Width="*"/>
+                                    </ui:DataGrid.Columns>
+                                    <ui:DataGrid.RowDetailsTemplate>
+                                        <DataTemplate >
+                                            <ui:ListView ItemsSource="{Binding ProductInstallments}" 
+                                                         SelectionChanged="CustList_SelectionChanged"
+                                                         >
                                                 
-                                                <ui:GridViewColumn Header="الباقي"
-                                                                   MinWidth="100" >
+                                                <ui:ListView.ItemContainerStyle>
+                                                    <Style TargetType="ui:ListViewItem">
+                                                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                                        <Setter Property="Padding" Value="0"/>
+                                                        <Setter Property="Margin" Value="0,3,0,0"/>
+                                                        <Setter Property="Background" Value="Transparent"/>
+                                                        <Setter Property="Foreground" Value="Azure"/>
+                                                    </Style>
+                                                </ui:ListView.ItemContainerStyle>
+                                                <ui:ListView.View>
+                                                    <ui:GridView >
+                                                        <ui:GridView.Columns>
+                                                            <ui:GridViewColumn Header="اسم الصنف" DisplayMemberBinding="{Binding ProductName}"/>
+                                                            <ui:GridViewColumn Header="الباقي" DisplayMemberBinding="{Binding Balance}"/>
+                                                            <ui:GridViewColumn Header="قيمة القسط" DisplayMemberBinding="{Binding InstalmentValue}"/>
+                                                        </ui:GridView.Columns>
+                                                    </ui:GridView>
+                                                </ui:ListView.View>
 
-                                                    <ui:GridViewColumn.CellTemplate >
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding Balance,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}"
-                                                                       FontSize="18"
-                                                                       FontStyle="Oblique"
-                                                                       FontStretch="SemiCondensed"
-                                                                       Foreground="Moccasin"
-                                                                       FontWeight="ExtraBold"/>
-                                                        </DataTemplate>
-                                                    </ui:GridViewColumn.CellTemplate>
+                                            </ui:ListView>
 
-                                                </ui:GridViewColumn>
-                                                
-                                                <ui:GridViewColumn Header="قيمة القسط" DisplayMemberBinding="{Binding InstalmentValue}">
-
-                                                </ui:GridViewColumn>
-                                                
-                                                <ui:GridViewColumn Header="المنطقة"
-                                                                   DisplayMemberBinding="{Binding VillageName}"
-                                                                   MinWidth="150">
-
-                                                </ui:GridViewColumn>
-                                            
-                                            </GridView.Columns>
-
-                                        </GridView>
-                                    </ui:ListView.View>
-
+                                        </DataTemplate>
+                                    </ui:DataGrid.RowDetailsTemplate>
+                                    
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="SelectionChanged" SourceName="CustList">
                                             <i:InvokeCommandAction Command="{Binding ViewModel.GetCustomerInstallmentsCommand}"/>
@@ -327,7 +227,9 @@
                                     </i:Interaction.Triggers>
 
 
-                                </ui:ListView>
+                                </ui:DataGrid>
+                                
+                                
                             </StackPanel>
                         </StackPanel>
                     </ui:DynamicScrollViewer>
@@ -338,33 +240,35 @@
                         BorderThickness="1"
                         CornerRadius="10"
                         Margin="5 0">
-                        <StackPanel >
-                            <TextBlock Text="اقساط العميل" Margin="5"/>
-                            <ui:ListView x:Name="InstalList"
-                                         ItemsSource="{Binding ViewModel.CustomerInstallments,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
-                                         SelectedItem="{Binding ViewModel.CustomerInstallment,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
-                                         BorderBrush="Bisque"
-                                         Foreground="{DynamicResource TextFillColorPrimaryBrush}">
-                                <ui:ListView.View>
-                                    <GridView >
-                                        <GridViewColumn Header="تاريخ الدفع" 
-                                                    DisplayMemberBinding="{Binding PayedOn,StringFormat={}{0:dd-MM-yyyy}}"
-                                                    Width="auto"/>
-                                        <GridViewColumn Header="القيمة" DisplayMemberBinding="{Binding Value}" Width="auto"/>
-                                        <GridViewColumn Header="المحصل" DisplayMemberBinding="{Binding EmployeeName}" Width="auto"/>
-                                        <GridViewColumn Header="ملاحظات" DisplayMemberBinding="{Binding Notes}" Width="auto"/>
-                                    </GridView>
-                                </ui:ListView.View>
+                        <Grid >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="اقساط العميل" Margin="5"/>
+                        <ui:DataGrid x:Name="InstalList"
+                                     Grid.Row="1"
+                                     ItemsSource="{Binding ViewModel.CustomerInstallments,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                     SelectedItem="{Binding ViewModel.CustomerInstallment,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                     AutoGenerateColumns="False"
+                                     SelectionMode="Single"
+                                     CanUserAddRows="False"
+                                     ScrollViewer.CanContentScroll ="True" 
+                                     Foreground="Orange">
+                                <ui:DataGrid.Columns>
+                                    <DataGridTextColumn Header="قيمة القسط" Binding="{Binding Value,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
+                                    <DataGridTextColumn Header="تاريخ الدفع" Binding="{Binding PayedOn,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
+                                    <DataGridTextColumn Header="المحصل" Binding="{Binding EmployeeName,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
+                                    <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
+                                </ui:DataGrid.Columns>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged" SourceName="InstalList">
+                                    <i:InvokeCommandAction Command="{Binding ViewModel.FillTextsCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </ui:DataGrid>
 
-                                <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="SelectionChanged" SourceName="InstalList">
-                                        <i:InvokeCommandAction Command="{Binding ViewModel.FillTextsCommand}"/>
-                                    </i:EventTrigger>
-                                </i:Interaction.Triggers>
-
-                            </ui:ListView>
-
-                        </StackPanel>
+                        </Grid>
                 </Border>
 
             </Grid>

@@ -1,10 +1,10 @@
 ﻿namespace ZamzamUiCompact.Helpers;
 
-public class BytesToImageConverter: MarkupExtension, IValueConverter
+public class BytesToImageConverter : MarkupExtension, IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        BitmapImage? image = new(new Uri("pack://application:,,,/Assets/zamzamlogo.png"));
+        BitmapImage? image = new(new Uri("pack://application:,,,/Assets/dreamLogo.png"));
         if(value is byte[] bytes && bytes != null && bytes.Length > 0 && bytes[0] > 0)
         {
             MemoryStream memory = new(bytes!);
@@ -13,10 +13,9 @@ public class BytesToImageConverter: MarkupExtension, IValueConverter
                 image.BeginInit();
                 image.StreamSource = memory;
                 image.EndInit();
-            }
-            catch(Exception)
+            } catch(Exception)
             {
-                image = new BitmapImage(new Uri("pack://application:,,,/Assets/zamzamlogo.png"));
+                image = new BitmapImage(new Uri("pack://application:,,,/Assets/dreamLogo.png"));
             }
         }
         return image;
@@ -25,7 +24,7 @@ public class BytesToImageConverter: MarkupExtension, IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
         BitmapImage? imageSource = (BitmapImage)value;
-        imageSource ??= new BitmapImage(new Uri("pack://application:,,,/Assets/zamzamlogo.png"));
+        imageSource ??= new BitmapImage(new Uri("pack://application:,,,/Assets/dreamLogo.png"));
         Stream stream = imageSource.StreamSource;
         byte[] buffer = [];
         using(BinaryReader br = new(stream))

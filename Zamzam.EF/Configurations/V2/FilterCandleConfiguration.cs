@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Zamzam.Domain.V2.Entites;
-using Zamzam.Domain.V2.Types;
-using Zamzam.EF.Configurations.Common;
+using Dream.Domain.V2.Entites;
+using Dream.Domain.V2.Types;
+using Dream.EF.Configurations.Common;
 
-namespace Zamzam.EF.Configurations.V2;
+namespace Dream.EF.Configurations.V2;
 
 public class FilterCandleConfiguration : IEntityTypeConfiguration<FilterCandle>, IV2Configuration
 {
