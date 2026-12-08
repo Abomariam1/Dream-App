@@ -112,9 +112,9 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void AddEmployeeTeam()
     {
-        if(SelectedTeamEmployee == null || SelectedTeamEmployee.EmployeeId == Guid.Empty)
+        if (SelectedTeamEmployee == null || SelectedTeamEmployee.EmployeeId == Guid.Empty)
             return;
-        if(TeamEmployees.Contains(SelectedTeamEmployee))
+        if (TeamEmployees.Contains(SelectedTeamEmployee))
         {
             Validate("تم اضافة المندوب الي الفرق", "المناديب", InfoBarSeverity.Warning);
             return;
@@ -125,10 +125,10 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void RemovemployeeTeam()
     {
-        if(SelectedTeamEmployee == null || TeamEmployees.Count <= 0)
+        if (SelectedTeamEmployee == null || TeamEmployees.Count <= 0)
             return;
         var indexemp = TeamEmployees.IndexOf(SelectedTeamEmployee);
-        if(indexemp > -1)
+        if (indexemp > -1)
             TeamEmployees.RemoveAt(indexemp);
     }
 
@@ -164,7 +164,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     {
         base.RemoveOrderDetail(detail);
         InstallmentValue -= (Product.InstallmentValue * detail.Quantity);
-        if(OrderDetails.Count == 0)
+        if (OrderDetails.Count == 0)
             InstallmentValue = 0;
         var dt = OrderDetail;
     }
@@ -173,25 +173,25 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     public async Task AddInvoice()
     {
         ValidateAllProperties();
-        if(HasErrors)
+        if (HasErrors)
         {
             Message = string.Join(Environment.NewLine, GetErrors().Select(e => e.ErrorMessage));
             Validate(Message, "اضافة فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
-        if(OrderDetails.Count <= 0)
+        if (OrderDetails.Count <= 0)
         {
             Validate("يجب اضافة اصناف اولا", "اضافة فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
 
-        if(InvoceType == 0 && TotalRemaining > 0)
+        if (InvoceType == 0 && TotalRemaining > 0)
         {
             Validate("لايجب ان يكون هناك باقي في فاتورة كاش...", "اضافة فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
 
-        if(Employee is null || Employee.EmployeeId == Guid.Empty)
+        if (Employee is null || Employee.EmployeeId == Guid.Empty)
         {
             Validate("برجاء تحديد مسؤول المبيعات", "اضافة فاتورة بيع", InfoBarSeverity.Error);
             return;
@@ -203,17 +203,17 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             PrimaryButtonText = "نعم",
             CloseButtonText = "الغاء",
         });
-        if(cmd.HasFlag(ContentDialogResult.Primary))
+        if (cmd.HasFlag(ContentDialogResult.Primary))
         {
             CustomerModel customer = new();
-            if(IsNewCustomer)
+            if (IsNewCustomer)
             {
-                if(string.IsNullOrEmpty(CustomerName))
+                if (string.IsNullOrEmpty(CustomerName))
                 {
                     Validate("برجاء ادخال اسم العميل", "اضافة فاتورة بيع", InfoBarSeverity.Error);
                     return;
                 }
-                if(Village is null || Village.VillageId == Guid.Empty)
+                if (Village is null || Village.VillageId == Guid.Empty)
                 {
                     Validate("يجب اختيار القرية او المدينة للعميل", "اضافة فاتورة بيع", InfoBarSeverity.Error);
                     return;
@@ -232,11 +232,12 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
                     Village = Village,
                 };
                 Customer = customer;
-            } else
+            }
+            else
             {
-                if(Customer is null || Customer.CustomerId == Guid.Empty)
+                if (Customer is null || Customer.CustomerId == Guid.Empty)
                 {
-                    if(SearchCustomer is null || SearchCustomer.CustomerId == Guid.Empty)
+                    if (SearchCustomer is null || SearchCustomer.CustomerId == Guid.Empty)
                     {
                         Validate("يجب اختيار عميل", "اضافة فاتورة بيع", InfoBarSeverity.Error);
                         return;
@@ -267,7 +268,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             };
 
             Result<SaleModel>? result = await unitOfWork.Service<SaleModel>().AddAsync(saleController, saleOrder);
-            if(result.Succeeded)
+            if (result.Succeeded)
             {
                 Validate(result.Message, "Success", InfoBarSeverity.Success);
                 return;
@@ -280,39 +281,39 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     public async Task UpdateOrder()
     {
         ValidateAllProperties();
-        if(HasErrors)
+        if (HasErrors)
         {
             Message = string.Join(Environment.NewLine, GetErrors().Select(e => e.ErrorMessage));
             Validate(Message, "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
 
-        if(SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty)
+        if (SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty)
         {
             Validate("يجب اختيار فاتورة للتعديل!!!", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
 
-        if(OrderDetails.Count <= 0)
+        if (OrderDetails.Count <= 0)
         {
             Validate("يجب اضافة اصناف اولا", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
 
-        if(IsNewCustomer && (Village is null || Village.VillageId == Guid.Empty))
+        if (IsNewCustomer && (Village is null || Village.VillageId == Guid.Empty))
         {
             Validate("يجب اضافة القرية او المدينة للعميل", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
 
         }
 
-        if(InvoceType == 0 && TotalRemaining > 0)
+        if (InvoceType == 0 && TotalRemaining > 0)
         {
             Validate("لايجب ان يكون هناك باقي في فاتورة كاش...", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
         }
 
-        if(Customer is null || Customer.CustomerId == Guid.Empty)
+        if (Customer is null || Customer.CustomerId == Guid.Empty)
         {
             Validate("يجب اختيار عميل اولا", "تعديل فاتورة بيع", InfoBarSeverity.Error);
             return;
@@ -326,9 +327,9 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
             CloseButtonText = "الغاء",
         });
 
-        if(!cmd.HasFlag(ContentDialogResult.Primary)) return;
+        if (!cmd.HasFlag(ContentDialogResult.Primary)) return;
 
-        if(InvoceType == 1)
+        if (InvoceType == 1)
         {
             SaleModel? saleOrder = new()
             {
@@ -347,21 +348,22 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
                 InvoiceType = InvoceType,
             };
             List<Guid> listTeam = [];
-            if(TeamEmployees.Count > 0)
+            if (TeamEmployees.Count > 0)
             {
-                foreach(var employee in TeamEmployees)
+                foreach (var employee in TeamEmployees)
                     listTeam.Add(employee.EmployeeId);
                 saleOrder.SalesTeam = [.. listTeam];
             }
 
             Result<SaleModel>? result = await unitOfWork.Service<SaleModel>().UpdateAsync($"{saleController}/installmentUpdate", saleOrder);
-            if(result.Succeeded)
+            if (result.Succeeded)
             {
                 Validate(result.Message, "Success", InfoBarSeverity.Success);
                 return;
             }
             Validate(result.Message, "Error", InfoBarSeverity.Error);
-        } else
+        }
+        else
         {
             SaleModel? saleOrder = new()
             {
@@ -377,11 +379,11 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
                 InvoiceType = InvoceType,
             };
 
-            for(int i = 0; i < TeamEmployees.Count; i++)
+            for (int i = 0; i < TeamEmployees.Count; i++)
                 saleOrder.SalesTeam[i] = TeamEmployees[i].EmployeeId;
 
             Result<SaleModel>? result = await unitOfWork.Service<SaleModel>().UpdateAsync($"{saleController}/CashUpdate", saleOrder);
-            if(result.Succeeded)
+            if (result.Succeeded)
             {
                 Validate(result.Message, "Success", InfoBarSeverity.Success);
                 return;
@@ -400,7 +402,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     private async Task<ObservableCollection<CustomerModel>> GetCustomersAsync()
     {
         Result<List<CustomerModel>>? result = await unitOfWork.Service<CustomerModel>().GetAllAsync($"{customerController}/getCustomersLite");
-        if(!result.Succeeded)
+        if (!result.Succeeded)
         {
             Validate("فشل في جلب بيانات العملاء", "Error", InfoBarSeverity.Error);
             return [];
@@ -439,7 +441,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     private async Task<ObservableCollection<EmployeeLiteModel>> GetEmployeeModelsAsync()
     {
         Result<List<EmployeeLiteModel>>? result = await unitOfWork.Service<EmployeeLiteModel>().GetAllAsync($"{employeeController}/getallLite");
-        if(!result.Succeeded)
+        if (!result.Succeeded)
         {
             Validate("فشل في جلب بيانات العملاء", "Error", InfoBarSeverity.Error);
             return [];
@@ -450,7 +452,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     private async Task<ObservableCollection<ProductLite>> GetProductsModelsAsync()
     {
         var result = await unitOfWork.Service<ProductLite>().GetAllAsync($"{ProductController}/LiteProducts");
-        if(!result.Succeeded)
+        if (!result.Succeeded)
         {
             Validate("فشل في جلب بيانات الاصناف", "Error", InfoBarSeverity.Error);
             return [];
@@ -461,7 +463,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void FillCustomer()
     {
-        if(Customer != null)
+        if (Customer != null)
         {
             CustomerName = Customer.CustomerName;
         }
@@ -470,7 +472,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void OnCheckChanged(bool check)
     {
-        if(check)
+        if (check)
         {
             Customer = new();
         }
@@ -479,8 +481,8 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void GetCities()
     {
-        if(Governorate is null) return;
-        if(Governorate.GovernorateId > Guid.Empty)
+        if (Governorate is null) return;
+        if (Governorate.GovernorateId > Guid.Empty)
         {
             IEnumerable<CityModel>? cities = AllCities
                 .Where(x => x.GovernorateId == Governorate.GovernorateId)
@@ -492,8 +494,8 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void GetVIllages()
     {
-        if(City is null) return;
-        if(City.CityId > Guid.Empty)
+        if (City is null) return;
+        if (City.CityId > Guid.Empty)
         {
             var villages = AllVillages
             .Where(x => x.CityId == City.CityId)
@@ -505,7 +507,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public async Task GetOrders()
     {
-        if(SearchCustomer is null || SearchCustomer.CustomerId == Guid.Empty)
+        if (SearchCustomer is null || SearchCustomer.CustomerId == Guid.Empty)
         {
             Validate("يجب اختيار عميل للبحث", "بحث عن مبيعات عميل", InfoBarSeverity.Error);
             return;
@@ -513,13 +515,13 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
 
         Result<List<CustomSaleOrderModel>>? orders = await unitOfWork.Service<CustomSaleOrderModel>()
             .GetAllAsync($"{saleController}/GetSalesByCustomer/{SearchCustomer.CustomerId}");
-        if(orders.Succeeded)
+        if (orders.Succeeded)
         {
             SearchedOrderList = [.. orders.Data];
         }
         var balance = await unitOfWork.Service<CustomerInstallmentLiteModel>()
             .GetByIdAsync($"{installmentController}/GetCustomerById/{SearchCustomer.CustomerId}");
-        if(balance.Succeeded)
+        if (balance.Succeeded)
         {
             var data = balance.Data;
             Balance = data.Balance;
@@ -533,7 +535,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
     [RelayCommand]
     public void FillOrder()
     {
-        if(SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty) return;
+        if (SearchedOrder is null || SearchedOrder.OrderId == Guid.Empty) return;
 
         IsNewCustomer = false;
         Customer = Customers.FirstOrDefault(x => x.CustomerId == SearchedOrder.CustomerLite.CustomerId);
@@ -541,7 +543,7 @@ public partial class SalesViewModel(IUnitOfWork unitOfWork, IContentDialogServic
         OrderDate = SearchedOrder.OrderDate;
         InvoceType = SearchedOrder.InvoiceType;
         IsReturned = SearchedOrder.IsReturned;
-        if(InvoceType == 1)
+        if (InvoceType == 1)
         {
             InstallmentValue = SearchedOrder.InstallmentValue;
             NumOfInstallmentByMonths = SearchedOrder.InstallmentPeriodInMonths;

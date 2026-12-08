@@ -65,7 +65,6 @@ public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork) : BaseV
     private async Task SaveExcelFile(ObservableCollection<CollectorCustomerModel> collectorCustomers, FileInfo file)
     {
         var dt = new DataTable();
-        dt.Columns.Add("رقم العميل", typeof(int));
         dt.Columns.Add("اسم العميل", typeof(string));
         dt.Columns.Add("التليفون", typeof(string));
         dt.Columns.Add("العنوان", typeof(string));
@@ -79,7 +78,6 @@ public partial class CollectorCustomersViewModel(IUnitOfWork unitOfWork) : BaseV
 
         foreach(var item in collectorCustomers)
             dt.Rows.Add(
-                item.CustomerId,
                 item.CustomerName,
                 item.CustomerPhone,
                 item.CustomerAddress,

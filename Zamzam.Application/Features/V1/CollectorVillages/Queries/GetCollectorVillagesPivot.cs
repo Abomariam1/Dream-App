@@ -16,7 +16,8 @@ internal class GetCollectorVillagesPivotHandler(IUnitOfWork unitOfWork) : IReque
     {
         DateTime current = DateTime.Now;
         DateTime fromDate, toDate;
-        fromDate = new(current.AddMonths(-1).Year, current.AddMonths(-1).Month, 20);
+
+        fromDate = new(current.AddMonths(-1).Year, current.AddMonths(-1).Month, 11);
         toDate = new(current.Year, current.Month, 10);
 
         var result = unitOfWork.Repository<InstallmentedSaleOrder>().Entities
@@ -25,7 +26,9 @@ internal class GetCollectorVillagesPivotHandler(IUnitOfWork unitOfWork) : IReque
                 .Include(x => x.Customer)
                 .ThenInclude(x => x!.Village)
                 .Where(x => !x.IsReturned &&
-                x.OrderDate >= fromDate && x.OrderDate <= toDate)
+                x.OrderDate >= fromDate && x.OrderDate <= toDate
+                //x.OrderDate >= orderDate
+                )
                 .SelectMany(o => o.OrderDetails,
                 (o, od) => new { o.Customer!.Village, od.Product, od.Quantity })
                 .Join(unitOfWork.Repository<CollectorVillage>().Entities

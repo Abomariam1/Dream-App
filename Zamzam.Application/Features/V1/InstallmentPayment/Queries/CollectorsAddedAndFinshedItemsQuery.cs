@@ -14,6 +14,11 @@ internal class CollectorsAddedAndFinshedItemsQueryHandler(IUnitOfWork unitOfWork
     private readonly DateTime _current = DateTime.Now;
     public async Task<Result<List<CollectorAddedAndFinshedItemsDto>>> Handle(CollectorsAddedAndFinshedItemsQuery request, CancellationToken cancellationToken)
     {
+        var payedDateCondesion = _current.Day switch
+        {
+            <= 20 => new DateTime(_current.AddMonths(-1).Year, _current.AddMonths(-1).Month, 10),
+            _ => new DateTime(_current.Year, _current.Month, 10)
+        };
 
         DateTime toDate = DateTime.Now;
         DateTime fromDate = DateTime.Now;

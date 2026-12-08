@@ -13,88 +13,112 @@ public class CollectorStatisticPivotHandler(IUnitOfWork unitOfWork) : IRequestHa
 {
     public async Task<Result<List<CollectorStatisticDto>>> Handle(CollectorStatisticPivot request, CancellationToken cancellationToken)
     {
-        DateTime current = new(DateTime.Now.Year, DateTime.Now.Month, 1);
-        DateTime currentCondition = new(current.AddMonths(-1).Year, current.AddMonths(-1).Month, 23);
-        var collection = unitOfWork.Repository<CollectorVillage>().Entities
+        DateTime today = DateTime.Today;
+
+        DateTime StartOrder = today.Day < 20
+            ? new DateTime(today.AddMonths(-1).Year, today.AddMonths(-1).Month, 11)
+            : new DateTime(today.Year, today.Month, 11);
+
+        DateTime collectionStartDate = today.Day < 20
+            ? new DateTime(today.AddMonths(-1).Year, today.AddMonths(-1).Month, 20)
+            : new DateTime(today.Year, today.Month, 20);
+        DateTime collectionEndExclusive = today.AddDays(1);
+
+        var collection = await unitOfWork.Repository<CollectorVillage>().Entities
+            .AsNoTracking()
             .Include(x => x.Village)
             .Where(x => x.CollectorId == request.CollectorId)
+            .Join(unitOfWork.Repository<Customer>().Entities.AsNoTracking(),
+                village => village.VillageId,
+                customer => customer.VillageId,
+                (village, customer) => new
+                {
+                    village.VillageId,
+                    VillageName = village.Village!.ArabicName,
+                    CustomerId = customer.Id
+                })
+            .Join(unitOfWork.Repository<InstallmentedSaleOrder>().Entities.AsNoTracking()
+                    .Where(x => !(x.IsReturned || x.IsDeleted) &&
+                    x.OrderDate < StartOrder),
+                customer => customer.CustomerId,
+                order => order.CustomerId,
+                (customer, order) => new
+                {
+                    customer.VillageId,
+                    customer.VillageName,
+                    customer.CustomerId,
+                    OrderId = order.Id
+                })
+            .Join(unitOfWork.Repository<OrderDetail>().Entities.AsNoTracking()
+                    .Where(x => !(x.IsReturned || x.IsDeleted)),
+                order => order.OrderId,
+                detail => detail.OrderId,
+                (order, detail) => new
+                {
+                    order.VillageId,
+                    order.VillageName,
+                    order.CustomerId,
+                    order.OrderId,
+                    detail.Quantity
+                })
+            .Join(unitOfWork.Repository<CustomerInstallment>().Entities.AsNoTracking()
+                    .Where(x => !(x.IsDeleted || x.IsFinished || x.Balance <= 0)),
+                order => order.CustomerId,
+                installment => installment.CustomerId,
+                (order, installment) => new
+                {
+                    order.VillageId,
+                    order.VillageName,
+                    order.OrderId,
+                    order.Quantity,
+                    installment.Id,
+                    installment.InstalmentValue
+                })
+            .Join(unitOfWork.Repository<ProductInstallment>().Entities.AsNoTracking(),
+                installment => new { CustomerInstallmentId = installment.Id, installment.OrderId },
+                productInstallment => new
+                {
+                    CustomerInstallmentId = productInstallment.CustomerInstallmentId,
+                    productInstallment.OrderId
+                },
+                (installment, productInstallment) => new
+                {
+                    installment.VillageId,
+                    installment.VillageName,
+                    installment.Quantity,
+                    installment.InstalmentValue,
+                    ProductInstallmentId = productInstallment.Id
+                })
+            .ToListAsync(cancellationToken);
 
-            .Join(unitOfWork.Repository<InstallmentedSaleOrder>().Entities
-            .Include(x => x.Customer)
-            .Where(x => x.OrderDate < currentCondition),
-            x => x.VillageId,
-            x => x.Customer!.VillageId,
-            (v, c) => new
+        var paidInstallments = await unitOfWork.Repository<Installment>().Entities
+            .AsNoTracking()
+            .Where(x => x.EmployeeId == request.CollectorId
+                        && x.PayedOn >= collectionStartDate)
+            .GroupBy(x => x.ProductInstallmentId)
+            .Select(x => new
             {
-                v.VillageId,
-                VillageName = v.Village!.ArabicName,
-                OrderId = c.Id,
-                c.CustomerId,
+                ProductInstallmentId = x.Key,
+                TotalPaid = x.Sum(x => x.Value)
             })
-            .GroupJoin(unitOfWork.Repository<OrderDetail>().Entities
-            .Where(x => !(x.IsReturned || x.IsDeleted)),
-            x => x.OrderId,
-            x => x.OrderId,
-            (inst, od) => new
+            .ToListAsync(cancellationToken);
+
+        Dictionary<Guid, decimal> paidByProductInstallment = paidInstallments
+            .ToDictionary(x => x.ProductInstallmentId, x => x.TotalPaid);
+
+        var final = collection
+            .GroupBy(x => new { x.VillageId, x.VillageName })
+            .Select(village => new CollectorStatisticDto
             {
-                order = inst,
-                Det = od,
-            })
-            .SelectMany(x => x.Det.DefaultIfEmpty(),
-            (order, detail) => new
-            {
-                order.order.VillageId,
-                order.order.VillageName,
-                order.order.CustomerId,
-                ItemCount = detail != null ? detail.Quantity : 0
-            })
-            .Join(unitOfWork.Repository<CustomerInstallment>().Entities
-            .Where(x => !(x.IsDeleted || x.IsFinished)),
-            x => x.CustomerId,
-            x => x.CustomerId,
-            (order, cust) => new
-            {
-                order.VillageId,
-                order.VillageName,
-                cust.Id,
-                order.ItemCount,
-                cust.InstalmentValue,
+                VillageId = village.Key.VillageId,
+                VillageName = village.Key.VillageName,
+                ProductsCount = village.Sum(x => x.Quantity),
+                ToBeCollecting = village.Sum(x => x.InstalmentValue),
+                Collected = village.Sum(x => paidByProductInstallment.GetValueOrDefault(x.ProductInstallmentId))
             })
             .ToList();
 
-        var result = unitOfWork.Repository<Installment>().Entities
-            .Where(x => x.PayedOn >= current)
-            .GroupBy(x => new { x.EmployeeId, x.ProductInstallmentId })
-            .Select(x => new
-            {
-                CollectorId = x.Key.EmployeeId,
-                installmentId = x.Key.ProductInstallmentId,
-                TotalPayed = x.Sum(x => x.Value)
-            });
-
-        var final = collection
-            .GroupJoin(result,
-            x => x.Id,
-            x => x.installmentId,
-            (col, res) => new
-            {
-                Col = col,
-                Res = res
-            })
-            .GroupBy(x =>
-            new { x.Col.VillageId, x.Col.VillageName })
-            .Select(x => new CollectorStatisticDto
-            {
-                VillageId = x.Key.VillageId,
-                VillageName = x.Key.VillageName,
-                ItemsCount = x.Sum(x => x.Col.ItemCount),
-                ToBeCollecting = x.Sum(x => x.Col.InstalmentValue),
-                Collected = x.Sum(x =>
-                x.Res.Sum(x => x.TotalPayed))
-            }).ToList();
-
         return await Result<List<CollectorStatisticDto>>.SuccessAsync(final);
-
     }
 }
 

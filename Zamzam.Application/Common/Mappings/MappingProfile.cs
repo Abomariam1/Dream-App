@@ -46,7 +46,7 @@ public class MappingProfile: Profile
         //.ForMember(dst => dst.DepartmentName,
         //src => src.MapFrom(x => x.DepName))
         //.ForMember(dst => dst.DepartmentId,
-        //src => src.MapFrom(x => x.ProductInstallmentId))
+        //src => src.MapFrom(x => x.Id))
         //.ForMember(dst => dst.Employees,
         //src => src.MapFrom(x => x.Employees.Where(x => x.IsDeleted == false)))
         //.ReverseMap();

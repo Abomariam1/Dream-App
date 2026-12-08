@@ -14,8 +14,8 @@ public class CollectorCustomersDistributionQuertHandler(IUnitOfWork unitOfWork) 
     public async Task<Result<List<CollectorCustomerDistributionDto>>> Handle(CollectorCustomersDistributionQuert request, CancellationToken cancellationToken)
     {
         var current = DateTime.Now;
-        DateTime fromDate = new(current.AddMonths(-1).Year, current.AddMonths(-1).Month, 23);
-        DateTime toDate = new(current.Year, current.Month, 22);
+        DateTime fromDate = new(current.AddMonths(-1).Year, current.AddMonths(-1).Month, 11);
+        DateTime toDate = new(current.Year, current.Month, 10);
 
         var result = unitOfWork.Repository<InstallmentedSaleOrder>().Entities
             .Include(x => x.Customer)

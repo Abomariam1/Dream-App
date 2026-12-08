@@ -203,10 +203,21 @@
                                                         <Setter Property="Margin" Value="0,3,0,0"/>
                                                         <Setter Property="Background" Value="Transparent"/>
                                                         <Setter Property="Foreground" Value="Azure"/>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="Background" Value="#2E5090"/>
+                                                                <Setter Property="Foreground" Value="White"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter Property="Background" Value="#1E3A5F"/>
+                                                                <Setter Property="Foreground" Value="Yellow"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
                                                     </Style>
                                                 </ui:ListView.ItemContainerStyle>
+                                                
                                                 <ui:ListView.View>
-                                                    <ui:GridView >
+                                                    <ui:GridView>
                                                         <ui:GridView.Columns>
                                                             <ui:GridViewColumn Header="اسم الصنف" DisplayMemberBinding="{Binding ProductName}"/>
                                                             <ui:GridViewColumn Header="الباقي" DisplayMemberBinding="{Binding Balance}"/>
@@ -257,7 +268,7 @@
                                      Foreground="Orange">
                                 <ui:DataGrid.Columns>
                                     <DataGridTextColumn Header="قيمة القسط" Binding="{Binding Value,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
-                                    <DataGridTextColumn Header="تاريخ الدفع" Binding="{Binding PayedOn,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
+                                    <DataGridTextColumn Header="تاريخ الدفع" Binding="{Binding PayedOn,ConverterCulture='ar-EG',StringFormat=d}" Width="*" Foreground="Orange"/>
                                     <DataGridTextColumn Header="المحصل" Binding="{Binding EmployeeName,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
                                     <DataGridTextColumn Header="ملاحظات" Binding="{Binding Notes,ConverterCulture='ar-EG'}" Width="*" Foreground="Orange"/>
                                 </ui:DataGrid.Columns>

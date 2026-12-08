@@ -17,8 +17,8 @@ internal class InstallmentCollectorDelayedQueryHandler(IUnitOfWork unitOfWork) :
 
         var delayedDate = curent.Day switch
         {
-            <= 17 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 10),
-            _ => new DateTime(curent.Year, curent.Month, 10)
+            < 20 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 11),
+            _ => new DateTime(curent.Year, curent.Month, 11)
         };
 
         var delayed = await (unitOfWork.Repository<CustomerInstallment>().Entities

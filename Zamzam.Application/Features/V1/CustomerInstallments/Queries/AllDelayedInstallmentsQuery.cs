@@ -17,8 +17,8 @@ public class AllDelayedInstallmentsQueryHandler(IUnitOfWork unitOfWork) : IReque
 
         var getDate = curent.Day switch
         {
-            <= 17 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 10),
-            _ => new DateTime(curent.Year, curent.Month, 10)
+            < 20 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 11),
+            _ => new DateTime(curent.Year, curent.Month, 11)
         };
 
         var delayed = unitOfWork.Repository<CustomerInstallment>().Entities
@@ -26,7 +26,7 @@ public class AllDelayedInstallmentsQueryHandler(IUnitOfWork unitOfWork) : IReque
             .ThenInclude(x => x!.Village)
             .Include(x => x.ProductInstallments)
             .Where(x => x.Balance > 0)
-            .Where(x => x.LastPayment < getDate)
+            .Where(x => x.LastPayment <= getDate)
             .Join(unitOfWork.Repository<CollectorVillage>().Entities
             .Include(x => x.Employee),
             inst => inst.Customer!.VillageId,

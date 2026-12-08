@@ -1,0 +1,7 @@
+/* Visual Studio Settings File */
+{
+  "debugging.symbols.location.searchPaths": [],
+  "debugging.symbols.load.includedModules": [],
+  "debugging.general.loadDllExports": true,
+  "debugging.general.enableNativeDebugHeap": true
+}

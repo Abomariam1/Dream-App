@@ -9,7 +9,7 @@ public class CollectorVillageConfiguration : IEntityTypeConfiguration<CollectorV
 {
     public void Configure(EntityTypeBuilder<CollectorVillage> builder)
     {
-        //builder.Property(x => x.ProductInstallmentId)
+        //builder.Property(x => x.Id)
         //    .UseIdentityColumn()
         //    .ValueGeneratedOnAdd();
         builder.Ignore(x => x.Id);

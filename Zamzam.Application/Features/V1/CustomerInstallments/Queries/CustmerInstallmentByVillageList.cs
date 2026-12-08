@@ -13,29 +13,30 @@ internal class CustmerInstallmentByVillageListHandler(IUnitOfWork unitOfWork) : 
 {
     public async Task<Result<List<CustomerInstallmentDto>>> Handle(CustmerInstallmentByVillageList request, CancellationToken cancellationToken)
     {
-        if(request.VillageId == Guid.Empty)
+        if (request.VillageId == Guid.Empty)
             return await Result<List<CustomerInstallmentDto>>.FailureAsync($"يجب ادخال القرية...");
 
         var village = unitOfWork.Repository<Village>().GetById(request.VillageId);
 
-        string villageName = string.Empty;
-        if(village == null)
+        if (village == null)
             return await Result<List<CustomerInstallmentDto>>.FailureAsync($"لم يتم ايجاد القرية");
 
+        string villageName = string.Empty;
         villageName = village.ArabicName;
 
         List<CustomerInstallmentDto>? list = [.. unitOfWork.Repository<CustomerInstallment>().Entities
-                .Include(x => x.Customer)
-                .ThenInclude(x => x!.Village)
-                .Include(i => i.ProductInstallments)
-                .ThenInclude(e => e.Installments)
-                .ThenInclude(x => x.Employee)
-                .Include(x => x.ProductInstallments)
-                .ThenInclude(x => x.Product)
-                .Where(x => x.Customer!.VillageId == request.VillageId
-                && !(x.IsDeleted || x.IsFinished)
-                && !x.ProductInstallments.Any(x => x.IsDeleted))
-                .Select(x => (CustomerInstallmentDto)x)];
+            .AsNoTracking()
+            .Include(x => x.Customer)
+            .ThenInclude(x => x!.Village)
+            .Include(i => i.ProductInstallments)
+            .ThenInclude(e => e.Installments)
+            .ThenInclude(x => x.Employee)
+            .Include(x => x.ProductInstallments)
+            .ThenInclude(x => x.Product)
+            .Where(x => x.Customer!.VillageId == request.VillageId
+            && !(x.IsDeleted || x.IsFinished)
+            && x.ProductInstallments.Any(x => !x.IsDeleted))
+            .Select(x => (CustomerInstallmentDto)x)];
 
         return await Result<List<CustomerInstallmentDto>>.SuccessAsync(list);
     }

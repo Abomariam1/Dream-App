@@ -196,7 +196,7 @@ public class SaleSeedService(IMediator mediator, Common common)
 
         //var command = new ProductInstallmentAddCommand()
         //{
-        //    ProductInstallmentId = customerInstallmentId,
+        //    Id = customerInstallmentId,
         //    Balance = balance,
         //    PayedOn = payedOn,
         //    OrderId = orderId,

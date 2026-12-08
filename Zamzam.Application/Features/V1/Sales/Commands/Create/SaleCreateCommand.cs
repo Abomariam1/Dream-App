@@ -34,11 +34,11 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
 {
     public async Task<Result<SaleResponse>> Handle(SaleCreateCommand request, CancellationToken cancellationToken)
     {
-        if(request.OrderDetails?.Count == 0)
+        if (request.OrderDetails?.Count == 0)
             return Result<SaleResponse>.Failure("يجب اضافة اصناف للفاتورة اولا!!!!");
         //Customer
         Customer? customer = new();
-        if(request.Customer.CustomerId == Guid.Empty)
+        if (request.Customer.CustomerId == Guid.Empty)
         {
 
             customer = new()
@@ -57,16 +57,17 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
             customer = unitOfWork.Repository<Customer>().Add(customer);
             customer.AddDomainEvent(new CreatedCustomerEvent(customer));
 
-        } else
+        }
+        else
             customer = unitOfWork.Repository<Customer>().GetById(request.Customer.CustomerId);
 
         Village? village = new();
-        if(request.Customer.VillageId != Guid.Empty)
+        if (request.Customer.VillageId != Guid.Empty)
             village = unitOfWork.Repository<Village>().GetById(request.Customer.VillageId);
         else
             return Result<SaleResponse>.Failure("يجب اختيار القرية للعميل اولا!!!!");
 
-        if(request.EmployeeId == Guid.Empty)
+        if (request.EmployeeId == Guid.Empty)
             return Result<SaleResponse>.Failure("يجب اختيار الموظف المحدد للفاتورة");
 
         var seller = unitOfWork.Repository<Employee>().GetById(request.EmployeeId);
@@ -77,13 +78,13 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
         Guid orderGuid = Guid.CreateVersion7();
 
         // Order Details
-        foreach(OrderDetailsDto requestDetails in request.OrderDetails!)
+        foreach (OrderDetailsDto requestDetails in request.OrderDetails!)
         {
             Product? product = unitOfWork.Repository<Product>().Entities
                 .Include(x => x.ProductCategory)
                 .FirstOrDefault(x => x.Id == requestDetails.ProductId);
 
-            if(product == null)
+            if (product == null)
                 return await Result<SaleResponse>.FailureAsync($"لم يتم العثور على الصنف {requestDetails.ProductName}");
 
             details.Add(new()
@@ -111,7 +112,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
         // Order
         IOrder? saleOrder = null;
 
-        switch(request.InvoiceType)
+        switch (request.InvoiceType)
         {
             case 0:
                 {
@@ -135,9 +136,9 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                     SaleOrder? addedOrder = unitOfWork.Repository<SaleOrder>().Add((SaleOrder)saleOrder);
                     addedOrder.AddDomainEvent(new SaleCreatedEvent(addedOrder));
 
-                    if(request.SalesTeam?.Length > 0)
+                    if (request.SalesTeam?.Length > 0)
                     {
-                        foreach(var emplo in request.SalesTeam)
+                        foreach (var emplo in request.SalesTeam)
                         {
                             var employee = unitOfWork.Repository<Employee>().GetById(emplo);
                             team.Add(new SalesTeam()
@@ -180,9 +181,9 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                     addedOrder.AddDomainEvent(new SaleCreatedEvent(addedOrder));
 
 
-                    if(request.SalesTeam?.Length > 0)
+                    if (request.SalesTeam?.Length > 0)
                     {
-                        foreach(var employ in request.SalesTeam)
+                        foreach (var employ in request.SalesTeam)
                         {
                             var employee = unitOfWork.Repository<Employee>().GetById(employ);
                             team.Add(new SalesTeam()
@@ -201,7 +202,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                     List<ProductInstallment> productInstallments = [];
 
 
-                    if(CustomerInstallment != null && CustomerInstallment.CustomerId != Guid.Empty)
+                    if (CustomerInstallment != null && CustomerInstallment.CustomerId != Guid.Empty)
                     {
                         CustomerInstallment.Balance += saleOrder.TotalRemaining;
                         CustomerInstallment.InstalmentValue += request.InstallmentValue;
@@ -209,7 +210,8 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                         CustomerInstallment.UpdatedBy = request.CreatedBy;
                         CustomerInstallment.UpdatedDate = DateTime.Now;
                         await unitOfWork.Repository<CustomerInstallment>().UpdateAsync(CustomerInstallment);
-                    } else
+                    }
+                    else
                     {
                         var newInstallment = new CustomerInstallment()
                         {
@@ -229,19 +231,20 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
                         CustomerInstallment? savedCustomerInstallment = await unitOfWork.Repository<CustomerInstallment>().AddAsync(CustomerInstallment);
                     }
 
-                    foreach(OrderDetail od in details)
+                    foreach (OrderDetail od in details)
                     {
                         ProductInstallment productInstallment = new()
                         {
                             Id = Guid.CreateVersion7(),
                             CustomerInstallment = CustomerInstallment,
-                            InstalmentValue = od.Quantity == 1 ? od.Product.InstallmentValue : (request.InstallmentValue * od.Quantity),
+                            InstalmentValue = request.InstallmentValue,  //od.Quantity == 1 ? od.Product.InstallmentValue : (request.InstallmentValue * od.Quantity),
                             Balance = od.NetPrice,
                             PayedOn = request.OrderDate,
                             OrderId = orderGuid,
                             ProductId = od.ProductId,
                             CreatedBy = request.CreatedBy,
-                            CreatedDate = DateTime.Now
+                            CreatedDate = DateTime.Now,
+
                         };
                         productInstallments.Add(productInstallment);
                     }
@@ -256,7 +259,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
 
         details.ForEach(od =>
             {
-                if(od.Product.ProductCategory.FilterType != FilterType.None)
+                if (od.Product.ProductCategory.FilterType != FilterType.None)
                 {
                     maintenances.Add(new Maintenance
                     {
@@ -271,7 +274,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
             });
 
 
-        if(maintenances.Count != 0)
+        if (maintenances.Count != 0)
         {
             maintenances.ForEach(mn =>
             {
@@ -299,7 +302,7 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
 
         var collector = unitOfWork.Repository<CollectorVillage>().Entities
             .FirstOrDefault(x => x.VillageId == customer.VillageId);
-        if(collector == null || collector.CollectorId == Guid.Empty)
+        if (collector == null || collector.CollectorId == Guid.Empty)
         {
             var col = unitOfWork.Repository<Employee>().Entities.FirstOrDefault(x => x.Name == "المحصل الافتراضي");
             await unitOfWork.Repository<CollectorVillage>().AddAsync(new CollectorVillage
@@ -310,19 +313,21 @@ internal class SaleCreateCommandHandler(IUnitOfWork unitOfWork) : IRequestHandle
             });
         }
 
-        using(IDbTransaction transaction = await unitOfWork.BeginTransactionAsync(IsolationLevel.ReadCommitted))
+        using (IDbTransaction transaction = await unitOfWork.BeginTransactionAsync(IsolationLevel.ReadCommitted))
         {
             try
             {
                 int count = await unitOfWork.Save(cancellationToken);
                 return count > 0 ? Result<SaleResponse>.Success(new SaleResponse(), "تم انشاء فاتورة مبيعات بنجاح ....")
                     : Result<SaleResponse>.Failure("فشل في انشاء فاتورة مبيعات!!!");
-            } catch(Exception e)
+            }
+            catch (Exception e)
             {
                 transaction.Rollback();
 
                 return Result<SaleResponse>.Failure(e.Message);
-            } finally
+            }
+            finally
             {
                 await unitOfWork.CommitTransactionAsync();
             }

@@ -14,10 +14,10 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
     {
         DateTime currentDate = DateTime.Now;
         DateTime orderDate;
-        if(currentDate.Day < 21)
-            orderDate = new(currentDate.AddMonths(-1).Year, currentDate.AddMonths(-1).Month, 21);
+        if (currentDate.Day < 11)
+            orderDate = new(currentDate.AddMonths(-1).Year, currentDate.AddMonths(-1).Month, 11);
         else
-            orderDate = new(currentDate.Year, currentDate.Month, 21);
+            orderDate = new(currentDate.Year, currentDate.Month, 11);
 
         var collectorVillages = unitOfWork.Repository<CollectorVillage>().Entities
                 .Include(cv => cv.Village)
@@ -25,7 +25,7 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
 
         var installmentOrders = unitOfWork.Repository<InstallmentedSaleOrder>().Entities
             .Include(x => x.Customer)
-            .Where(so => so.OrderDate < orderDate && !so.IsReturned);
+            .Where(iso => iso.OrderDate < orderDate && !iso.IsReturned);
 
         var joinedOrders = collectorVillages
             .Join(installmentOrders,
@@ -72,7 +72,7 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
 
         var customersWithInstallments = unitOfWork.Repository<CustomerInstallment>().Entities
             .Include(ci => ci.ProductInstallments)
-            .Where(ci => ci.Balance > 0);
+            .Where(ci => ci.Balance > 0 && !ci.IsDeleted && ci.LastPayment < orderDate);
 
         var result = ordersWithDetails
             .Join(customersWithInstallments,
@@ -92,7 +92,7 @@ internal class CollectorCustomersQueryHandler(IUnitOfWork unitOfWork) : IRequest
                     TotalPayed = customer.ProductInstallments != null ? customer.ProductInstallments.Sum(inst => inst.InstalmentValue) : 0,
                     VillageName = order.VillageName
                 });
-        if(result is null)
+        if (result is null)
             return await Result<IEnumerable<CollectorCustomerDto>>.FailureAsync("لم يتم ايجاد عملاء ");
         return await Result<IEnumerable<CollectorCustomerDto>>.SuccessAsync(result);
     }

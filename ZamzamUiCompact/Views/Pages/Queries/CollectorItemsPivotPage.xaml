@@ -57,7 +57,7 @@
                              >
                         <ui:DataGrid.Columns>
                             <DataGridTextColumn Header="المحصل" Binding="{Binding CollectorName}"/>
-                            <DataGridTextColumn Header="عدد الاجهزة" Binding="{Binding ItemCount}"/>
+                            <DataGridTextColumn Header="عدد الاجهزة" Binding="{Binding ProductsCount}"/>
                             <DataGridTextColumn Header="ما يجب تحصيله" Binding="{Binding TotalValue}"/>
                             <DataGridTextColumn Header="ما تم تحصيله" Binding="{Binding TotalPayed}"/>
                         </ui:DataGrid.Columns>
@@ -96,7 +96,7 @@
                                  AutoGenerateColumns="False">
                         <ui:DataGrid.Columns>
                             <DataGridTextColumn Header="المنطقة" Binding="{Binding  VillageName}"/>
-                            <DataGridTextColumn Header="عدد الاجهزة" Binding="{Binding ItemsCount}"/>
+                            <DataGridTextColumn Header="عدد الاجهزة" Binding="{Binding ProductsCount}"/>
                             <DataGridTextColumn Header="اجمالي قيمة القسط" Binding="{Binding ToBeCollecting}"/>
                             <DataGridTextColumn Header="ما تم تحصيله" Binding="{Binding Collected}"/>
                         </ui:DataGrid.Columns>
@@ -121,6 +121,7 @@
                                            FontSize="20"
                                            Margin="20 0 0 0"/>
                                 <TextBlock Text="{Binding ViewModel.ItemsCount}"
+                                           FontSize="20"
                                            Margin="10 0"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">

@@ -1,9 +1,9 @@
-﻿using MediatR;
-using Microsoft.EntityFrameworkCore;
-using Dream.Application.DTOs.V1.Installments;
+﻿using Dream.Application.DTOs.V1.Installments;
 using Dream.Application.Interfaces.Repositories;
 using Dream.Domain.V1.Entites;
 using Dream.Shared;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Dream.Application.Features.V1.InstallmentPayment.Queries;
 
@@ -14,9 +14,15 @@ public class CollectorMonthlyCombiendQueryHandler(IUnitOfWork unitOfWork) : IReq
     {
         DateTime curent = DateTime.UtcNow;
 
+        var collectedDate = curent.Day switch
+        {
+            < 20 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 20),
+            _ => new DateTime(curent.Year, curent.Month, 20)
+        };
+
         var all = unitOfWork.Repository<Installment>().Entities
              .Include(e => e.Employee)
-             .Where(d => d.PayedOn >= new DateTime(curent.Year, curent.Month, 1))
+             .Where(d => d.PayedOn >= collectedDate)
              .GroupBy(e => e.Employee!.Name)
              .Select(s => new InstallmentCombiendDto
              {

@@ -1,9 +1,9 @@
-﻿using MediatR;
-using Microsoft.EntityFrameworkCore;
-using Dream.Application.DTOs.V1.Pivots;
+﻿using Dream.Application.DTOs.V1.Pivots;
 using Dream.Application.Interfaces.Repositories;
 using Dream.Domain.V1.Entites;
 using Dream.Shared;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Dream.Application.Features.V1.CollectorVillages.Queries;
 
@@ -12,8 +12,15 @@ internal class CollectorItemPivotCommandHandler(IUnitOfWork unitOfWork) : IReque
 {
     public async Task<Result<List<CollectorItemsPivot>>> Handle(CollectorItemPivotCommand request, CancellationToken cancellationToken)
     {
+        var curent = DateTime.Today;
+
+        var payedDateCondesion = curent.Day switch
+        {
+            < 20 => new DateTime(curent.AddMonths(-1).Year, curent.AddMonths(-1).Month, 20),
+            _ => new DateTime(curent.Year, curent.Month, 20)
+        };
+
         DateTime PayedDate = new(DateTime.Now.Year, DateTime.Now.Month, 1);
-        DateTime payedDateCondesion = new(PayedDate.AddMonths(-1).Year, PayedDate.AddMonths(-1).Month, 23);
         var result = unitOfWork.Repository<CollectorVillage>().Entities
             .Include(x => x.Employee)
             .Include(x => x.Village)
@@ -63,14 +70,14 @@ internal class CollectorItemPivotCommandHandler(IUnitOfWork unitOfWork) : IReque
             {
                 CollectorId = x.Key.CollectorId,
                 CollectorName = x.Key.CollectorName,
-                ItemCount = x.Sum(s => s.ItemsCount),
+                ProductsCount = x.Sum(s => s.ItemsCount),
                 TotalValue = x.Sum(s => s.HaveToPay),
             })
             .DefaultIfEmpty()
             .ToList();
 
         var collection = unitOfWork.Repository<Installment>().Entities
-            .Where(x => x.PayedOn >= PayedDate)
+            .Where(x => x.PayedOn >= payedDateCondesion)
             .GroupBy(x => x.EmployeeId)
             .Select(x => new
             {
@@ -91,7 +98,7 @@ internal class CollectorItemPivotCommandHandler(IUnitOfWork unitOfWork) : IReque
             {
                 CollectorId = x.res!.CollectorId,
                 CollectorName = x.res.CollectorName,
-                ItemCount = x.res.ItemCount,
+                ProductsCount = x.res.ProductsCount,
                 TotalValue = x.res.TotalValue,
                 TotalPayed = c != null ? c.TotalPayed : 0
             })

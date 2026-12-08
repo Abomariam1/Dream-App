@@ -169,77 +169,10 @@
                           </Paragraphs>
                           <rd:DefaultName>Date</rd:DefaultName>
                           <Top>0.48611in</Top>
-                          <Left>2.57353in</Left>
+                          <Left>2.95777in</Left>
                           <Height>0.25in</Height>
-                          <Width>1.55556in</Width>
+                          <Width>1.17132in</Width>
                           <ZIndex>2</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="Textbox7">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>No:</Value>
-                                  <Style>
-                                    <FontSize>12pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox7</rd:DefaultName>
-                          <Top>0.50463in</Top>
-                          <Left>0.20334in</Left>
-                          <Height>0.25in</Height>
-                          <Width>0.32871in</Width>
-                          <ZIndex>3</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="CustomerId">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>12pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>CustomerId</rd:DefaultName>
-                          <Top>0.50463in</Top>
-                          <Left>0.53205in</Left>
-                          <Height>0.25in</Height>
-                          <Width>1in</Width>
-                          <ZIndex>4</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -274,7 +207,7 @@
                           <Left>3.60593in</Left>
                           <Height>0.25in</Height>
                           <Width>1in</Width>
-                          <ZIndex>5</ZIndex>
+                          <ZIndex>3</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -306,10 +239,10 @@
                           </Paragraphs>
                           <rd:DefaultName>Textbox9</rd:DefaultName>
                           <Top>0.75463in</Top>
-                          <Left>0.20334in</Left>
+                          <Left>1.84909in</Left>
                           <Height>0.25in</Height>
-                          <Width>3.40259in</Width>
-                          <ZIndex>6</ZIndex>
+                          <Width>1.75684in</Width>
+                          <ZIndex>4</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -344,7 +277,7 @@
                           <Left>3.86056in</Left>
                           <Height>0.25in</Height>
                           <Width>0.74537in</Width>
-                          <ZIndex>7</ZIndex>
+                          <ZIndex>5</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -379,7 +312,7 @@
                           <Left>3.31427in</Left>
                           <Height>0.25in</Height>
                           <Width>0.54629in</Width>
-                          <ZIndex>8</ZIndex>
+                          <ZIndex>6</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -415,7 +348,7 @@
                           <Left>0.20334in</Left>
                           <Height>0.25in</Height>
                           <Width>1.10871in</Width>
-                          <ZIndex>9</ZIndex>
+                          <ZIndex>7</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -450,7 +383,7 @@
                           <Left>4.01334in</Left>
                           <Height>0.25in</Height>
                           <Width>0.59259in</Width>
-                          <ZIndex>10</ZIndex>
+                          <ZIndex>8</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -485,7 +418,7 @@
                           <Left>2.75188in</Left>
                           <Height>0.25in</Height>
                           <Width>1.26146in</Width>
-                          <ZIndex>11</ZIndex>
+                          <ZIndex>9</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -498,11 +431,11 @@
                           </Style>
                         </Textbox>
                         <Line Name="Line1">
-                          <Top>1.7963in</Top>
+                          <Top>1.96308in</Top>
                           <Left>4.77482in</Left>
                           <Height>0in</Height>
                           <Width>-4.59908in</Width>
-                          <ZIndex>12</ZIndex>
+                          <ZIndex>10</ZIndex>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -544,13 +477,48 @@
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
                             </Textbox>
+                            <Textbox Name="Textbox17">
+                              <CanGrow>true</CanGrow>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>المستلم</Value>
+                                      <Style>
+                                        <FontSize>14pt</FontSize>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Right</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <rd:DefaultName>Textbox9</rd:DefaultName>
+                              <Top>0.02777in</Top>
+                              <Left>4.06298in</Left>
+                              <Height>0.2639in</Height>
+                              <Width>0.56704in</Width>
+                              <ZIndex>1</ZIndex>
+                              <Style>
+                                <Border>
+                                  <Style>None</Style>
+                                </Border>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>2pt</PaddingLeft>
+                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingTop>2pt</PaddingTop>
+                                <PaddingBottom>2pt</PaddingBottom>
+                              </Style>
+                            </Textbox>
                           </ReportItems>
                           <KeepTogether>true</KeepTogether>
-                          <Top>1.86575in</Top>
-                          <Left>0.11056in</Left>
+                          <Top>2.03253in</Top>
+                          <Left>0.06611in</Left>
                           <Height>0.31945in</Height>
                           <Width>4.66704in</Width>
-                          <ZIndex>13</ZIndex>
+                          <ZIndex>11</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -559,11 +527,11 @@
                           </Style>
                         </Rectangle>
                         <Line Name="Line4">
-                          <Top>2.42142in</Top>
-                          <Left>4.60593in</Left>
+                          <Top>2.65764in</Top>
+                          <Left>4.56426in</Left>
                           <Height>0in</Height>
                           <Width>-1.5789in</Width>
-                          <ZIndex>14</ZIndex>
+                          <ZIndex>12</ZIndex>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -593,7 +561,7 @@
                           <Left>4.01334in</Left>
                           <Height>0.25in</Height>
                           <Width>0.59259in</Width>
-                          <ZIndex>15</ZIndex>
+                          <ZIndex>13</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -629,7 +597,7 @@
                           <Left>0.20334in</Left>
                           <Height>0.25in</Height>
                           <Width>3.79611in</Width>
-                          <ZIndex>16</ZIndex>
+                          <ZIndex>14</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -664,7 +632,7 @@
                           <Left>2.95777in</Left>
                           <Height>0.25in</Height>
                           <Width>0.37297in</Width>
-                          <ZIndex>17</ZIndex>
+                          <ZIndex>15</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -680,7 +648,7 @@
                           <Left>12.33972cm</Left>
                           <Height>7.76676cm</Height>
                           <Width>0cm</Width>
-                          <ZIndex>18</ZIndex>
+                          <ZIndex>16</ZIndex>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -704,46 +672,11 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox3</rd:DefaultName>
-                          <Top>5.55041cm</Top>
-                          <Left>10.91682cm</Left>
+                          <Top>6.15041cm</Top>
+                          <Left>10.81099cm</Left>
                           <Height>0.6cm</Height>
                           <Width>1.21122cm</Width>
-                          <ZIndex>19</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="Textbox17">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>المستلم</Value>
-                                  <Style>
-                                    <FontSize>14pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Right</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox9</rd:DefaultName>
-                          <Top>1.86575in</Top>
-                          <Left>3.77259in</Left>
-                          <Height>0.31945in</Height>
-                          <Width>0.56704in</Width>
-                          <ZIndex>20</ZIndex>
+                          <ZIndex>17</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -760,7 +693,7 @@
                           <Left>0cm</Left>
                           <Height>0cm</Height>
                           <Width>18.51945cm</Width>
-                          <ZIndex>21</ZIndex>
+                          <ZIndex>18</ZIndex>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -789,7 +722,7 @@
                           <Left>5.24742in</Left>
                           <Height>0.25in</Height>
                           <Width>2.01889in</Width>
-                          <ZIndex>22</ZIndex>
+                          <ZIndex>19</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -824,7 +757,7 @@
                           <Left>6.55335in</Left>
                           <Height>0.25in</Height>
                           <Width>0.71296in</Width>
-                          <ZIndex>23</ZIndex>
+                          <ZIndex>20</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -859,7 +792,7 @@
                           <Left>5.24742in</Left>
                           <Height>0.25in</Height>
                           <Width>2.01889in</Width>
-                          <ZIndex>24</ZIndex>
+                          <ZIndex>21</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -894,7 +827,7 @@
                           <Left>6.89595in</Left>
                           <Height>0.25in</Height>
                           <Width>0.35647in</Width>
-                          <ZIndex>25</ZIndex>
+                          <ZIndex>22</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -929,7 +862,7 @@
                           <Left>6.17835in</Left>
                           <Height>0.25in</Height>
                           <Width>0.7176in</Width>
-                          <ZIndex>26</ZIndex>
+                          <ZIndex>23</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -965,7 +898,7 @@
                           <Left>5.73391in</Left>
                           <Height>0.25in</Height>
                           <Width>0.37499in</Width>
-                          <ZIndex>27</ZIndex>
+                          <ZIndex>24</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1000,7 +933,7 @@
                           <Left>5.0302in</Left>
                           <Height>0.25in</Height>
                           <Width>0.70371in</Width>
-                          <ZIndex>28</ZIndex>
+                          <ZIndex>25</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1036,7 +969,7 @@
                           <Left>5.0302in</Left>
                           <Height>0.25in</Height>
                           <Width>2.23611in</Width>
-                          <ZIndex>29</ZIndex>
+                          <ZIndex>26</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1071,7 +1004,7 @@
                           <Left>6.26631in</Left>
                           <Height>0.25in</Height>
                           <Width>1in</Width>
-                          <ZIndex>30</ZIndex>
+                          <ZIndex>27</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1106,7 +1039,7 @@
                           <Left>2.41391in</Left>
                           <Height>0.25in</Height>
                           <Width>0.33797in</Width>
-                          <ZIndex>31</ZIndex>
+                          <ZIndex>28</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1141,7 +1074,7 @@
                           <Left>1.84909in</Left>
                           <Height>0.25in</Height>
                           <Width>0.55093in</Width>
-                          <ZIndex>32</ZIndex>
+                          <ZIndex>29</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1177,7 +1110,7 @@
                           <Left>1.5502in</Left>
                           <Height>0.25in</Height>
                           <Width>0.2989in</Width>
-                          <ZIndex>33</ZIndex>
+                          <ZIndex>30</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1211,7 +1144,7 @@
                           <Left>6.55335in</Left>
                           <Height>0.25in</Height>
                           <Width>0.71296in</Width>
-                          <ZIndex>34</ZIndex>
+                          <ZIndex>31</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1246,7 +1179,7 @@
                           <Left>5.24742in</Left>
                           <Height>0.25in</Height>
                           <Width>2.01889in</Width>
-                          <ZIndex>35</ZIndex>
+                          <ZIndex>32</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1281,7 +1214,7 @@
                           <Left>6.55335in</Left>
                           <Height>0.25in</Height>
                           <Width>0.71296in</Width>
-                          <ZIndex>36</ZIndex>
+                          <ZIndex>33</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1316,7 +1249,7 @@
                           <Left>6.84711in</Left>
                           <Height>0.25in</Height>
                           <Width>0.40531in</Width>
-                          <ZIndex>37</ZIndex>
+                          <ZIndex>34</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1351,7 +1284,7 @@
                           <Left>6.21074in</Left>
                           <Height>0.25in</Height>
                           <Width>0.62248in</Width>
-                          <ZIndex>38</ZIndex>
+                          <ZIndex>35</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1387,7 +1320,7 @@
                           <Left>5.4219in</Left>
                           <Height>0.25in</Height>
                           <Width>0.687in</Width>
-                          <ZIndex>39</ZIndex>
+                          <ZIndex>36</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1420,7 +1353,7 @@
                           <Left>5.0302in</Left>
                           <Height>0.25in</Height>
                           <Width>0.3917in</Width>
-                          <ZIndex>40</ZIndex>
+                          <ZIndex>37</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1450,11 +1383,81 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox3</rd:DefaultName>
-                          <Top>6.15041cm</Top>
-                          <Left>9.4234cm</Left>
+                          <Top>6.75041cm</Top>
+                          <Left>9.31757cm</Left>
                           <Height>0.6cm</Height>
                           <Width>2.88104cm</Width>
-                          <ZIndex>41</ZIndex>
+                          <ZIndex>38</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="Textbox41">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>:الصنف</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox9</rd:DefaultName>
+                          <Top>0.47685in</Top>
+                          <Left>1.77039in</Left>
+                          <Height>0.25in</Height>
+                          <Width>0.5in</Width>
+                          <ZIndex>39</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="Textbox42">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!ProductName.Value</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox9</rd:DefaultName>
+                          <Top>0.48611in</Top>
+                          <Left>0.16391in</Left>
+                          <Height>0.25in</Height>
+                          <Width>1.53704in</Width>
+                          <ZIndex>40</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -1475,6 +1478,7 @@
                         </Border>
                       </Style>
                     </Rectangle>
+                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
               </TablixCells>

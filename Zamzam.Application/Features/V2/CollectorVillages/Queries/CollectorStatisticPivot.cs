@@ -68,14 +68,14 @@ public class CollectorStatisticPivotHandler(IZamzamDb context) : IRequestHandler
             .Select(x => new
             {
                 CollectorId = x.Key.EmployeeId,
-                installmentId = x.Key.CustomerInstallmentDetailsId,
+                ProductInstallmentId = x.Key.CustomerInstallmentDetailsId,
                 TotalPayed = x.Sum(x => x.Value)
             });
 
         var final = collection
             .GroupJoin(result,
             x => x.Id,
-            x => x.installmentId,
+            x => x.ProductInstallmentId,
             (col, res) => new
             {
                 Col = col,
