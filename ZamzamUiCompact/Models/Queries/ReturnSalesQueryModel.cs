@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Queries;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Queries;
 
 public class ReturnSalesQueryModel : Model
 {

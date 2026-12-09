@@ -1,4 +1,5 @@
 ﻿using ZamzamUiCompact.Models.Candle;
+using ZamzamUiCompact.Models.Common;
 
 namespace ZamzamUiCompact.Models.Maintenances;
 

@@ -1,4 +1,5 @@
-﻿using ZamzamUiCompact.Models.FilterCandle;
+﻿using ZamzamUiCompact.Models.Common;
+using ZamzamUiCompact.Models.FilterCandle;
 
 namespace ZamzamUiCompact.Models;
 

@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using ZamzamUiCompact.Models.Common;
 
 namespace ZamzamUiCompact.Models.Queries;
 public class TableModel: Model

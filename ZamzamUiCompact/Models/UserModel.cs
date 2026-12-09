@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models;
 public class UserModel: Model
 {
     public string UserName { get; set; } = string.Empty;

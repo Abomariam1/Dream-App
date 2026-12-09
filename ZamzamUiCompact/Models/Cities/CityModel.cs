@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Cities;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Cities;
 
 public class CityModel : Model
 {

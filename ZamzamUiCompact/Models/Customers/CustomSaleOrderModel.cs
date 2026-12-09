@@ -1,4 +1,5 @@
-﻿using ZamzamUiCompact.Models.Lite;
+﻿using ZamzamUiCompact.Models.Common;
+using ZamzamUiCompact.Models.Lite;
 
 namespace ZamzamUiCompact.Models.Customers;
 

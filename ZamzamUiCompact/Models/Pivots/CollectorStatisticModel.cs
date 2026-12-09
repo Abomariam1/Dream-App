@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Pivots;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Pivots;
 
 public class CollectorStatisticModel : Model
 {

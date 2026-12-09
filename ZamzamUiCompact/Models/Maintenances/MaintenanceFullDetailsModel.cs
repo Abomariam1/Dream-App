@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Maintenances;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Maintenances;
 
 public class MaintenanceFullDetailsModel : Model
 {

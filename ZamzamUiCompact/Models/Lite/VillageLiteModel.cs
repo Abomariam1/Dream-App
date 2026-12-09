@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Lite;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Lite;
 
 public class VillageLiteModel : Model
 {

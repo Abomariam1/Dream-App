@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Configuration;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Configuration;
 
 public class ClientUser : Model
 {

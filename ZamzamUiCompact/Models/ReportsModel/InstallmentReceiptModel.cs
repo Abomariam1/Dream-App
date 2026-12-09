@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.ReportsModel;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.ReportsModel;
 
 public class InstallmentReceiptModel : Model
 {

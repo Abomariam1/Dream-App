@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.DashBoard;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.DashBoard;
 
 public class Top10ProductsModel : Model
 {

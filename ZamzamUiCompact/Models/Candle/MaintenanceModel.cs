@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Candle;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Candle;
 
 public class MaintenanceModel : Model
 {

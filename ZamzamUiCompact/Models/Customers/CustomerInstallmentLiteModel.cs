@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Models.Customers;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Models.Customers;
 public class CustomerInstallmentLiteModel : Model
 {
     public string Villagename { get; set; } = string.Empty;

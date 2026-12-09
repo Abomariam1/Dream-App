@@ -1,4 +1,6 @@
-﻿namespace ZamzamUiCompact.Services.RepositoryServices.Inteface;
+﻿using ZamzamUiCompact.Models.Common;
+
+namespace ZamzamUiCompact.Services.RepositoryServices.Inteface;
 
 public interface IUnitOfWork
 {

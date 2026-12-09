@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.Collections;
+using ZamzamUiCompact.Models.Common;
 
 namespace ZamzamUiCompact.Services.RepositoryServices;
 
